@@ -47,24 +47,36 @@ export function Layout({ children }: { children: ReactNode }) {
 
       <header className="site-header">
         <div className="container header-inner">
-          <nav className="main-nav" aria-label="主导航">
-            <Link id="nav-stream" to="/" className={`nav-item ${isStreamActive ? 'active' : ''}`}>
-              目录
-            </Link>
-            <Link id="nav-tags" to="/tags" className={`nav-item ${isTagsActive ? 'active' : ''}`}>
-              标签
-            </Link>
-            <Link
-              id="nav-reader"
-              to={readerTargetId ? `/article/${readerTargetId}` : '/'}
-              className={`nav-item ${isReader ? 'active' : ''}`}
-            >
-              阅读
-            </Link>
-            <Link id="nav-about" to="/about" className={`nav-item ${isAboutActive ? 'active' : ''}`}>
-              关于
-            </Link>
-          </nav>
+          <div className="header-left">
+            {!isStreamActive && (
+              <Link to="/" className="header-brand" aria-label="返回青芽首页">
+                <span>青芽</span>
+                <span className="header-brand-dot" aria-hidden="true" />
+              </Link>
+            )}
+            <nav className="main-nav" aria-label="主导航">
+              <Link id="nav-stream" to="/" className={`nav-item ${isStreamActive ? 'active' : ''}`}>
+                目录
+              </Link>
+              <Link id="nav-tags" to="/tags" className={`nav-item ${isTagsActive ? 'active' : ''}`}>
+                索引
+              </Link>
+              <Link
+                id="nav-reader"
+                to={readerTargetId ? `/article/${readerTargetId}` : '/'}
+                className={`nav-item ${isReader ? 'active' : ''}`}
+              >
+                阅读
+              </Link>
+              <Link
+                id="nav-about"
+                to="/about"
+                className={`nav-item ${isAboutActive ? 'active' : ''}`}
+              >
+                关于
+              </Link>
+            </nav>
+          </div>
 
           <div className="theme-switcher" role="group" aria-label="版面主题">
             {THEME_OPTIONS.map((option) => (

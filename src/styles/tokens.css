@@ -1,58 +1,60 @@
 :root {
   --bg-page: #FAF8F4;
   --bg-surface: #F2EFE8;
-  --bg-hover: #EAE5DB;
-  --ink-primary: #1F1E1C;
-  --ink-secondary: #54504A;
-  --ink-muted: #938D84;
-  --ink-faint: #C9C3B9;
+  --bg-hover: #EAE4D9;
+  --ink-primary: #1E1D1B;
+  --ink-secondary: #534E47;
+  --ink-muted: #8E887E;
+  --ink-faint: #C5BEB3;
   --accent: #A63A32;
-  --grain-opacity: 0.045;
+  --grain-opacity: 0.042;
   --grain-blend: multiply;
   --paper-vignette: radial-gradient(
     ellipse at 50% 0%,
     rgba(255, 253, 249, 0.55) 0%,
-    rgba(235, 228, 214, 0.22) 100%
+    rgba(235, 228, 214, 0.2) 100%
   );
   --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", sans-serif;
   --font-serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", Georgia, serif;
-  --max-width: 64rem;
+  --measure-journal: 50rem;
+  --measure-reading: 41rem;
+  --measure-plate: 48rem;
   --radius-sm: 2px;
 }
 
 [data-theme="sepia"] {
-  --bg-page: #EDE7DB;
-  --bg-surface: #E3DCCD;
-  --bg-hover: #DAD1BF;
-  --ink-primary: #27211A;
-  --ink-secondary: #584D40;
-  --ink-muted: #887D6E;
-  --ink-faint: #B8AE9E;
+  --bg-page: #EDE6D9;
+  --bg-surface: #E3DACB;
+  --bg-hover: #D9CFBD;
+  --ink-primary: #262019;
+  --ink-secondary: #574C3F;
+  --ink-muted: #867B6C;
+  --ink-faint: #B6AC9C;
   --accent: #8F3325;
-  --grain-opacity: 0.06;
+  --grain-opacity: 0.056;
   --grain-blend: multiply;
   --paper-vignette: radial-gradient(
     ellipse at 50% 0%,
     rgba(247, 241, 229, 0.45) 0%,
-    rgba(214, 203, 182, 0.25) 100%
+    rgba(214, 203, 182, 0.24) 100%
   );
 }
 
 [data-theme="ink"] {
-  --bg-page: #171614;
-  --bg-surface: #211F1C;
-  --bg-hover: #2B2824;
-  --ink-primary: #E6E1D7;
-  --ink-secondary: #B3ACA0;
-  --ink-muted: #7C766C;
-  --ink-faint: #46423B;
+  --bg-page: #161513;
+  --bg-surface: #201E1B;
+  --bg-hover: #2A2723;
+  --ink-primary: #E7E2D8;
+  --ink-secondary: #B2ABA0;
+  --ink-muted: #7B756B;
+  --ink-faint: #45413A;
   --accent: #C96A5E;
-  --grain-opacity: 0.042;
+  --grain-opacity: 0.038;
   --grain-blend: screen;
   --paper-vignette: radial-gradient(
     ellipse at 50% 0%,
-    rgba(44, 41, 36, 0.35) 0%,
-    rgba(14, 13, 12, 0.35) 100%
+    rgba(44, 41, 36, 0.34) 0%,
+    rgba(14, 13, 12, 0.34) 100%
   );
 }
 
@@ -65,6 +67,7 @@
 
 html {
   scroll-behavior: smooth;
+  text-size-adjust: 100%;
 }
 
 body {
@@ -77,6 +80,7 @@ body {
   color: var(--ink-primary);
   font-family: var(--font-sans);
   line-height: 1.6;
+  font-kerning: normal;
   transition: background-color 0.25s ease, color 0.25s ease;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;

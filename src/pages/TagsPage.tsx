@@ -90,6 +90,7 @@ export function TagsPage() {
       <ChronoList
         articles={filteredArticles}
         activeTag={activeTag}
+        groupByIssue={false}
         onSelectTag={handleSelectTag}
         onResetFilters={() => {
           setSearchQuery('');

@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { Link } from 'react-router';
 import { ChronoList } from '../components/ChronoList';
 import { SITE_CONFIG } from '../config/site';
 import { useJournalPreferences } from '../context/useJournalPreferences';
@@ -7,6 +8,7 @@ import { useUtcCountdown } from '../hooks/useUtcCountdown';
 import { contentRepository } from '../services/contentRepository';
 import type { CategoryFilter } from '../types/journal';
 import { buildHomeSeo } from '../utils/seo';
+import { resolveAssetPath } from '../utils/text';
 
 export function StreamPage() {
   const [categoryFilter, setCategoryFilter] = useState<CategoryFilter>('all');
@@ -17,7 +19,10 @@ export function StreamPage() {
   const seo = useMemo(() => buildHomeSeo(), []);
   useDocumentMeta(seo);
 
+  const issues = contentRepository.getIssues();
+  const latestIssue = issues[0];
   const allArticles = contentRepository.getAllArticles();
+
   const tradCount = useMemo(
     () => allArticles.filter((article) => article.category === '传统文体').length,
     [allArticles],
@@ -31,6 +36,8 @@ export function StreamPage() {
     [allArticles, isBookmarked],
   );
 
+  const isDefaultAllView = categoryFilter === 'all' && !activeTag;
+
   const filteredArticles = useMemo(
     () =>
       allArticles.filter((article) => {
@@ -41,6 +48,10 @@ export function StreamPage() {
       }),
     [allArticles, activeTag, categoryFilter, isBookmarked],
   );
+
+  // In the default full view, elevate the latest issue's editor note & opening essay as a book frontispiece.
+  const leadArticle = isDefaultAllView ? filteredArticles[0] : undefined;
+  const listArticles = leadArticle ? filteredArticles.slice(1) : filteredArticles;
 
   const resetFilters = () => {
     setCategoryFilter('all');
@@ -54,6 +65,12 @@ export function StreamPage() {
   return (
     <div>
       <section className="masthead">
+        {latestIssue && (
+          <div className="masthead-issue-kicker">
+            {latestIssue.issueNumber} · {latestIssue.displayDate}
+          </div>
+        )}
+
         <button
           type="button"
           id="masthead-home"
@@ -68,7 +85,9 @@ export function StreamPage() {
         <div className="masthead-subtitle">{SITE_CONFIG.englishSubtitle}</div>
 
         <div className="masthead-meta">
-          <span>共收录 {allArticles.length} 篇</span>
+          <span>
+            共 {issues.length} 期 · 收录 {allArticles.length} 篇
+          </span>
           <span>
             下期更新{' '}
             <span id="countdown-text" className="tabular-nums meta-emphasis">
@@ -127,7 +146,7 @@ export function StreamPage() {
         {activeTag && (
           <div className="active-tag-banner">
             <span>
-              当前标签：<strong>{activeTag}</strong>（{filteredArticles.length} 篇）
+              当前标签：<strong>#{activeTag}</strong>（{filteredArticles.length} 篇）
             </span>
             <button
               type="button"
@@ -141,9 +160,69 @@ export function StreamPage() {
         )}
       </section>
 
+      {isDefaultAllView && latestIssue && leadArticle && (
+        <section className="frontispiece" aria-label="当期卷首">
+          {latestIssue.editorNote && (
+            <div className="editor-note-box">
+              <div className="editor-note-head">
+                <span className="editor-note-label">卷首语</span>
+                <span className="editor-note-issue">
+                  {latestIssue.issueNumber} · {latestIssue.displayDate}
+                </span>
+              </div>
+              <p className="editor-note-text">{latestIssue.editorNote}</p>
+            </div>
+          )}
+
+          <article className="lead-feature">
+            <Link
+              to={`/article/${leadArticle.id}`}
+              className="lead-plate-link"
+              aria-label={`阅读卷首篇《${leadArticle.title}》`}
+            >
+              <img
+                src={resolveAssetPath(leadArticle.image)}
+                alt={leadArticle.imageCaption || leadArticle.title}
+                className="lead-plate-img"
+              />
+            </Link>
+
+            <div className="lead-content">
+              <div className="lead-kicker">
+                <span className="lead-badge">卷首篇</span>
+                <span className="toc-eyebrow-dot" aria-hidden="true">
+                  ·
+                </span>
+                <span>{leadArticle.genre}</span>
+                <span className="toc-eyebrow-dot" aria-hidden="true">
+                  ·
+                </span>
+                <span className="tabular-nums">约 {leadArticle.readMinutes} 分钟</span>
+              </div>
+
+              <Link to={`/article/${leadArticle.id}`}>
+                <h2 className="lead-title">{leadArticle.title}</h2>
+              </Link>
+
+              <div className="lead-meta">
+                仿 <span className="lead-meta-strong">{leadArticle.inspiredAuthor}</span>{' '}
+                {leadArticle.inspiredWork}
+              </div>
+
+              <Link to={`/article/${leadArticle.id}`} className="lead-excerpt">
+                {leadArticle.excerpt}
+              </Link>
+            </div>
+          </article>
+        </section>
+      )}
+
       <ChronoList
-        articles={filteredArticles}
+        articles={listArticles}
         activeTag={activeTag}
+        groupByIssue={isDefaultAllView}
+        skipIssueHeaderFor={leadArticle ? leadArticle.issueNumber : ''}
+        startingIndexOffset={leadArticle ? 1 : 0}
         onSelectTag={handleSelectTag}
         onResetFilters={resetFilters}
       />

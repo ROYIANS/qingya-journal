@@ -2,12 +2,14 @@ import { Fragment, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router';
 import { SITE_CONFIG } from '../config/site';
 import type { Article } from '../types/journal';
-import { parseDateParts, resolveAssetPath } from '../utils/text';
-import { TagChip } from './TagChip';
+import { resolveAssetPath } from '../utils/text';
 
 interface ChronoListProps {
   articles: Article[];
   activeTag?: string;
+  groupByIssue?: boolean;
+  skipIssueHeaderFor?: string;
+  startingIndexOffset?: number;
   onSelectTag?: (tag: string) => void;
   onResetFilters?: () => void;
 }
@@ -15,6 +17,9 @@ interface ChronoListProps {
 export function ChronoList({
   articles,
   activeTag = '',
+  groupByIssue = true,
+  skipIssueHeaderFor = '',
+  startingIndexOffset = 0,
   onSelectTag,
   onResetFilters,
 }: ChronoListProps) {
@@ -38,11 +43,12 @@ export function ChronoList({
         if (entries.some((entry) => entry.isIntersecting)) {
           setPagination((prev) => ({
             key: listKey,
-            count: (prev.key === listKey ? prev.count : SITE_CONFIG.pageSize) + SITE_CONFIG.pageSize,
+            count:
+              (prev.key === listKey ? prev.count : SITE_CONFIG.pageSize) + SITE_CONFIG.pageSize,
           }));
         }
       },
-      { rootMargin: '220px 0px' },
+      { rootMargin: '240px 0px' },
     );
 
     observer.observe(sentinel);
@@ -58,7 +64,7 @@ export function ChronoList({
             type="button"
             id="reset-filters-btn"
             className="accent-action"
-            style={{ fontSize: '0.75rem' }}
+            style={{ fontSize: '0.78rem' }}
             onClick={onResetFilters}
           >
             查看全部篇目
@@ -70,83 +76,117 @@ export function ChronoList({
 
   const visibleArticles = articles.slice(0, visibleCount);
 
+  // Precompute per-issue ordinal numbers purely (zero render mutation)
+  const itemMeta = visibleArticles.map((art, idx) => {
+    const prevArt = idx > 0 ? visibleArticles[idx - 1] : null;
+    const isNewIssue = !prevArt || prevArt.issueNumber !== art.issueNumber;
+    const showIssueHeading =
+      groupByIssue && isNewIssue && art.issueNumber !== skipIssueHeaderFor;
+
+    let ordinalInIssue = 1;
+    for (let j = idx - 1; j >= 0 && visibleArticles[j].issueNumber === art.issueNumber; j -= 1) {
+      ordinalInIssue += 1;
+    }
+    if (art.issueNumber === skipIssueHeaderFor) {
+      ordinalInIssue += startingIndexOffset;
+    }
+
+    return {
+      art,
+      showIssueHeading,
+      ordinalLabel: String(ordinalInIssue).padStart(2, '0'),
+    };
+  });
+
   return (
-    <section aria-label="篇目列表">
-      <div className="chrono-list">
-        {visibleArticles.map((art, idx) => {
-          const { ym, day } = parseDateParts(art.issueDate);
-          const prevYm = idx > 0 ? parseDateParts(visibleArticles[idx - 1].issueDate).ym : '';
-          const showYm = Boolean(ym && ym !== prevYm);
+    <section aria-label="篇目目录">
+      <div className="toc-list">
+        {itemMeta.map(({ art, showIssueHeading, ordinalLabel }) => {
           const articleUrl = `/article/${art.id}`;
 
           return (
             <Fragment key={art.id}>
-              {showYm && (
-                <div className="month-heading">
-                  <span className="month-heading-label tabular-nums">{ym}</span>
+              {showIssueHeading && (
+                <div className="issue-divider-head">
+                  <div className="issue-divider-top">
+                    <span className="issue-folio-num tabular-nums">{art.issueNumber}</span>
+                    <span className="issue-folio-date">{art.issueDisplayDate}</span>
+                  </div>
+                  {art.issueEditorNote && (
+                    <p className="issue-folio-note">{art.issueEditorNote}</p>
+                  )}
                 </div>
               )}
 
-              <article className="stream-row">
-                <div className="stream-col-date">
-                  <span className="stream-genre">{art.genre}</span>
-                  <time dateTime={art.issueDate} className="stream-day tabular-nums">
-                    {day}
-                  </time>
+              <article className="toc-row">
+                <div className="toc-index-col tabular-nums" aria-hidden="true">
+                  {ordinalLabel}
                 </div>
 
-                <div className="stream-col-body">
-                  <Link to={articleUrl} className="stream-title-link">
-                    <h2 className="stream-title">{art.title}</h2>
-                  </Link>
-
-                  <div className="stream-meta">
-                    <span>
-                      仿 <span className="stream-meta-author">{art.inspiredAuthor}</span>
-                    </span>
-                    <span className="stream-meta-dot" aria-hidden="true">
+                <div className="toc-body">
+                  <div className="toc-eyebrow">
+                    <span>{art.genre}</span>
+                    <span className="toc-eyebrow-dot" aria-hidden="true">
                       ·
                     </span>
-                    <span className="tabular-nums">{art.readMinutes}min</span>
-                    <span className="stream-meta-dot" aria-hidden="true">
-                      ·
-                    </span>
-                    <div className="stream-tags">
-                      {art.tags.map((tag) =>
-                        onSelectTag ? (
-                          <TagChip
-                            key={tag}
-                            label={tag}
-                            active={activeTag === tag}
-                            onClick={() => onSelectTag(tag)}
-                          />
-                        ) : (
-                          <TagChip
-                            key={tag}
-                            label={tag}
-                            active={activeTag === tag}
-                            to={`/tags/${encodeURIComponent(tag)}`}
-                          />
-                        ),
-                      )}
-                    </div>
+                    <span className="toc-author">仿 {art.inspiredAuthor}</span>
+                    {!groupByIssue && (
+                      <>
+                        <span className="toc-eyebrow-dot" aria-hidden="true">
+                          ·
+                        </span>
+                        <time dateTime={art.issueDate} className="tabular-nums">
+                          {art.issueDate}
+                        </time>
+                      </>
+                    )}
                   </div>
 
-                  <Link to={articleUrl} className="stream-excerpt">
+                  <Link to={articleUrl} className="toc-title-link">
+                    <h2 className="toc-title">{art.title}</h2>
+                  </Link>
+
+                  <Link to={articleUrl} className="toc-excerpt">
                     {art.excerpt}
                   </Link>
+
+                  <div className="toc-foot">
+                    <span className="tabular-nums">约 {art.readMinutes} 分钟</span>
+                    {art.tags.slice(0, 3).map((tag) =>
+                      onSelectTag ? (
+                        <button
+                          key={tag}
+                          type="button"
+                          className={`toc-inline-tag ${activeTag === tag ? 'active' : ''}`}
+                          onClick={() => onSelectTag(tag)}
+                        >
+                          #{tag}
+                        </button>
+                      ) : (
+                        <Link
+                          key={tag}
+                          to={`/tags/${encodeURIComponent(tag)}`}
+                          className={`toc-inline-tag ${activeTag === tag ? 'active' : ''}`}
+                        >
+                          #{tag}
+                        </Link>
+                      ),
+                    )}
+                  </div>
                 </div>
 
-                <div className="stream-col-plate">
-                  <Link to={articleUrl} className="plate-frame" aria-label={`阅读《${art.title}》`}>
-                    <img
-                      src={resolveAssetPath(art.image)}
-                      alt={art.imageCaption || art.title}
-                      loading="lazy"
-                      className="plate-img"
-                    />
-                  </Link>
-                </div>
+                <Link
+                  to={articleUrl}
+                  className="toc-thumb-link"
+                  aria-label={`阅读《${art.title}》`}
+                >
+                  <img
+                    src={resolveAssetPath(art.image)}
+                    alt={art.imageCaption || art.title}
+                    loading="lazy"
+                    className="toc-thumb-img"
+                  />
+                </Link>
               </article>
             </Fragment>
           );
@@ -171,7 +211,7 @@ export function ChronoList({
           </button>
         </div>
       ) : (
-        <div className="list-end-mark">— 已展阅全部 {articles.length} 篇 —</div>
+        <div className="list-end-mark">— 全卷展阅毕 · 共 {articles.length + startingIndexOffset} 篇 —</div>
       )}
     </section>
   );

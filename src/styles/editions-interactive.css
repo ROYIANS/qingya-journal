@@ -1,0 +1,1073 @@
+/* =========================================================
+   大胆多媒体交互实验排版样式（3D铁盒、黑胶紫外、拭雾冬窗、16mm暗室、里斯本天色雨）
+   ========================================================= */
+
+/* --- 首页封面期号翻阅器 --- */
+.mag-cover-flipper {
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.mag-flip-btn {
+  font-family: var(--font-serif);
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+  color: var(--ink-secondary);
+  transition: color 0.2s ease, opacity 0.2s ease;
+}
+
+.mag-flip-btn:hover:not(:disabled) {
+  color: var(--accent);
+}
+
+.mag-flip-btn:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.mag-flip-dots {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.mag-flip-pill {
+  font-family: var(--font-serif);
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 2px;
+  color: var(--ink-muted);
+  background-color: transparent;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.mag-flip-pill:hover {
+  color: var(--ink-primary);
+}
+
+.mag-flip-pill.active {
+  background-color: var(--ink-primary);
+  color: var(--bg-page);
+}
+
+/* --- 共享大胆头版字排 --- */
+.exp-mono-kicker {
+  font-size: 10.5px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin-bottom: 0.7rem;
+}
+
+.exp-grand-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.85rem;
+  font-weight: 600;
+  line-height: 1.34;
+  letter-spacing: 0.02em;
+  color: var(--ink-primary);
+}
+
+@media (min-width: 640px) {
+  .exp-grand-title {
+    font-size: 2.35rem;
+  }
+}
+
+.exp-grand-sub {
+  margin: 0.55rem 0 0;
+  font-family: var(--font-serif);
+  font-size: 0.86rem;
+  color: var(--ink-muted);
+}
+
+/* =========================================================
+   01. 3D 掀盖旧饼干铁盒 + 袅袅茶烟 Canvas
+   ========================================================= */
+.exp-tin-desk {
+  margin-bottom: 2.75rem;
+}
+
+.exp-tin-desk-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: 1.75rem;
+}
+
+.exp-tea-widget {
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .exp-tea-widget {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex-shrink: 0;
+  }
+}
+
+.exp-steam-canvas {
+  width: 72px;
+  height: 60px;
+  margin-bottom: -8px;
+}
+
+.exp-tea-cup {
+  width: 44px;
+  height: 30px;
+  border-radius: 3px 3px 16px 16px;
+  background-color: var(--bg-surface);
+  color: var(--ink-muted);
+  font-family: var(--font-serif);
+  font-size: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.exp-tin-3d-wrap {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+@media (min-width: 740px) {
+  .exp-tin-3d-wrap {
+    grid-template-columns: 1.15fr 1fr;
+    gap: 2rem;
+  }
+}
+
+.exp-tin-3d-scene {
+  perspective: 950px;
+}
+
+.exp-tin-box {
+  background-color: var(--bg-surface);
+  border-radius: 4px;
+  padding: 1.25rem;
+  position: relative;
+}
+
+.exp-tin-lid {
+  width: 100%;
+  padding: 1.35rem 1.25rem;
+  border-radius: 3px;
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, #C48A8A 28%, var(--bg-page)) 0%,
+    color-mix(in srgb, #D9C4A3 32%, var(--bg-surface)) 100%
+  );
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  transform-origin: top center;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+}
+
+.exp-tin-box.is-open .exp-tin-lid {
+  transform: rotateX(48deg) translateY(-6px);
+  opacity: 0.85;
+}
+
+.exp-tin-lid-rose {
+  font-size: 1.35rem;
+  color: var(--accent);
+  opacity: 0.78;
+}
+
+.exp-tin-lid-title {
+  font-family: var(--font-serif);
+  font-size: 0.96rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  color: var(--ink-primary);
+}
+
+.exp-tin-lid-cta {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: var(--accent);
+}
+
+.exp-tin-interior {
+  margin-top: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.exp-tin-tray {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem;
+}
+
+.exp-keepsake-chip {
+  text-align: left;
+  padding: 0.65rem 0.75rem;
+  border-radius: 2px;
+  background-color: var(--bg-page);
+  display: flex;
+  flex-direction: column;
+  gap: 0.18rem;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.exp-keepsake-chip:hover {
+  transform: translateY(-1px);
+}
+
+.exp-keepsake-chip.active {
+  background-color: var(--ink-primary);
+  color: var(--bg-page);
+}
+
+.exp-keepsake-year {
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  opacity: 0.68;
+}
+
+.exp-keepsake-name {
+  font-family: var(--font-serif);
+  font-size: 0.78rem;
+  font-weight: 500;
+}
+
+.exp-inspect-card {
+  width: 100%;
+  text-align: left;
+  padding: 1.05rem 1.15rem;
+  background-color: var(--bg-page);
+  border-radius: 2px;
+  transition: transform 0.3s ease;
+}
+
+.exp-inspect-card.is-flipped {
+  transform: rotate(-0.6deg);
+}
+
+.exp-inspect-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 0.45rem;
+}
+
+.exp-inspect-title {
+  font-family: var(--font-serif);
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+  margin-bottom: 0.35rem;
+}
+
+.exp-inspect-text {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 0.82rem;
+  line-height: 1.8;
+  color: var(--ink-secondary);
+}
+
+.exp-string-status {
+  margin-top: 0.65rem;
+  font-family: var(--font-serif);
+  font-size: 0.75rem;
+  color: var(--ink-muted);
+  text-align: right;
+}
+
+.exp-inline-trigger {
+  margin: -0.65rem 0 1.65rem;
+  text-align: right;
+}
+
+.exp-trigger-btn {
+  font-family: var(--font-serif);
+  font-size: 0.75rem;
+  color: var(--accent);
+  padding: 3px 10px;
+  border-radius: 2px;
+  background-color: color-mix(in srgb, var(--accent) 9%, transparent);
+  transition: opacity 0.2s ease;
+}
+
+.exp-trigger-btn:hover {
+  opacity: 0.8;
+}
+
+/* =========================================================
+   02. 旋转黑胶唱盘 + 紫外人味 X 光扫描
+   ========================================================= */
+.exp-broadsheet-head {
+  margin-bottom: 2.5rem;
+}
+
+.exp-broadsheet-top {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.75rem;
+  align-items: center;
+}
+
+@media (min-width: 720px) {
+  .exp-broadsheet-top {
+    grid-template-columns: minmax(0, 1.35fr) 220px;
+    gap: 2.25rem;
+  }
+}
+
+.exp-broadsheet-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.95rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--ink-primary);
+}
+
+@media (min-width: 640px) {
+  .exp-broadsheet-title {
+    font-size: 2.5rem;
+  }
+}
+
+.exp-control-ribbon {
+  margin-top: 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.exp-action-pill {
+  font-family: var(--font-serif);
+  font-size: 0.76rem;
+  padding: 0.45rem 0.9rem;
+  border-radius: 2px;
+  background-color: var(--bg-surface);
+  color: var(--ink-primary);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.exp-action-pill:hover {
+  background-color: var(--bg-hover);
+}
+
+.exp-action-pill.active {
+  background-color: var(--accent);
+  color: #FAF8F4;
+}
+
+.exp-turntable-card {
+  padding: 1.1rem;
+  background-color: var(--bg-surface);
+  border-radius: 3px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.exp-turntable-btn {
+  position: relative;
+  width: 146px;
+  height: 146px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@keyframes expVinylSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.exp-vinyl-platter {
+  width: 132px;
+  height: 132px;
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle,
+    #1c1b19 0 28%,
+    #2b2926 30%,
+    #191816 34%,
+    #282623 50%,
+    #171614 68%,
+    #252320 84%,
+    #141311 100%
+  );
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.16);
+}
+
+.exp-vinyl-platter.spinning {
+  animation: expVinylSpin 5.5s linear infinite;
+}
+
+.exp-vinyl-label {
+  width: 44px;
+  height: 44px;
+  border-radius: 9999px;
+  background-color: var(--accent);
+  color: #FAF8F4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  line-height: 1.1;
+}
+
+.exp-vinyl-label small {
+  font-size: 7.5px;
+  letter-spacing: 0.14em;
+  opacity: 0.85;
+}
+
+.exp-tonearm {
+  position: absolute;
+  right: 4px;
+  top: 10px;
+  width: 4px;
+  height: 82px;
+  border-radius: 2px;
+  background-color: var(--ink-muted);
+  transform-origin: top center;
+  transform: rotate(-18deg);
+  transition: transform 0.45s ease;
+}
+
+.exp-tonearm.engaged {
+  transform: rotate(12deg);
+}
+
+.exp-turntable-caption {
+  font-family: var(--font-serif);
+  font-size: 11px;
+  color: var(--ink-muted);
+  text-align: center;
+}
+
+.exp-stamp-strip {
+  margin-top: 1.35rem;
+  padding: 0.85rem 1.15rem;
+  background-color: var(--bg-surface);
+  border-radius: 2px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.exp-stamped-mark {
+  font-family: var(--font-serif);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  padding: 3px 10px;
+  border-radius: 2px;
+  color: var(--accent);
+  background-color: color-mix(in srgb, var(--accent) 12%, transparent);
+  transform: rotate(-1.5deg);
+  transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+
+.exp-stamped-mark.ironic {
+  color: var(--bg-page);
+  background-color: var(--ink-primary);
+  transform: rotate(1.5deg);
+}
+
+.exp-stamp-counter {
+  font-size: 11.5px;
+  color: var(--ink-muted);
+}
+
+.exp-xray-block.has-note {
+  cursor: pointer;
+  border-radius: 2px;
+  padding: 0.45rem 0.65rem;
+  margin-bottom: 0.65rem;
+  background-color: color-mix(in srgb, var(--accent) 7%, transparent);
+  transition: background-color 0.2s ease;
+}
+
+.exp-uv-callout {
+  margin-top: -0.75rem;
+  margin-bottom: 0.75rem;
+  padding: 0.55rem 0.8rem;
+  border-radius: 2px;
+  background-color: var(--accent);
+  color: #FAF8F4;
+  font-family: var(--font-serif);
+  font-size: 0.76rem;
+  line-height: 1.7;
+}
+
+.exp-giant-quote {
+  margin: 2.75rem 0;
+  padding: 2rem 1.75rem;
+  background-color: var(--bg-surface);
+  border-radius: 2px;
+}
+
+.exp-giant-quote p {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  line-height: 1.8;
+  color: var(--ink-primary);
+  text-wrap: balance;
+}
+
+@media (min-width: 640px) {
+  .exp-giant-quote p {
+    font-size: 1.5rem;
+  }
+}
+
+/* =========================================================
+   03. 可拭雾冬窗 Canvas + 双线时间滑块 + 可撕裂票根
+   ========================================================= */
+.exp-fog-window {
+  margin: 0 0 2.75rem;
+}
+
+.exp-fog-frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: 2px;
+  touch-action: none;
+}
+
+.exp-fog-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: crosshair;
+}
+
+.exp-fog-overlay-hint {
+  position: absolute;
+  left: 0.75rem;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  padding: 0.45rem 0.85rem;
+  border-radius: 2px;
+  background-color: rgba(24, 23, 21, 0.72);
+  color: #F4EFE7;
+  font-family: var(--font-serif);
+  font-size: 11.5px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  pointer-events: auto;
+}
+
+.exp-fog-reset {
+  font-size: 11px;
+  color: #E7C3B9;
+  flex-shrink: 0;
+}
+
+.exp-timeline-theater {
+  margin: 2.75rem auto;
+  padding: 1.5rem 1.35rem;
+  background-color: var(--bg-surface);
+  border-radius: 3px;
+}
+
+@media (min-width: 640px) {
+  .exp-timeline-theater {
+    padding: 2rem 2.25rem;
+  }
+}
+
+.exp-theater-top {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+@media (min-width: 640px) {
+  .exp-theater-top {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.exp-theater-clock {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  font-weight: 500;
+  color: var(--ink-primary);
+  margin-top: 0.25rem;
+}
+
+.exp-theater-clock span {
+  color: var(--accent);
+  font-size: 1rem;
+}
+
+.exp-time-slider {
+  width: 100%;
+  max-width: 260px;
+  accent-color: var(--accent);
+}
+
+.exp-time-ticks {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.45rem;
+  margin-bottom: 1.25rem;
+}
+
+.exp-tick-btn {
+  padding: 0.4rem;
+  border-radius: 2px;
+  font-size: 0.75rem;
+  color: var(--ink-muted);
+  background-color: var(--bg-page);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.exp-tick-btn.active {
+  background-color: var(--ink-primary);
+  color: var(--bg-page);
+}
+
+.exp-dual-tracks {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+@media (min-width: 640px) {
+  .exp-dual-tracks {
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+  }
+}
+
+.exp-track-card {
+  padding: 1.15rem 1.25rem;
+  background-color: var(--bg-page);
+  border-radius: 2px;
+}
+
+.exp-track-who {
+  font-family: var(--font-serif);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--accent);
+  margin-bottom: 0.45rem;
+}
+
+.exp-track-card p {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 0.85rem;
+  line-height: 1.8;
+  color: var(--ink-secondary);
+}
+
+.exp-tear-stage {
+  margin-top: 1.5rem;
+}
+
+.exp-tear-ticket {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.65rem;
+  text-align: left;
+}
+
+@media (min-width: 600px) {
+  .exp-tear-ticket {
+    grid-template-columns: 1.35fr 1fr;
+    gap: 0.35rem;
+  }
+}
+
+.exp-ticket-left,
+.exp-ticket-right {
+  padding: 1.1rem 1.25rem;
+  background-color: var(--bg-page);
+  border-radius: 2px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+}
+
+.exp-tear-ticket.is-torn .exp-ticket-left {
+  transform: translateX(-8px) rotate(-1.5deg);
+  opacity: 0.62;
+}
+
+.exp-tear-ticket.is-torn .exp-ticket-right {
+  transform: translateX(8px) rotate(1.8deg);
+  background-color: color-mix(in srgb, var(--accent) 12%, var(--bg-page));
+}
+
+.exp-ticket-k {
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  color: var(--accent);
+}
+
+.exp-ticket-big {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.exp-ticket-sub {
+  font-family: var(--font-serif);
+  font-size: 0.76rem;
+  color: var(--ink-muted);
+}
+
+/* =========================================================
+   04. 碱风沙粒 Canvas + 16mm 月光放映暗室
+   ========================================================= */
+.exp-rulfo-banner {
+  position: relative;
+  overflow: hidden;
+  border-radius: 3px;
+  padding: 1.5rem 1.25rem 1.75rem;
+  background-color: var(--bg-surface);
+  margin-bottom: 2.5rem;
+}
+
+@media (min-width: 640px) {
+  .exp-rulfo-banner {
+    padding: 2rem 2.25rem 2.25rem;
+  }
+}
+
+.exp-dust-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.exp-rulfo-banner-inner {
+  position: relative;
+  z-index: 1;
+}
+
+.exp-mini-switches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.exp-cinema-room {
+  position: relative;
+  overflow: hidden;
+  margin: 2.75rem 0;
+  padding: 1.75rem 1.35rem;
+  border-radius: 3px;
+  background-color: var(--bg-surface);
+  transition: background-color 0.45s ease, color 0.45s ease;
+}
+
+@media (min-width: 640px) {
+  .exp-cinema-room {
+    padding: 2.5rem 2.75rem;
+  }
+}
+
+.exp-cinema-room.is-darkroom {
+  background-color: #141312;
+  color: #E2DDD3;
+}
+
+.exp-cinema-beam {
+  display: none;
+}
+
+.exp-cinema-room.is-darkroom .exp-cinema-beam {
+  display: block;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at 50% 8%,
+    rgba(235, 232, 224, 0.14) 0%,
+    rgba(235, 232, 224, 0.04) 42%,
+    transparent 74%
+  );
+}
+
+.exp-cinema-bar {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1.75rem;
+}
+
+.exp-cinema-label {
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  opacity: 0.7;
+}
+
+.exp-cinema-toggle {
+  font-family: var(--font-serif);
+  font-size: 11.5px;
+  padding: 4px 12px;
+  border-radius: 2px;
+  background-color: rgba(255, 255, 255, 0.12);
+  color: inherit;
+}
+
+.exp-cinema-plate {
+  position: relative;
+  z-index: 1;
+  margin: 0 auto 2rem;
+  max-width: 40rem;
+}
+
+.exp-cinema-room.is-darkroom .exp-cinema-plate img {
+  filter: grayscale(0.35) contrast(1.12) brightness(0.92);
+}
+
+.exp-cinema-caption {
+  margin-top: 0.6rem;
+  font-family: var(--font-serif);
+  font-size: 0.74rem;
+  text-align: right;
+  opacity: 0.68;
+}
+
+.exp-cinema-prose {
+  position: relative;
+  z-index: 1;
+  max-width: var(--measure-reading);
+  margin: 0 auto;
+  color: inherit;
+}
+
+.exp-cinema-spectral {
+  opacity: 0.78;
+  font-style: italic;
+  padding-left: 1.5rem;
+}
+
+/* =========================================================
+   05. 里斯本动态天色冷雨 Canvas + 三笔洇墨互动纸角
+   ========================================================= */
+.exp-lisbon-sky {
+  position: relative;
+  overflow: hidden;
+  border-radius: 3px;
+  padding: 1.45rem 1.25rem;
+  margin-bottom: 2rem;
+  color: #FAF8F4;
+  transition: background 0.65s ease;
+}
+
+@media (min-width: 640px) {
+  .exp-lisbon-sky {
+    padding: 1.85rem 2.1rem;
+  }
+}
+
+.exp-rain-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.exp-sunset-slit {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 28%;
+  height: 4px;
+  background: linear-gradient(90deg, transparent, rgba(250, 198, 146, 0.85), transparent);
+  filter: blur(2px);
+  pointer-events: none;
+}
+
+.exp-streetlamp-glow {
+  position: absolute;
+  right: 8%;
+  top: 16%;
+  width: 96px;
+  height: 96px;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(255, 224, 152, 0.55) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.exp-sky-content {
+  position: relative;
+  z-index: 1;
+}
+
+.exp-sky-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.45rem 1rem;
+  margin-bottom: 1.15rem;
+}
+
+.exp-sky-clock {
+  font-family: var(--font-serif);
+  font-size: 1.8rem;
+  font-weight: 300;
+  line-height: 1;
+}
+
+.exp-sky-weather {
+  font-family: var(--font-serif);
+  font-size: 0.82rem;
+  opacity: 0.92;
+}
+
+.exp-sky-timeline {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.4rem;
+}
+
+@media (min-width: 640px) {
+  .exp-sky-timeline {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+  }
+}
+
+.exp-sky-tab {
+  padding: 0.45rem 0.35rem;
+  border-radius: 2px;
+  background-color: rgba(20, 22, 26, 0.24);
+  color: rgba(250, 248, 244, 0.82);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.12rem;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.exp-sky-tab:hover {
+  background-color: rgba(20, 22, 26, 0.42);
+}
+
+.exp-sky-tab.active {
+  background-color: #FAF8F4;
+  color: #1E1D1B;
+  transform: translateY(-2px);
+}
+
+.exp-sky-tab-num {
+  font-family: var(--font-serif);
+  font-size: 0.92rem;
+}
+
+.exp-sky-tab-time {
+  font-size: 10px;
+  opacity: 0.78;
+}
+
+.exp-active-slip {
+  max-width: var(--measure-reading);
+  margin: 0 auto;
+  padding: 1.65rem 1.45rem;
+  background-color: var(--bg-surface);
+  border-radius: 3px;
+}
+
+@media (min-width: 640px) {
+  .exp-active-slip {
+    padding: 2.25rem 2.6rem;
+  }
+}
+
+.exp-active-slip-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 1.25rem;
+}
+
+.exp-ink-test-pad {
+  margin: 1.5rem 0 1rem;
+  padding: 1rem 1.15rem;
+  background-color: var(--bg-page);
+  border-radius: 2px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.65rem;
+}
+
+.exp-pen-btn {
+  font-family: var(--font-serif);
+  font-size: 0.78rem;
+  color: var(--accent);
+}
+
+.exp-ink-svg {
+  width: 100%;
+  max-width: 260px;
+  height: 54px;
+}
+
+.exp-slip-nav {
+  margin-top: 1.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.exp-slip-navbtn {
+  font-family: var(--font-serif);
+  font-size: 0.78rem;
+  color: var(--ink-secondary);
+  transition: color 0.2s ease, opacity 0.2s ease;
+}
+
+.exp-slip-navbtn:hover:not(:disabled) {
+  color: var(--accent);
+}
+
+.exp-slip-navbtn:disabled {
+  opacity: 0.3;
+  cursor: default;
+}

@@ -11,7 +11,7 @@ const FONT_SIZE_OPTIONS: { value: FontSizeMode; label: string }[] = [
 
 interface EditionTopBarProps {
   article: Article;
-  editionBadge: string;
+  editionBadge?: string;
   fontSize: FontSizeMode;
   bookmarked: boolean;
   onSetFontSize: (size: FontSizeMode) => void;
@@ -21,7 +21,6 @@ interface EditionTopBarProps {
 
 export function EditionTopBar({
   article,
-  editionBadge,
   fontSize,
   bookmarked,
   onSetFontSize,
@@ -34,13 +33,13 @@ export function EditionTopBar({
         <Link id="reader-back-link" to="/" className="back-link">
           ← 返回目录
         </Link>
-        <span className="ed-badge-pill">{editionBadge}</span>
+        <span className="ed-folio-inline tabular-nums">
+          {article.issueNumber} · {article.issueDate}
+        </span>
       </div>
 
       <div className="reader-tools">
-        <span className="ed-folio-inline tabular-nums">
-          {article.issueNumber} · {article.wordCount}字
-        </span>
+        <span className="ed-folio-inline tabular-nums">{article.wordCount}字</span>
         <div className="fontsize-group" role="group" aria-label="字号调整">
           <span>字号</span>
           {FONT_SIZE_OPTIONS.map((option) => (

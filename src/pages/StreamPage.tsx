@@ -13,6 +13,7 @@ import { parseDateParts, parseIssueNumericOrder, resolveAssetPath } from '../uti
 export function StreamPage() {
   const [categoryFilter, setCategoryFilter] = useState<CategoryFilter>('all');
   const [activeTag, setActiveTag] = useState<string>('');
+  const [coverIssueIdx, setCoverIssueIdx] = useState<number>(0);
   const { isBookmarked } = useJournalPreferences();
   const countdown = useUtcCountdown();
 
@@ -20,7 +21,8 @@ export function StreamPage() {
   useDocumentMeta(seo);
 
   const issues = contentRepository.getIssues();
-  const latestIssue = issues[0];
+  const safeCoverIdx = Math.min(Math.max(0, coverIssueIdx), Math.max(0, issues.length - 1));
+  const activeCoverIssue = issues[safeCoverIdx];
   const allArticles = contentRepository.getAllArticles();
 
   const tradCount = useMemo(
@@ -49,23 +51,25 @@ export function StreamPage() {
     [allArticles, activeTag, categoryFilter, isBookmarked],
   );
 
-  const latestArticles = useMemo(
+  const activeCoverIssueNumber = activeCoverIssue?.issueNumber ?? '';
+  const coverIssueArticles = useMemo(
     () =>
-      latestIssue
-        ? allArticles.filter((article) => article.issueNumber === latestIssue.issueNumber)
+      activeCoverIssueNumber
+        ? allArticles.filter((article) => article.issueNumber === activeCoverIssueNumber)
         : [],
-    [allArticles, latestIssue],
+    [allArticles, activeCoverIssueNumber],
   );
 
-  const coverArticle = latestArticles[0];
-  const latestDateParts = parseDateParts(latestIssue?.date || '');
-  const issueNumStr = latestIssue
-    ? String(parseIssueNumericOrder(latestIssue.issueNumber)).padStart(3, '0')
+  const coverArticle = coverIssueArticles[0];
+  const coverDateParts = parseDateParts(activeCoverIssue?.date || '');
+  const issueNumStr = activeCoverIssue
+    ? String(parseIssueNumericOrder(activeCoverIssue.issueNumber)).padStart(3, '0')
     : '001';
 
   const resetFilters = () => {
     setCategoryFilter('all');
     setActiveTag('');
+    setCoverIssueIdx(0);
   };
 
   const handleSelectTag = (tag: string) => {
@@ -74,8 +78,8 @@ export function StreamPage() {
 
   return (
     <div>
-      {isDefaultAllView && latestIssue && coverArticle ? (
-        <section className="mag-cover-stage" aria-label="当期杂志封面">
+      {isDefaultAllView && activeCoverIssue && coverArticle ? (
+        <section className="mag-cover-stage" aria-label="期刊封面展台">
           <div className="mag-cover-sheet">
             <div className="mag-cover-toprow">
               <h1 className="mag-cover-wordmark">{SITE_CONFIG.name}</h1>
@@ -88,7 +92,7 @@ export function StreamPage() {
             <Link
               to={`/article/${coverArticle.id}`}
               className="mag-cover-artlink"
-              aria-label={`展阅当期卷首篇《${coverArticle.title}》`}
+              aria-label={`展阅本期卷首篇《${coverArticle.title}》`}
             >
               <img
                 src={resolveAssetPath(coverArticle.image)}
@@ -96,24 +100,24 @@ export function StreamPage() {
                 className="mag-cover-artimg"
               />
               <div className="mag-cover-seal" aria-hidden="true">
-                <span className="mag-cover-seal-num tabular-nums">{latestArticles.length}</span>
-                <span className="mag-cover-seal-txt">实验版</span>
+                <span className="mag-cover-seal-num tabular-nums">{issueNumStr}</span>
+                <span className="mag-cover-seal-txt">{coverIssueArticles.length} 篇</span>
               </div>
             </Link>
 
             <div className="mag-cover-bottom">
               <div className="mag-cover-dateblock">
-                <span className="mag-cover-daynum tabular-nums">{latestDateParts.day}</span>
-                <span className="mag-cover-ym tabular-nums">{latestDateParts.ym}</span>
+                <span className="mag-cover-daynum tabular-nums">{coverDateParts.day}</span>
+                <span className="mag-cover-ym tabular-nums">{coverDateParts.ym}</span>
               </div>
 
               <div className="mag-cover-tagline">
-                <div className="mag-cover-tagline-title">{latestIssue.displayDate}</div>
-                <p className="mag-cover-tagline-note">{latestIssue.editorNote}</p>
+                <div className="mag-cover-tagline-title">{activeCoverIssue.displayDate}</div>
+                <p className="mag-cover-tagline-note">{activeCoverIssue.editorNote}</p>
               </div>
 
               <nav className="mag-cover-index" aria-label="本期封面篇目">
-                {latestArticles.map((art) => (
+                {coverIssueArticles.map((art) => (
                   <Link
                     key={art.id}
                     to={`/article/${art.id}`}
@@ -125,6 +129,39 @@ export function StreamPage() {
                 ))}
               </nav>
             </div>
+
+            {issues.length > 1 && (
+              <div className="mag-cover-flipper" role="group" aria-label="翻阅各期封面">
+                <button
+                  type="button"
+                  className="mag-flip-btn"
+                  disabled={safeCoverIdx >= issues.length - 1}
+                  onClick={() => setCoverIssueIdx((i) => Math.min(issues.length - 1, i + 1))}
+                >
+                  ← 翻看往期
+                </button>
+                <div className="mag-flip-dots">
+                  {issues.map((iss, idx) => (
+                    <button
+                      key={iss.issueNumber}
+                      type="button"
+                      className={`mag-flip-pill tabular-nums ${idx === safeCoverIdx ? 'active' : ''}`}
+                      onClick={() => setCoverIssueIdx(idx)}
+                    >
+                      {iss.issueNumber.replace('NO. ', '')}
+                    </button>
+                  ))}
+                </div>
+                <button
+                  type="button"
+                  className="mag-flip-btn"
+                  disabled={safeCoverIdx <= 0}
+                  onClick={() => setCoverIssueIdx((i) => Math.max(0, i - 1))}
+                >
+                  更新一期 →
+                </button>
+              </div>
+            )}
           </div>
 
           <div className="masthead-meta" style={{ marginTop: '1.35rem' }}>

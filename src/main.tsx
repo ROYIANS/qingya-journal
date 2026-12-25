@@ -6,6 +6,7 @@ import './styles/tokens.css';
 import './styles/editorial.css';
 import './styles/editions.css';
 import './styles/editions-archive.css';
+import './styles/editions-interactive.css';
 
 const container = document.getElementById('root');
 

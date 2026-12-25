@@ -5,6 +5,7 @@ import { useReadingProgress } from '../hooks/useReadingProgress';
 import { contentRepository } from '../services/contentRepository';
 import type { ThemeMode } from '../types/journal';
 import { exportIssuesArchive } from '../utils/exportArchive';
+import { BusuanziStat } from './BusuanziStat';
 
 const THEME_OPTIONS: { value: ThemeMode; label: string }[] = [
   { value: 'paper', label: '纸本' },
@@ -106,6 +107,8 @@ export function Layout({ children }: { children: ReactNode }) {
           </div>
           <div className="footer-actions">
             <span id="footer-stats">已收录 {stats.articleCount} 篇</span>
+            <BusuanziStat metric="site_pv" prefix="阅读 " />
+            <BusuanziStat metric="site_uv" prefix="访客 " />
             <a href="/rss.xml" className="footer-link">
               RSS
             </a>

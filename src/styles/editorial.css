@@ -218,8 +218,10 @@
 
 .footer-actions {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 1rem;
+  justify-content: center;
+  gap: 0.6rem 1rem;
 }
 
 .footer-link {
@@ -1287,6 +1289,41 @@
 .craft-body strong {
   font-weight: 500;
   color: var(--ink-primary);
+}
+
+/* Busuanzi / Vercount Quiet Counter & On-Demand Giscus Comments */
+.busuanzi-stat {
+  display: inline-block;
+  transition: opacity 0.28s ease;
+}
+
+.busuanzi-stat[data-ready='false'] {
+  display: none;
+  opacity: 0;
+}
+
+.busuanzi-stat[data-ready='true'] {
+  opacity: 1;
+}
+
+.colophon-page-pv {
+  margin-left: auto;
+  font-family: var(--font-serif);
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+}
+
+.giscus-panel {
+  margin-top: 1rem;
+}
+
+.giscus-body {
+  margin-top: 1.35rem;
+}
+
+.giscus-embed-wrap {
+  min-height: 120px;
 }
 
 /* Book Bottom Spread Pagination */

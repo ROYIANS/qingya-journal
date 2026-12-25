@@ -1,5 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router';
+import { BusuanziStat } from '../components/BusuanziStat';
+import { GiscusComments } from '../components/GiscusComments';
 import { TagChip } from '../components/TagChip';
 import type { Article, FontSizeMode } from '../types/journal';
 
@@ -130,6 +132,13 @@ export function EditionColophonFooter({
           {article.tags.map((tag) => (
             <TagChip key={tag} label={`#${tag}`} to={`/tags/${encodeURIComponent(tag)}`} />
           ))}
+          <BusuanziStat
+            key={article.id}
+            metric="page_pv"
+            prefix="本文阅读 "
+            suffix=" 次"
+            className="colophon-page-pv"
+          />
         </div>
 
         {article.craftNotes && (
@@ -178,6 +187,8 @@ export function EditionColophonFooter({
             )}
           </section>
         )}
+
+        <GiscusComments articleId={article.id} articleTitle={article.title} tone={tone} />
 
         {(prev || next) && (
           <nav className="reader-pagination" aria-label="上下篇切换">

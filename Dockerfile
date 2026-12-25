@@ -20,6 +20,8 @@ LABEL org.opencontainers.image.licenses="MIT"
 
 RUN rm -rf /usr/share/nginx/html/*
 COPY docker/nginx.conf /etc/nginx/conf.d/default.conf
+COPY docker/40-env-config.sh /docker-entrypoint.d/40-env-config.sh
+RUN chmod +x /docker-entrypoint.d/40-env-config.sh
 COPY --from=builder /app/dist /usr/share/nginx/html
 
 EXPOSE 80

@@ -1,4 +1,5 @@
 import { Route, Routes } from 'react-router';
+import { AnalyticsScripts } from './components/AnalyticsScripts';
 import { Layout } from './components/Layout';
 import { JournalPreferencesProvider } from './context/JournalPreferencesContext';
 import { AboutPage } from './pages/AboutPage';
@@ -10,6 +11,7 @@ import { TagsPage } from './pages/TagsPage';
 export function App() {
   return (
     <JournalPreferencesProvider>
+      <AnalyticsScripts />
       <Routes>
         {/* Full-bleed standalone article worlds — completely free of the 800px journal shell */}
         <Route path="/article/:id" element={<ReaderPage />} />

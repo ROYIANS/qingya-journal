@@ -1056,3 +1056,330 @@
   font-family: var(--font-serif);
 }
 
+/* =========================================================
+   NO. 006 · 20261225-06 《九百九十九美元的电子挂坠》— 工业深海蓝 × 磁带亮橙
+   ========================================================= */
+.sw2506-hero {
+  background: radial-gradient(circle at 86% 14%, rgba(242, 92, 42, 0.18) 0%, transparent 45%), #0E1C2D;
+  color: #F4F2EC;
+  padding: 7rem 1.5rem 5rem;
+}
+
+.sw2506-price-duel {
+  max-width: 74rem;
+  margin: 0 auto 2.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.75rem 2.25rem;
+  font-family: var(--font-sans);
+}
+
+.sw2506-price-hi {
+  font-size: clamp(2.8rem, 8.2vw, 6.8rem);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  color: #F25C2A;
+}
+
+.sw2506-price-vs {
+  font-family: var(--font-serif);
+  font-size: clamp(0.95rem, 1.8vw, 1.25rem);
+  letter-spacing: 0.22em;
+  color: rgba(244, 242, 236, 0.45);
+}
+
+.sw2506-price-lo {
+  font-size: clamp(2.1rem, 5.6vw, 4.5rem);
+  font-weight: 300;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  color: #8DB5D8;
+}
+
+.sw2506-paper {
+  background-color: #F5F3EE;
+  color: #161E29;
+  --ink-primary: #161E29;
+  --ink-secondary: #485463;
+  --ink-muted: #7C8794;
+  --accent: #D94B1E;
+  padding: 4.5rem 0 3.5rem;
+}
+
+.sw2506-orange-band {
+  background-color: #D94B1E;
+  color: #FAF7F2;
+  padding: 4.5rem 1.5rem;
+  text-align: center;
+}
+
+.sw2506-orange-band blockquote {
+  max-width: 52rem;
+  margin: 0 auto;
+  font-family: var(--font-serif);
+  font-size: clamp(1.2rem, 2.7vw, 1.9rem);
+  line-height: 1.85;
+}
+
+/* =========================================================
+   NO. 006 · 20261225-07 《退房前最后一次去旧街》— 冬雨青石 × 时间断层色带
+   ========================================================= */
+.sw-w2507 {
+  background-color: #F2ECE4;
+  color: #212422;
+  --ink-primary: #212422;
+  --ink-secondary: #515853;
+  --ink-muted: #7F8781;
+  --accent: #8F3D34;
+}
+
+.sw2507-hero {
+  position: relative;
+  min-height: 92vh;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  color: #F4EFE8;
+}
+
+.sw2507-hero img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.62) contrast(1.04);
+}
+
+.sw2507-mask {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(25, 33, 30, 0.22) 0%, rgba(25, 33, 30, 0.72) 72%, rgba(25, 33, 30, 0.94) 100%);
+}
+
+.sw2507-time-band {
+  background-color: #232E2B;
+  color: #E9E4DB;
+  --ink-primary: #E9E4DB;
+  --ink-secondary: #B4BDB8;
+  --accent: #D18A7D;
+  padding: 5.5rem 0;
+}
+
+.sw2507-era-mark {
+  max-width: 42rem;
+  margin: 0 auto 2rem;
+  padding: 0 1.5rem;
+  font-family: var(--font-sans);
+  font-size: clamp(2.1rem, 4.8vw, 3.6rem);
+  font-weight: 300;
+  letter-spacing: 0.12em;
+  color: rgba(209, 138, 125, 0.55);
+}
+
+.sw2507-clay-band {
+  background-color: #8F3D34;
+  color: #F7F1E9;
+  padding: 4.5rem 1.5rem;
+  text-align: center;
+}
+
+.sw2507-clay-band blockquote {
+  max-width: 50rem;
+  margin: 0 auto;
+  font-family: var(--font-serif);
+  font-size: clamp(1.18rem, 2.5vw, 1.78rem);
+  line-height: 1.9;
+}
+
+/* =========================================================
+   NO. 006 · 20261225-08 《把手机留在玄关的三个小时》— 法式羊皮卷 × 橄榄墨
+   ========================================================= */
+.sw-w2508 {
+  background-color: #F5EFE4;
+  color: #1F271E;
+  --ink-primary: #1F271E;
+  --ink-secondary: #4E584B;
+  --ink-muted: #7D8578;
+  --accent: #9A7432;
+}
+
+.sw2508-chap-head {
+  max-width: 42rem;
+  margin: 3.5rem auto 1.5rem;
+  padding: 0 1.5rem;
+  display: flex;
+  align-items: baseline;
+  gap: 1.1rem;
+}
+
+.sw2508-roman {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 4.5vw, 3.2rem);
+  font-weight: 300;
+  color: rgba(154, 116, 50, 0.48);
+  line-height: 1;
+}
+
+.sw2508-chap-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.25rem, 2.4vw, 1.65rem);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: #1F271E;
+}
+
+/* =========================================================
+   NO. 006 · 20261225-09 《二零二六无名失物陈列室》— 曜石美术馆展柜编号墙
+   ========================================================= */
+.sw-w2509 {
+  background-color: #0F1012;
+  color: #ECE8DF;
+  --ink-primary: #ECE8DF;
+  --ink-secondary: #B1ACA2;
+  --ink-muted: #7C7870;
+  --accent: #C8A566;
+}
+
+.sw2509-hero {
+  min-height: 88vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  position: relative;
+  overflow: hidden;
+}
+
+.sw2509-hero img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.58) contrast(1.08);
+}
+
+.sw2509-mask {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(15, 16, 18, 0.2) 0%, rgba(15, 16, 18, 0.65) 60%, #0F1012 100%);
+}
+
+.sw2509-vitrine {
+  width: 100%;
+  padding: 4.5rem 1.5rem;
+}
+
+.sw2509-vitrine-alt {
+  background-color: #16181B;
+}
+
+.sw2509-vitrine-grid {
+  max-width: 72rem;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.75rem;
+}
+
+@media (min-width: 820px) {
+  .sw2509-vitrine-grid {
+    grid-template-columns: minmax(0, 20rem) minmax(0, 1fr);
+    gap: 4rem;
+    align-items: start;
+  }
+}
+
+.sw2509-acc-num {
+  font-family: var(--font-sans);
+  font-size: clamp(2.6rem, 6vw, 4.8rem);
+  font-weight: 300;
+  line-height: 0.92;
+  color: rgba(200, 165, 102, 0.52);
+  margin-bottom: 0.9rem;
+}
+
+.sw2509-obj-title {
+  margin: 0 0 0.85rem;
+  font-family: var(--font-serif);
+  font-size: clamp(1.18rem, 2vw, 1.42rem);
+  font-weight: 500;
+  color: #F3EFE7;
+  line-height: 1.45;
+}
+
+.sw2509-spec {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 0.8rem;
+  line-height: 1.85;
+  color: #9A958A;
+}
+
+/* =========================================================
+   NO. 006 · 20261225-10 《十二月二十五日夜里的五件小事》— 冰蓝冬夜日式诗集
+   ========================================================= */
+.sw-w2510 {
+  background: linear-gradient(180deg, #E5EFF8 0%, #F5F9FC 38%, #FAFBFD 100%);
+  color: #182C44;
+  --ink-primary: #182C44;
+  --ink-secondary: #435D7A;
+  --ink-muted: #768FA8;
+  --accent: #275888;
+}
+
+.sw2510-hero {
+  min-height: 78vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 7rem 1.5rem 4rem;
+}
+
+.sw2510-stanza {
+  max-width: 50rem;
+  margin: 0 auto;
+  padding: 3.25rem 1.5rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+@media (min-width: 720px) {
+  .sw2510-stanza {
+    grid-template-columns: 7rem minmax(0, 1fr);
+    gap: 2.5rem;
+    align-items: baseline;
+  }
+}
+
+.sw2510-stanza-num {
+  font-family: var(--font-sans);
+  font-size: clamp(2rem, 4.5vw, 3.1rem);
+  font-weight: 300;
+  color: rgba(39, 88, 136, 0.34);
+  line-height: 1;
+}
+
+.sw2510-stanza-title {
+  margin: 0 0 1.25rem;
+  font-family: var(--font-serif);
+  font-size: 0.92rem;
+  letter-spacing: 0.2em;
+  color: #275888;
+  font-weight: 500;
+}
+
+.sw2510-line {
+  margin: 0 0 0.55rem;
+  font-family: var(--font-serif);
+  font-size: clamp(1.06rem, 1.65vw, 1.24rem);
+  line-height: 2.05;
+  letter-spacing: 0.03em;
+  color: #182C44;
+}
+
+

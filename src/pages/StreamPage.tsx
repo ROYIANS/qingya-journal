@@ -52,13 +52,9 @@ export function StreamPage() {
   );
 
   const activeCoverIssueNumber = activeCoverIssue?.issueNumber ?? '';
-  const coverIssueArticles = useMemo(
-    () =>
-      activeCoverIssueNumber
-        ? allArticles.filter((article) => article.issueNumber === activeCoverIssueNumber)
-        : [],
-    [allArticles, activeCoverIssueNumber],
-  );
+  const coverIssueArticles = activeCoverIssueNumber
+    ? allArticles.filter((article) => article.issueNumber === activeCoverIssueNumber)
+    : [];
 
   const coverArticle = coverIssueArticles[0];
   const coverDateParts = parseDateParts(activeCoverIssue?.date || '');

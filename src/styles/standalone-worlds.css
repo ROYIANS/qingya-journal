@@ -1,0 +1,927 @@
+/* =========================================================
+   独立全屏视觉宇宙系统（Standalone Full-Bleed Visual Worlds）
+   彻底摆脱统一 800px 外壳与廉价表单控件，以色彩、尺度、留白与出血画面制造冲击力
+   ========================================================= */
+
+.sw-root {
+  width: 100%;
+  min-height: 100vh;
+  overflow-x: clip;
+  position: relative;
+}
+
+/* Whisper-quiet floating return link in upper corner */
+.sw-float-nav {
+  position: fixed;
+  top: 1.25rem;
+  left: 1.25rem;
+  right: 1.25rem;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+}
+
+@media (min-width: 768px) {
+  .sw-float-nav {
+    top: 1.75rem;
+    left: 2.5rem;
+    right: 2.5rem;
+  }
+}
+
+.sw-float-back {
+  pointer-events: auto;
+  font-family: var(--font-serif);
+  padding: 0.42rem 0.9rem;
+  border-radius: 999px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.sw-float-back:hover {
+  opacity: 0.85;
+  transform: translateX(-2px);
+}
+
+.sw-float-folio {
+  font-family: var(--font-serif);
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  opacity: 0.65;
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .sw-float-folio {
+    display: inline-block;
+  }
+}
+
+.sw-float-nav.sw-tone-light .sw-float-back {
+  background-color: rgba(250, 248, 244, 0.72);
+  color: #1A1917;
+}
+
+.sw-float-nav.sw-tone-light .sw-float-folio {
+  color: #2A2825;
+}
+
+.sw-float-nav.sw-tone-dark .sw-float-back {
+  background-color: rgba(14, 15, 17, 0.62);
+  color: #EFECE6;
+}
+
+.sw-float-nav.sw-tone-dark .sw-float-folio {
+  color: #E6E1D8;
+}
+
+/* Tone-matched quiet colophon footer for standalone worlds */
+.sw-colophon {
+  padding: 4rem 1.5rem 5.5rem;
+}
+
+.sw-colophon-inner {
+  max-width: 42rem;
+  margin: 0 auto;
+}
+
+.sw-colophon.sw-tone-dark {
+  background-color: #0D0E10;
+  --bg-page: #0D0E10;
+  --bg-surface: #181A1E;
+  --bg-hover: #22252B;
+  --ink-primary: #ECE7DF;
+  --ink-secondary: #B4AEA3;
+  --ink-muted: #7C776E;
+  --ink-faint: #46433D;
+  --accent: #D68A58;
+  color: var(--ink-primary);
+}
+
+.sw-colophon.sw-tone-light {
+  background-color: #F3EFE8;
+  --bg-page: #F3EFE8;
+  --bg-surface: #E9E2D7;
+  --bg-hover: #DFD6C7;
+  --ink-primary: #1E1C1A;
+  --ink-secondary: #534D45;
+  --ink-muted: #867F74;
+  --ink-faint: #BEB6AA;
+  --accent: #A63A32;
+  color: var(--ink-primary);
+}
+
+/* =========================================================
+   WORLD 01: 《十二月二十五日，清点一只旧铁盒》
+   1990s Warm Ceramic Glaze · Full-Viewport 50/50 Split Art Book
+   ========================================================= */
+.sw-world-01 {
+  background-color: #EFE5D7;
+  color: #2C1E16;
+  --ink-primary: #2C1E16;
+  --ink-secondary: #5B4639;
+  --ink-muted: #8C7666;
+  --accent: #3C6660;
+}
+
+.sw01-split-hero {
+  display: grid;
+  grid-template-columns: 1fr;
+  min-height: 92vh;
+}
+
+@media (min-width: 900px) {
+  .sw01-split-hero {
+    grid-template-columns: 1.05fr 0.95fr;
+    min-height: 100vh;
+  }
+}
+
+.sw01-hero-photo {
+  position: relative;
+  min-height: 52vh;
+  background-color: #DFD2C0;
+  overflow: hidden;
+}
+
+.sw01-hero-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.sw01-photo-caption {
+  position: absolute;
+  left: 1.5rem;
+  bottom: 1.25rem;
+  font-family: var(--font-serif);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: rgba(255, 250, 242, 0.9);
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.45);
+}
+
+.sw01-hero-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 4.5rem 1.75rem 3.5rem;
+}
+
+@media (min-width: 900px) {
+  .sw01-hero-copy {
+    padding: 6rem clamp(2.5rem, 6vw, 5.5rem);
+  }
+}
+
+.sw01-kicker {
+  font-size: 11px;
+  letter-spacing: 0.28em;
+  color: #3C6660;
+  margin-bottom: 1.5rem;
+}
+
+.sw01-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(2.1rem, 4.4vw, 3.6rem);
+  font-weight: 500;
+  line-height: 1.28;
+  letter-spacing: 0.03em;
+  color: #2C1E16;
+}
+
+.sw01-sub {
+  margin: 1.1rem 0 0;
+  font-family: var(--font-serif);
+  font-size: 0.9rem;
+  color: #8C7666;
+}
+
+.sw01-lead {
+  margin: 2.25rem 0 0;
+  font-family: var(--font-serif);
+  font-size: 0.98rem;
+  line-height: 2;
+  color: #5B4639;
+  max-width: 32rem;
+}
+
+.sw01-meta {
+  margin-top: 2.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  font-family: var(--font-serif);
+  font-size: 0.78rem;
+  color: #8C7666;
+}
+
+.sw01-prose-section {
+  max-width: 42rem;
+  margin: 0 auto;
+  padding: 4.5rem 1.5rem;
+}
+
+.sw01-dropcap {
+  text-indent: 0 !important;
+}
+
+.sw01-dropcap::first-letter {
+  float: left;
+  font-family: var(--font-serif);
+  font-size: 3.4em;
+  line-height: 0.9;
+  padding-right: 0.16em;
+  padding-top: 0.06em;
+  color: #3C6660;
+}
+
+.sw01-bleed-quote {
+  width: 100%;
+  background-color: #312118;
+  color: #EFE5D7;
+  padding: 5rem 1.5rem;
+}
+
+.sw01-bleed-inner {
+  max-width: 52rem;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.sw01-glass-buttons {
+  display: inline-flex;
+  gap: 0.85rem;
+  margin-bottom: 2rem;
+}
+
+.sw01-glass-dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: radial-gradient(circle at 35% 35%, #CBE3DF 0%, #6D9D95 65%, #3C6660 100%);
+  box-shadow: 0 0 18px rgba(137, 192, 183, 0.35);
+}
+
+.sw01-bleed-inner blockquote {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.25rem, 2.7vw, 1.95rem);
+  font-weight: 400;
+  line-height: 1.85;
+  letter-spacing: 0.04em;
+  color: #F4ECE0;
+  text-wrap: balance;
+}
+
+.sw01-bleed-note {
+  margin-top: 2rem;
+  font-family: var(--font-serif);
+  font-size: 0.76rem;
+  letter-spacing: 0.24em;
+  color: #A89687;
+}
+
+/* =========================================================
+   WORLD 02: 《关于今年圣诞广告集体声明“绝无AI参与”的几件小事》
+   Swiss Radical Avant-Garde Poster · Pure White / Jet Black / Signal Red
+   ========================================================= */
+.sw-world-02 {
+  background-color: #F6F4EF;
+  color: #0B0B0B;
+  --ink-primary: #0B0B0B;
+  --ink-secondary: #3A3937;
+  --ink-muted: #787570;
+  --accent: #E02B1A;
+}
+
+.sw02-poster-hero {
+  position: relative;
+  min-height: 86vh;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  padding: 6.5rem 1.5rem 4rem;
+}
+
+@media (min-width: 768px) {
+  .sw02-poster-hero {
+    padding: 7.5rem clamp(2rem, 6vw, 6rem) 5rem;
+  }
+}
+
+.sw02-bg-watermark {
+  position: absolute;
+  top: 7%;
+  left: -1%;
+  font-family: var(--font-sans);
+  font-size: clamp(3.8rem, 15.2vw, 14.5rem);
+  font-weight: 700;
+  line-height: 0.88;
+  letter-spacing: -0.04em;
+  color: rgba(224, 43, 26, 0.085);
+  pointer-events: none;
+  user-select: none;
+  white-space: nowrap;
+}
+
+.sw02-hero-inner {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 82rem;
+  margin: 0 auto;
+}
+
+.sw02-red-tag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.26em;
+  color: #F6F4EF;
+  background-color: #E02B1A;
+  padding: 0.35rem 0.85rem;
+  margin-bottom: 1.75rem;
+}
+
+.sw02-hero-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(2.25rem, 6.4vw, 5.4rem);
+  font-weight: 700;
+  line-height: 1.14;
+  letter-spacing: -0.01em;
+  color: #0B0B0B;
+  max-width: 16ch;
+}
+
+.sw02-hero-foot {
+  margin-top: 2.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem 2rem;
+  font-family: var(--font-serif);
+  font-size: 0.86rem;
+  color: #5E5C58;
+}
+
+.sw02-grid-section {
+  max-width: 78rem;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 5rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+}
+
+@media (min-width: 960px) {
+  .sw02-grid-section {
+    padding: 3rem clamp(2rem, 5vw, 5rem) 6rem;
+    grid-template-columns: 200px minmax(0, 1fr);
+    gap: 4rem;
+    align-items: start;
+  }
+}
+
+.sw02-giant-index {
+  font-family: var(--font-sans);
+  font-size: clamp(4.5rem, 9vw, 8.5rem);
+  font-weight: 300;
+  line-height: 0.85;
+  letter-spacing: -0.06em;
+  color: #E02B1A;
+}
+
+.sw02-side-caption {
+  margin: 1.25rem 0 0;
+  font-family: var(--font-serif);
+  font-size: 0.84rem;
+  line-height: 1.85;
+  color: #6B6863;
+}
+
+.sw02-two-col {
+  column-count: 1;
+}
+
+@media (min-width: 760px) {
+  .sw02-two-col {
+    column-count: 2;
+    column-gap: 3.25rem;
+  }
+}
+
+.sw02-dropcap {
+  text-indent: 0 !important;
+}
+
+.sw02-dropcap::first-letter {
+  float: left;
+  font-family: var(--font-serif);
+  font-size: 3.8em;
+  line-height: 0.88;
+  padding-right: 0.14em;
+  color: #E02B1A;
+  font-weight: 700;
+}
+
+.sw02-black-band {
+  width: 100%;
+  background-color: #0B0B0B;
+  color: #F6F4EF;
+  padding: 6rem 1.5rem;
+}
+
+.sw02-black-inner {
+  max-width: 66rem;
+  margin: 0 auto;
+}
+
+.sw02-red-eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.34em;
+  color: #E02B1A;
+  margin-bottom: 1.5rem;
+}
+
+.sw02-black-quote {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.45rem, 3.6vw, 2.75rem);
+  font-weight: 400;
+  line-height: 1.55;
+  color: #F6F4EF;
+}
+
+.sw02-closing-grid {
+  max-width: 78rem;
+  margin: 0 auto;
+  padding: 5rem 1.5rem 4rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+  align-items: start;
+}
+
+@media (min-width: 900px) {
+  .sw02-closing-grid {
+    padding: 6rem clamp(2rem, 5vw, 5rem) 5rem;
+    grid-template-columns: 1.05fr 1fr;
+    gap: 4.5rem;
+  }
+}
+
+.sw02-plate {
+  margin: 0;
+}
+
+.sw02-plate img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.sw02-plate figcaption {
+  margin-top: 0.8rem;
+  font-family: var(--font-serif);
+  font-size: 0.76rem;
+  color: #787570;
+}
+
+/* =========================================================
+   WORLD 03: 《第七街的二手表带与那张没用上的电影票》
+   Midnight Blue × Warm Amber Widescreen Cinema Monograph
+   ========================================================= */
+.sw-world-03 {
+  background-color: #0D1520;
+  color: #EAE4D9;
+  --ink-primary: #EAE4D9;
+  --ink-secondary: #B9B2A6;
+  --ink-muted: #7F8792;
+  --accent: #E59150;
+}
+
+.sw03-cinema-hero {
+  position: relative;
+  min-height: 92vh;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+}
+
+.sw03-hero-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.62) contrast(1.08) saturate(0.9);
+}
+
+.sw03-hero-vignette {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(13, 21, 32, 0.25) 0%,
+    rgba(13, 21, 32, 0.45) 55%,
+    #0D1520 100%
+  );
+}
+
+.sw03-hero-overlay {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: 6rem 1.5rem 4.5rem;
+}
+
+.sw03-amber-kicker {
+  font-size: 11px;
+  letter-spacing: 0.28em;
+  color: #E59150;
+  margin-bottom: 1.15rem;
+}
+
+.sw03-hero-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(2.1rem, 5.4vw, 4.4rem);
+  font-weight: 500;
+  line-height: 1.24;
+  color: #F7F2E9;
+  max-width: 18ch;
+}
+
+.sw03-hero-sub {
+  margin: 1rem 0 0;
+  font-family: var(--font-serif);
+  font-size: 0.92rem;
+  color: rgba(234, 228, 217, 0.74);
+}
+
+.sw03-numeral-stage {
+  max-width: 68rem;
+  margin: 0 auto;
+  padding: 4.5rem 1.5rem 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem 2rem;
+}
+
+.sw03-huge-num {
+  font-family: var(--font-serif);
+  font-size: clamp(3.8rem, 12vw, 9.5rem);
+  font-weight: 300;
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+  color: rgba(229, 145, 80, 0.24);
+}
+
+.sw03-huge-label {
+  font-family: var(--font-serif);
+  font-size: 0.82rem;
+  letter-spacing: 0.2em;
+  color: #8E97A4;
+}
+
+.sw03-prose {
+  max-width: 42rem;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem 4.5rem;
+}
+
+.sw03-dropcap {
+  text-indent: 0 !important;
+}
+
+.sw03-dropcap::first-letter {
+  float: left;
+  font-family: var(--font-serif);
+  font-size: 3.4em;
+  line-height: 0.9;
+  padding-right: 0.16em;
+  color: #E59150;
+}
+
+.sw03-amber-spread {
+  width: 100%;
+  background: linear-gradient(135deg, #162336 0%, #241C16 100%);
+  padding: 5.5rem 1.5rem;
+}
+
+.sw03-amber-inner {
+  max-width: 64rem;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 3rem;
+}
+
+@media (min-width: 720px) {
+  .sw03-amber-inner {
+    grid-template-columns: 1fr 1fr;
+    gap: 4.5rem;
+  }
+}
+
+.sw03-amber-num {
+  font-family: var(--font-serif);
+  font-size: clamp(3rem, 7vw, 5.5rem);
+  font-weight: 300;
+  line-height: 1;
+  color: #E59150;
+}
+
+.sw03-amber-title {
+  margin-top: 0.85rem;
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  font-weight: 500;
+  color: #F5EFE6;
+}
+
+.sw03-amber-desc {
+  margin: 0.9rem 0 0;
+  font-family: var(--font-serif);
+  font-size: 0.9rem;
+  line-height: 1.95;
+  color: #B7B0A4;
+}
+
+/* =========================================================
+   WORLD 04: 《灰盐镇的十二月没有雪》
+   Pitch-Black Desert Void × Pale Moonlight Spectral Cinema
+   ========================================================= */
+.sw-world-04 {
+  background-color: #0A0B0B;
+  color: #E4E0D7;
+  --ink-primary: #E4E0D7;
+  --ink-secondary: #A6A197;
+  --ink-muted: #706C65;
+  --accent: #CFC8B8;
+}
+
+.sw04-void-hero {
+  position: relative;
+  min-height: 92vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5rem 1.5rem;
+  overflow: hidden;
+}
+
+.sw04-moon-glow {
+  position: absolute;
+  top: -15%;
+  left: 50%;
+  width: min(760px, 110vw);
+  height: 520px;
+  transform: translateX(-50%);
+  background: radial-gradient(
+    ellipse at center,
+    rgba(232, 228, 218, 0.12) 0%,
+    rgba(232, 228, 218, 0.03) 45%,
+    transparent 72%
+  );
+  pointer-events: none;
+}
+
+.sw04-void-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 70rem;
+  width: 100%;
+  text-align: center;
+}
+
+.sw04-kicker {
+  font-size: 11px;
+  letter-spacing: 0.36em;
+  color: #7D7970;
+  margin-bottom: 2.5rem;
+}
+
+.sw04-monument-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(2.6rem, 8.2vw, 7.2rem);
+  font-weight: 300;
+  line-height: 1.28;
+  letter-spacing: 0.22em;
+  padding-left: 0.22em;
+  color: #ECE8DF;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.sw04-title-drift {
+  opacity: 0.62;
+  letter-spacing: 0.32em;
+  padding-left: 0.32em;
+}
+
+.sw04-void-epigraph {
+  margin: 3.25rem 0 0;
+  font-family: var(--font-serif);
+  font-size: 0.92rem;
+  letter-spacing: 0.26em;
+  color: #8A857C;
+}
+
+.sw04-polyphony {
+  max-width: 68rem;
+  margin: 0 auto;
+  padding: 3rem 1.5rem 5rem;
+}
+
+.sw04-living-voice {
+  max-width: 40rem;
+}
+
+.sw04-ghost-voice {
+  max-width: 34rem;
+  margin: 3.5rem 0 3.5rem auto;
+  padding-left: 1.5rem;
+  color: #9A958B;
+  font-style: italic;
+}
+
+.sw04-ghost-voice p {
+  text-indent: 0 !important;
+  color: #9A958B;
+}
+
+.sw04-spectral-line {
+  max-width: 38rem;
+  margin: 2.5rem 0 2.5rem auto !important;
+  color: #C7C1B5;
+  opacity: 0.78;
+}
+
+.sw04-fullbleed-still {
+  margin: 2rem 0 4rem;
+  width: 100%;
+}
+
+.sw04-fullbleed-still img {
+  width: 100%;
+  max-height: 76vh;
+  object-fit: cover;
+  filter: grayscale(0.55) contrast(1.12) brightness(0.84);
+}
+
+.sw04-fullbleed-still figcaption {
+  max-width: 68rem;
+  margin: 0.9rem auto 0;
+  padding: 0 1.5rem;
+  font-family: var(--font-serif);
+  font-size: 0.76rem;
+  letter-spacing: 0.14em;
+  color: #706C65;
+  text-align: right;
+}
+
+/* =========================================================
+   WORLD 05: 《圣诞节午后，账房窗外的七则碎笔》
+   Continuous Afternoon-to-Dusk Lisbon Color Monograph
+   ========================================================= */
+.sw-world-05 {
+  width: 100%;
+}
+
+.sw05-hero {
+  background-color: #DCE2E8;
+  color: #1A222C;
+  padding: 6.5rem 1.5rem 4.5rem;
+}
+
+.sw05-hero-inner {
+  max-width: 64rem;
+  margin: 0 auto 3.5rem;
+}
+
+.sw05-kicker {
+  font-size: 11px;
+  letter-spacing: 0.28em;
+  color: #546272;
+  margin-bottom: 1.25rem;
+}
+
+.sw05-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(2.1rem, 5.2vw, 4.2rem);
+  font-weight: 500;
+  line-height: 1.24;
+  color: #161E27;
+}
+
+.sw05-sub {
+  margin: 1rem 0 0;
+  font-family: var(--font-serif);
+  font-size: 0.9rem;
+  color: #546272;
+}
+
+.sw05-hero-plate {
+  max-width: 64rem;
+  margin: 0 auto;
+}
+
+.sw05-hero-plate img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+.sw05-hero-plate figcaption {
+  margin-top: 0.75rem;
+  font-family: var(--font-serif);
+  font-size: 0.76rem;
+  color: #5B6878;
+  text-align: right;
+}
+
+/* Seven Full-Bleed Architectural Bands darkening gradually from 13:15 to 17:15 */
+.sw05-band {
+  width: 100%;
+  padding: 5rem 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .sw05-band {
+    padding: 6.5rem 2.5rem;
+  }
+}
+
+.sw05-stage-1 { background-color: #D2DAE1; color: #1A222C; --ink-primary: #1A222C; }
+.sw05-stage-2 { background-color: #BAC6D1; color: #182029; --ink-primary: #182029; }
+.sw05-stage-3 { background-color: #9BAAB8; color: #141B23; --ink-primary: #141B23; }
+.sw05-stage-4 { background-color: #6B7D90; color: #F2F4F7; --ink-primary: #F2F4F7; }
+.sw05-stage-5 {
+  background: radial-gradient(circle at 86% 24%, rgba(242, 198, 114, 0.24) 0%, transparent 45%), #3B495B;
+  color: #EDF0F4;
+  --ink-primary: #EDF0F4;
+}
+.sw05-stage-6 { background-color: #242E3D; color: #E8ECF1; --ink-primary: #E8ECF1; }
+.sw05-stage-7 {
+  background: linear-gradient(180deg, #1A212C 0%, #1C2029 74%, #3B2F31 100%);
+  color: #EFEAE3;
+  --ink-primary: #EFEAE3;
+}
+
+.sw05-band-grid {
+  max-width: 64rem;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+@media (min-width: 760px) {
+  .sw05-band-grid {
+    grid-template-columns: 200px minmax(0, 1fr);
+    gap: 3.5rem;
+  }
+}
+
+.sw05-giant-num {
+  font-family: var(--font-serif);
+  font-size: clamp(4.5rem, 13vw, 10.5rem);
+  font-weight: 300;
+  line-height: 0.9;
+  opacity: 0.26;
+  user-select: none;
+}
+
+.sw05-band-copy {
+  max-width: 39rem;
+}
+
+.sw05-band-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  font-family: var(--font-serif);
+  font-size: 0.78rem;
+  letter-spacing: 0.16em;
+  opacity: 0.72;
+  margin-bottom: 1.25rem;
+}

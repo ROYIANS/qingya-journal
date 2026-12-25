@@ -7,6 +7,7 @@ import './styles/editorial.css';
 import './styles/editions.css';
 import './styles/editions-archive.css';
 import './styles/editions-interactive.css';
+import './styles/standalone-worlds.css';
 
 const container = document.getElementById('root');
 

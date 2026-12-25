@@ -10,16 +10,52 @@ import { TagsPage } from './pages/TagsPage';
 export function App() {
   return (
     <JournalPreferencesProvider>
-      <Layout>
-        <Routes>
-          <Route path="/" element={<StreamPage />} />
-          <Route path="/tags" element={<TagsPage />} />
-          <Route path="/tags/:tag" element={<TagsPage />} />
-          <Route path="/article/:id" element={<ReaderPage />} />
-          <Route path="/about" element={<AboutPage />} />
-          <Route path="*" element={<NotFoundPage />} />
-        </Routes>
-      </Layout>
+      <Routes>
+        {/* Full-bleed standalone article worlds — completely free of the 800px journal shell */}
+        <Route path="/article/:id" element={<ReaderPage />} />
+
+        {/* Standard journal index, tags, about, and 404 routes */}
+        <Route
+          path="/"
+          element={
+            <Layout>
+              <StreamPage />
+            </Layout>
+          }
+        />
+        <Route
+          path="/tags"
+          element={
+            <Layout>
+              <TagsPage />
+            </Layout>
+          }
+        />
+        <Route
+          path="/tags/:tag"
+          element={
+            <Layout>
+              <TagsPage />
+            </Layout>
+          }
+        />
+        <Route
+          path="/about"
+          element={
+            <Layout>
+              <AboutPage />
+            </Layout>
+          }
+        />
+        <Route
+          path="*"
+          element={
+            <Layout>
+              <NotFoundPage />
+            </Layout>
+          }
+        />
+      </Routes>
     </JournalPreferencesProvider>
   );
 }

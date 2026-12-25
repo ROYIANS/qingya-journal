@@ -15,6 +15,10 @@ export interface ExperimentalEditionMeta {
   articleId: string;
   editionBadge: string;
   editionTitle: string;
+  /** When true, the component renders its own full-bleed 100vw page outside the shared journal Layout. */
+  fullBleed?: boolean;
+  /** Surface tone hint for the minimal floating return link & colophon footer. */
+  surfaceTone?: 'light' | 'dark';
 }
 
 export type ExperimentalEditionComponent = ComponentType<ExperimentalEditionProps> & {

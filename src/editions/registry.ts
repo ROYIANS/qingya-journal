@@ -4,8 +4,7 @@ import type {
 } from './types';
 
 /**
- * Automatically discovers every bespoke experimental edition under src/editions/articles/.
- * Adding a new <articleId>.tsx file with a default-exported React component automatically binds it.
+ * Automatically discovers every bespoke article page under src/editions/articles/.
  */
 const editionModules = import.meta.glob<{ default?: ExperimentalEditionComponent }>(
   './articles/*.tsx',
@@ -24,8 +23,10 @@ for (const [filePath, mod] of Object.entries(editionModules)) {
 
   editionMap.set(articleId, {
     articleId,
-    editionBadge: meta?.editionBadge || '实验版',
-    editionTitle: meta?.editionTitle || '实验排版',
+    editionBadge: meta?.editionBadge || '',
+    editionTitle: meta?.editionTitle || '',
+    fullBleed: Boolean(meta?.fullBleed),
+    surfaceTone: meta?.surfaceTone || 'light',
     Component,
   });
 }

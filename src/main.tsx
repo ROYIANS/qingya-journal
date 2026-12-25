@@ -5,6 +5,7 @@ import { App } from './App';
 import './styles/tokens.css';
 import './styles/editorial.css';
 import './styles/editions.css';
+import './styles/editions-archive.css';
 
 const container = document.getElementById('root');
 

@@ -903,7 +903,7 @@
 
 @media (min-width: 680px) {
   .ed-seventh-title-grid {
-    grid-template-columns: minmax(0, 1fr) 36px;
+    grid-template-columns: minmax(0, 1fr) auto;
     gap: 2rem;
     align-items: start;
   }
@@ -939,11 +939,13 @@
   .ed-seventh-vert {
     display: block;
     writing-mode: vertical-rl;
+    max-height: 7rem;
     font-family: var(--font-serif);
     font-size: 0.78rem;
-    letter-spacing: 0.28em;
+    letter-spacing: 0.22em;
+    line-height: 1.9;
     color: var(--ink-muted);
-    padding-top: 0.35rem;
+    padding-top: 0.25rem;
   }
 }
 
@@ -1054,7 +1056,7 @@
 
 @media (min-width: 700px) {
   .ed-rulfo-head {
-    grid-template-columns: minmax(0, 1fr) 64px;
+    grid-template-columns: minmax(0, 1fr) auto;
     gap: 2.5rem;
     align-items: start;
   }
@@ -1131,13 +1133,14 @@
   .ed-rulfo-vert-echo {
     display: block;
     writing-mode: vertical-rl;
+    max-height: 8.5rem;
     font-family: var(--font-serif);
-    font-size: 0.88rem;
-    letter-spacing: 0.34em;
+    font-size: 0.84rem;
+    letter-spacing: 0.24em;
     line-height: 2;
     color: var(--ink-muted);
-    opacity: 0.72;
-    padding-top: 2.5rem;
+    opacity: 0.76;
+    margin-top: 2.1rem;
     transition: opacity 0.5s ease;
   }
 }
@@ -1207,7 +1210,7 @@
 
 @media (min-width: 680px) {
   .ed-pessoa-header {
-    grid-template-columns: minmax(0, 1fr) 54px;
+    grid-template-columns: minmax(0, 1fr) auto;
     gap: 2.5rem;
     align-items: start;
   }
@@ -1258,11 +1261,13 @@
   .ed-pessoa-vert {
     display: block;
     writing-mode: vertical-rl;
+    max-height: 8.2rem;
     font-family: var(--font-serif);
-    font-size: 0.84rem;
-    letter-spacing: 0.3em;
+    font-size: 0.82rem;
+    letter-spacing: 0.22em;
+    line-height: 1.95;
     color: var(--ink-muted);
-    padding-top: 0.35rem;
+    padding-top: 0.2rem;
   }
 }
 

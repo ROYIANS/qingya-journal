@@ -1,0 +1,706 @@
+/* =========================================================
+   NO. 001 – NO. 004 全部 20 篇专属实验版样式系统
+   统一适配 纸本 / 素笺 / 墨夜 与 390px 手机端零溢出
+   ========================================================= */
+
+/* --- 共享极简竖排短铭（严格限高，永不拉成长竖条） --- */
+.ed-vert-short {
+  display: none;
+}
+@media (min-width: 680px) {
+  .ed-vert-short {
+    display: block;
+    writing-mode: vertical-rl;
+    max-height: 7.4rem;
+    font-family: var(--font-serif);
+    font-size: 0.8rem;
+    letter-spacing: 0.22em;
+    line-height: 1.9;
+    color: var(--ink-muted);
+    padding-top: 0.2rem;
+  }
+}
+
+/* --- 20261224-06 电影排片表（王小波） --- */
+.ed-marquee {
+  padding: 1.2rem 1.4rem;
+  background-color: var(--bg-surface);
+  border-radius: 2px;
+  margin-bottom: 2rem;
+}
+.ed-marquee-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.85rem;
+}
+@media (min-width: 600px) {
+  .ed-marquee-row {
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+  }
+}
+.ed-marquee-hall {
+  padding: 0.9rem 1.05rem;
+  background-color: var(--bg-page);
+  border-radius: 2px;
+}
+.ed-marquee-code {
+  font-size: 10.5px;
+  letter-spacing: 0.2em;
+  color: var(--accent);
+}
+.ed-marquee-name {
+  font-family: var(--font-serif);
+  font-size: 0.98rem;
+  font-weight: 500;
+  color: var(--ink-primary);
+  margin-top: 0.25rem;
+}
+.ed-marquee-note {
+  font-size: 0.74rem;
+  color: var(--ink-muted);
+  margin-top: 0.25rem;
+}
+.ed-satire-mark {
+  background-color: color-mix(in srgb, var(--accent) 11%, transparent);
+  padding: 1.05rem 1.35rem;
+  border-radius: 2px;
+  text-indent: 0 !important;
+  color: var(--ink-primary);
+}
+
+/* --- 20261224-07 撕页台历（史铁生） --- */
+.ed-cal-opening {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  margin-bottom: 2.5rem;
+  align-items: center;
+}
+@media (min-width: 640px) {
+  .ed-cal-opening {
+    grid-template-columns: 148px minmax(0, 1fr);
+    gap: 2.25rem;
+  }
+}
+.ed-cal-leaf {
+  background-color: var(--bg-surface);
+  border-radius: 2px;
+  padding: 1.15rem 1rem 1.25rem;
+  text-align: center;
+  font-family: var(--font-serif);
+}
+.ed-cal-ym {
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  color: var(--ink-muted);
+}
+.ed-cal-day {
+  font-size: 3.4rem;
+  font-weight: 300;
+  line-height: 1.08;
+  color: var(--accent);
+  margin: 0.2rem 0;
+}
+.ed-cal-tag {
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  color: var(--ink-secondary);
+}
+.ed-checklist-box {
+  margin: 2.25rem 0;
+  padding: 1.3rem 1.5rem;
+  background-color: var(--bg-surface);
+  border-radius: 2px;
+}
+.ed-checklist-items {
+  margin-top: 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+.ed-check-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  text-align: left;
+  font-family: var(--font-serif);
+  font-size: 0.85rem;
+  color: var(--ink-secondary);
+}
+.ed-check-btn.struck {
+  color: var(--ink-muted);
+  text-decoration: line-through;
+}
+
+/* --- 20261224-08 深夜便利店（契诃夫） --- */
+.ed-store-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.9rem 1.25rem;
+  border-radius: 2px;
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, #6F91A8 16%, var(--bg-surface)) 0%,
+    var(--bg-surface) 60%,
+    color-mix(in srgb, #D8A262 18%, var(--bg-surface)) 100%
+  );
+  margin-bottom: 2rem;
+  font-family: var(--font-serif);
+  font-size: 0.78rem;
+  color: var(--ink-secondary);
+}
+.ed-store-dialog {
+  padding-left: 1.35rem;
+  color: var(--ink-primary);
+}
+
+/* --- 20261224-09 反讽年度总结（奥威尔） --- */
+.ed-wrapped-deck {
+  padding: 1.4rem 1.45rem;
+  background-color: var(--bg-surface);
+  border-radius: 2px;
+  margin-bottom: 2.25rem;
+}
+.ed-wrapped-cards {
+  margin-top: 1.1rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.85rem;
+}
+@media (min-width: 600px) {
+  .ed-wrapped-cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+  }
+}
+.ed-wrapped-card {
+  padding: 1rem 1.1rem;
+  background-color: var(--bg-page);
+  border-radius: 2px;
+}
+.ed-wrapped-num {
+  font-family: var(--font-serif);
+  font-size: 1.6rem;
+  font-weight: 500;
+  color: var(--accent);
+  line-height: 1.15;
+}
+.ed-wrapped-label {
+  font-family: var(--font-serif);
+  font-size: 0.76rem;
+  color: var(--ink-secondary);
+  margin-top: 0.35rem;
+  line-height: 1.6;
+}
+
+/* --- 20261224-10 洋葱与超市小票（辛波丝卡诗） --- */
+.ed-poem-stage {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.25rem;
+  align-items: start;
+}
+@media (min-width: 760px) {
+  .ed-poem-stage {
+    grid-template-columns: minmax(0, 1.35fr) 248px;
+    gap: 3rem;
+  }
+}
+.ed-thermal-slip {
+  padding: 1.25rem 1.2rem;
+  background-color: var(--bg-surface);
+  border-radius: 2px;
+  font-family: var(--font-serif);
+  font-size: 0.78rem;
+  color: var(--ink-secondary);
+}
+.ed-thermal-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.25rem 0;
+}
+.ed-thermal-total {
+  margin-top: 0.65rem;
+  padding-top: 0.65rem;
+  display: flex;
+  justify-content: space-between;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+/* --- 20261224-01 空信箱（钱德勒硬汉侦探） --- */
+.ed-noir-head {
+  padding: 1.5rem 1.5rem;
+  background-color: var(--bg-surface);
+  border-radius: 2px;
+  margin-bottom: 2.25rem;
+}
+.ed-noir-plate {
+  filter: grayscale(0.45) contrast(1.08);
+  margin: 0 0 2.5rem;
+}
+.ed-coin-clue {
+  margin: 2.25rem auto;
+  max-width: 440px;
+  padding: 1.25rem 1.45rem;
+  background-color: var(--bg-surface);
+  border-radius: 2px;
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+  text-align: left;
+  width: 100%;
+}
+.ed-coin-ring {
+  width: 46px;
+  height: 46px;
+  border-radius: 9999px;
+  flex-shrink: 0;
+  background: radial-gradient(circle, transparent 54%, color-mix(in srgb, var(--ink-muted) 45%, transparent) 58%, transparent 66%);
+  transition: transform 0.3s ease;
+}
+.ed-coin-clue.lit .ed-coin-ring {
+  background: radial-gradient(circle, color-mix(in srgb, var(--accent) 18%, transparent) 48%, var(--accent) 56%, transparent 66%);
+  transform: scale(1.06);
+}
+
+/* --- 20261224-02 修补羊圈门（李娟） --- */
+.ed-tilted-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.9rem;
+  font-weight: 500;
+  color: var(--ink-primary);
+  display: inline-block;
+  transform: rotate(-1.6deg);
+  transform-origin: left center;
+}
+@media (min-width: 640px) {
+  .ed-tilted-title {
+    font-size: 2.35rem;
+  }
+}
+.ed-sheep-note {
+  margin: 2rem 0;
+  padding: 1.15rem 1.4rem;
+  background-color: var(--bg-surface);
+  border-radius: 2px;
+  font-family: var(--font-serif);
+  font-size: 0.84rem;
+  color: var(--ink-secondary);
+}
+
+/* --- 20261224-03 逐日收窄的低门（卡夫卡） --- */
+.ed-kafka-entries {
+  display: flex;
+  flex-direction: column;
+  gap: 2.25rem;
+}
+.ed-kafka-day {
+  margin-left: auto;
+  margin-right: auto;
+  width: 100%;
+  padding: 1.35rem 1.5rem;
+  background-color: var(--bg-surface);
+  border-radius: 2px;
+  transition: max-width 0.35s ease;
+}
+.ed-kafka-day-0 { max-width: 44rem; }
+.ed-kafka-day-1 { max-width: 39rem; }
+.ed-kafka-day-2 { max-width: 34rem; }
+.ed-kafka-day-3 { max-width: 29rem; }
+.ed-kafka-day-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 0.85rem;
+}
+.ed-kafka-door-height {
+  font-size: 11px;
+  color: var(--ink-muted);
+  letter-spacing: 0.14em;
+}
+
+/* --- 20261224-04 嵌套书页（科塔萨尔元小说） --- */
+.ed-nest-outer {
+  padding: 1.25rem;
+  background-color: var(--bg-surface);
+  border-radius: 2px;
+}
+@media (min-width: 640px) {
+  .ed-nest-outer {
+    padding: 2rem;
+  }
+}
+.ed-nest-mid {
+  margin-top: 1.5rem;
+  padding: 1.25rem;
+  background-color: var(--bg-page);
+  border-radius: 2px;
+}
+@media (min-width: 640px) {
+  .ed-nest-mid {
+    padding: 1.85rem;
+  }
+}
+.ed-nest-inner {
+  margin-top: 1.5rem;
+  padding: 1.25rem;
+  background-color: var(--bg-surface);
+  border-radius: 2px;
+}
+@media (min-width: 640px) {
+  .ed-nest-inner {
+    padding: 1.75rem;
+  }
+}
+.ed-nest-label {
+  font-family: var(--font-serif);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: var(--accent);
+  margin-bottom: 0.85rem;
+}
+
+/* --- 20261224-05 冻土上的两盏灯（鲁迅木刻散文诗） --- */
+.ed-luxun-stage {
+  max-width: var(--measure-reading);
+  margin: 0 auto;
+}
+.ed-luxun-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: 2.5rem;
+}
+.ed-two-lamps {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4rem;
+  margin: 2.25rem 0;
+}
+.ed-lamp-ember {
+  width: 10px;
+  height: 10px;
+  border-radius: 9999px;
+  background-color: #C96A42;
+  box-shadow: 0 0 18px 6px rgba(201, 106, 66, 0.34);
+}
+
+/* --- 20261223-01 线装志怪笔记（纪晓岚） --- */
+.ed-classical-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1.5rem;
+  margin-bottom: 2.25rem;
+}
+.ed-classical-seal {
+  display: inline-block;
+  padding: 4px 7px;
+  font-family: var(--font-serif);
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  color: #FAF8F4;
+  background-color: var(--accent);
+  border-radius: 2px;
+  margin-bottom: 0.75rem;
+}
+.ed-classical-gloss {
+  margin: 1.75rem 0;
+  padding: 1rem 1.25rem;
+  background-color: var(--bg-surface);
+  border-radius: 2px;
+  font-family: var(--font-serif);
+  font-size: 0.82rem;
+  color: var(--ink-secondary);
+}
+
+/* --- 20261223-02 四秒一滴（卡佛） --- */
+@keyframes edDripPulse {
+  0%, 82%, 100% { opacity: 0.22; transform: translateY(0) scale(0.85); }
+  90% { opacity: 1; transform: translateY(6px) scale(1.1); }
+}
+.ed-drip-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 1.1rem;
+  background-color: var(--bg-surface);
+  border-radius: 2px;
+  margin-bottom: 2rem;
+  font-size: 0.75rem;
+  color: var(--ink-muted);
+}
+.ed-drip-dot {
+  display: inline-block;
+  width: 7px;
+  height: 9px;
+  border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
+  background-color: var(--accent);
+  animation: edDripPulse 4.5s ease-in-out infinite;
+}
+.ed-drip-dot.paused {
+  animation: none;
+  opacity: 0.35;
+}
+
+/* --- 20261223-03 紫色退信邮戳（茨威格） --- */
+.ed-envelope {
+  position: relative;
+  padding: 1.5rem 1.5rem;
+  background-color: var(--bg-surface);
+  border-radius: 2px;
+  margin-bottom: 2.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+@media (min-width: 600px) {
+  .ed-envelope {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.85rem 2.1rem;
+  }
+}
+.ed-return-stamp {
+  flex-shrink: 0;
+  padding: 0.5rem 0.95rem;
+  border-radius: 2px;
+  background-color: color-mix(in srgb, #6B4C8A 16%, transparent);
+  color: #6B4C8A;
+  font-family: var(--font-serif);
+  text-align: center;
+  transform: rotate(-7deg);
+}
+[data-theme="ink"] .ed-return-stamp {
+  background-color: rgba(176, 146, 214, 0.16);
+  color: #C7B2E6;
+}
+.ed-return-stamp-cn {
+  display: block;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+}
+.ed-return-stamp-en {
+  display: block;
+  font-size: 9px;
+  letter-spacing: 0.16em;
+  margin-top: 2px;
+  opacity: 0.85;
+}
+
+/* --- 20261223-04 三号站台独幕剧（贝克特） --- */
+.ed-station-board {
+  padding: 1.25rem 1.5rem;
+  background-color: var(--bg-surface);
+  border-radius: 2px;
+  margin-bottom: 2.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.ed-script-flow {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+.ed-script-stage {
+  padding: 0.95rem 1.25rem;
+  background-color: var(--bg-surface);
+  border-radius: 2px;
+  font-family: var(--font-serif);
+  font-size: 0.88rem;
+  line-height: 1.85;
+  color: var(--ink-muted);
+}
+.ed-script-line {
+  max-width: 34rem;
+  font-family: var(--font-serif);
+}
+.ed-script-a {
+  margin-right: auto;
+}
+.ed-script-b {
+  margin-left: auto;
+  text-align: left;
+}
+.ed-speaker-tag {
+  display: inline-block;
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  color: var(--accent);
+  margin-right: 0.55rem;
+}
+
+/* --- 20261223-05 四十七分钟清单（佩雷克） --- */
+.ed-perec-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+.ed-perec-slot {
+  display: grid;
+  grid-template-columns: 2.4rem minmax(0, 1fr);
+  gap: 0.85rem;
+  padding: 0.65rem 0.85rem;
+  border-radius: 2px;
+  background-color: var(--bg-surface);
+  align-items: baseline;
+}
+.ed-perec-idx {
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+  text-align: right;
+}
+.ed-perec-sec {
+  margin-top: 1.65rem;
+  margin-bottom: 0.4rem;
+  font-family: var(--font-serif);
+  font-size: 0.92rem;
+  letter-spacing: 0.16em;
+  color: var(--accent);
+}
+
+/* --- 20261222-01 冬至灰萝卜（汪曾祺） --- */
+.ed-solstice-card {
+  margin: 2.25rem 0;
+  padding: 1.35rem 1.55rem;
+  background-color: var(--bg-surface);
+  border-radius: 2px;
+}
+.ed-solstice-recipes {
+  margin-top: 0.85rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+}
+@media (min-width: 580px) {
+  .ed-solstice-recipes {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.ed-recipe-item {
+  padding: 0.85rem 0.95rem;
+  background-color: var(--bg-page);
+  border-radius: 2px;
+  font-family: var(--font-serif);
+  font-size: 0.8rem;
+  line-height: 1.75;
+  color: var(--ink-secondary);
+}
+.ed-recipe-item strong {
+  display: block;
+  color: var(--ink-primary);
+  margin-bottom: 0.25rem;
+}
+
+/* --- 20261222-02 失踪索引考据（博尔赫斯） --- */
+.ed-borges-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+@media (min-width: 820px) {
+  .ed-borges-grid {
+    grid-template-columns: minmax(0, 1.55fr) minmax(220px, 0.85fr);
+    gap: 2.5rem;
+  }
+}
+.ed-borges-margin {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.ed-borges-note {
+  padding: 1.1rem 1.2rem;
+  background-color: var(--bg-surface);
+  border-radius: 2px;
+  font-family: var(--font-serif);
+  font-size: 0.78rem;
+  line-height: 1.85;
+  color: var(--ink-secondary);
+}
+
+/* --- 20261222-03 悬挑轻城（卡尔维诺） --- */
+.ed-calvino-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 2.1rem;
+}
+.ed-calvino-tier {
+  width: 100%;
+  max-width: 36rem;
+  padding: 1.4rem 1.55rem;
+  background-color: var(--bg-surface);
+  border-radius: 2px;
+}
+@media (min-width: 680px) {
+  .ed-calvino-tier-0 { margin-left: 0; }
+  .ed-calvino-tier-1 { margin-left: 4.5rem; }
+  .ed-calvino-tier-2 { margin-left: 9rem; }
+  .ed-calvino-tier-3 { margin-left: 4.5rem; }
+  .ed-calvino-tier-4 { margin-left: 0; }
+}
+.ed-calvino-elev {
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: var(--ink-muted);
+  margin-bottom: 0.6rem;
+}
+
+/* --- 20261222-04 河口意识流（伍尔夫） --- */
+.ed-woolf-tide {
+  margin: 2rem 0;
+  padding: 1.35rem 1.65rem;
+  background-color: var(--bg-surface);
+  border-radius: 2px;
+  font-style: italic;
+  color: var(--ink-secondary);
+}
+.ed-woolf-drift-a {
+  max-width: 39rem;
+}
+.ed-woolf-drift-b {
+  max-width: 39rem;
+  margin-left: auto !important;
+}
+
+/* --- 20261222-05 七楼停电笔录（芥川龙之介） --- */
+.ed-dossier-head {
+  padding: 1.35rem 1.5rem;
+  background-color: var(--bg-surface);
+  border-radius: 2px;
+  margin-bottom: 2rem;
+}
+.ed-witness-tabs {
+  margin-top: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+.ed-witness-card {
+  padding: 1.5rem 1.65rem;
+  background-color: var(--bg-surface);
+  border-radius: 2px;
+  margin-bottom: 1.35rem;
+}
+.ed-witness-title {
+  margin: 0 0 0.85rem;
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--accent);
+}

@@ -1,59 +1,48 @@
 import { resolveAssetPath } from '../../utils/text';
 import type { ExperimentalEditionProps } from '../types';
 
-function SheepfoldGateEdition({ article, fontSize }: ExperimentalEditionProps) {
+function AltayWinterGateWorld({ article, fontSize }: ExperimentalEditionProps) {
   const sizeClass =
     fontSize === 'sm' ? 'reader-sm' : fontSize === 'lg' ? 'reader-lg' : 'reader-md';
 
   return (
-    <div>
-      <header className="reader-measure" style={{ marginBottom: '2.25rem' }}>
-        <div className="ed-tin-kicker">
-          <span>冬窝子手记</span>
-          <span>·</span>
-          <span>{article.genre}</span>
-          <span>·</span>
+    <div className="sw-w2402">
+      <header className="sw2402-hero">
+        <div className="sw-kicker">ALTAY WINTER PASTURE · ESSAY</div>
+        <h1 className="sw2402-tilted">{article.title}</h1>
+        <p className="sw-sub">{article.subtitle}</p>
+        <div className="sw-meta-line">
           <span>仿 {article.inspiredAuthor}</span>
+          <span>{article.inspiredWork}</span>
+          <span className="tabular-nums">{article.wordCount} 字</span>
         </div>
-        <h1 className="ed-tilted-title">{article.title}</h1>
-        <p className="reader-subtitle" style={{ marginTop: '1rem' }}>
-          {article.subtitle}
-        </p>
       </header>
 
-      <figure className="reader-plate-measure reader-figure">
+      <figure className="sw-full-plate">
         <img
           src={resolveAssetPath(article.image)}
           alt={article.imageCaption || article.title}
-          className="plate-img"
         />
-        <figcaption className="reader-figcaption">{article.imageCaption}</figcaption>
+        {article.imageCaption && <figcaption>{article.imageCaption}</figcaption>}
       </figure>
 
-      <article className={`reader-measure book-prose ${sizeClass}`}>
-        {article.blocks.slice(0, 4).map((b, i) => (
-          <p key={`l1-${i}`}>{b.text}</p>
-        ))}
-
-        <aside className="ed-sheep-note">
-          <div className="ed-mini-label" style={{ marginBottom: '0.35rem' }}>
-            场边旁注 · 两只大尾羊
-          </div>
-          “距离不到两步远，眼神诚恳又空洞，既不像在监督施工，也不像在催促开饭。”
-        </aside>
-
-        {article.blocks.slice(4).map((b, i) => (
-          <p key={`l2-${i}`}>{b.text}</p>
+      <article className={`sw-prose-col book-prose ${sizeClass}`}>
+        {article.blocks.map((b, i) => (
+          <p key={`p-${i}`} className={i === 0 ? 'sw-dropcap' : undefined}>
+            {b.text}
+          </p>
         ))}
       </article>
     </div>
   );
 }
 
-SheepfoldGateEdition.editionMeta = {
+AltayWinterGateWorld.editionMeta = {
   articleId: '20261224-02',
-  editionBadge: '实验版 · 冬窝子木栅笔记',
-  editionTitle: '微斜木栅与边地手记版',
+  editionBadge: '',
+  editionTitle: '阿勒泰雪原歪门木刻版',
+  fullBleed: true,
+  surfaceTone: 'light',
 };
 
-export default SheepfoldGateEdition;
+export default AltayWinterGateWorld;

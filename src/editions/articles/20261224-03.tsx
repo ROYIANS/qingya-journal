@@ -1,62 +1,86 @@
 import { resolveAssetPath } from '../../utils/text';
 import type { ExperimentalEditionProps } from '../types';
 
-const DOOR_HEIGHTS = ['门高约至胸口 · 132 cm', '似乎又低了半寸 · 121 cm', '俯身方能窥见门缝 · 108 cm', '只容匍匐的尽头 · 94 cm'];
+interface DiaryTier {
+  dateLabel: string;
+  paragraphs: string[];
+}
 
-function LowDoorDiaryEdition({ article, fontSize }: ExperimentalEditionProps) {
-  const sizeClass =
-    fontSize === 'sm' ? 'reader-sm' : fontSize === 'lg' ? 'reader-lg' : 'reader-md';
-
-  const entries: { date: string; text: string }[] = [];
-  for (let i = 0; i < article.blocks.length; i += 2) {
-    const head = article.blocks[i];
-    const body = article.blocks[i + 1];
-    if (head && body) {
-      entries.push({ date: head.text, text: body.text });
+function groupDiaryEntries(blocks: ExperimentalEditionProps['article']['blocks']): DiaryTier[] {
+  const tiers: DiaryTier[] = [];
+  for (const b of blocks) {
+    if (b.type === 'section') {
+      tiers.push({ dateLabel: b.text, paragraphs: [] });
+    } else if (tiers.length > 0) {
+      tiers[tiers.length - 1].paragraphs.push(b.text);
+    } else {
+      tiers.push({ dateLabel: '', paragraphs: [b.text] });
     }
   }
+  return tiers;
+}
+
+function NarrowingCorridorDoorWorld({ article, fontSize }: ExperimentalEditionProps) {
+  const sizeClass =
+    fontSize === 'sm' ? 'reader-sm' : fontSize === 'lg' ? 'reader-lg' : 'reader-md';
+  const tiers = groupDiaryEntries(article.blocks);
 
   return (
-    <div>
-      <header className="reader-measure" style={{ marginBottom: '2.25rem', textAlign: 'center' }}>
-        <div className="eyebrow">
-          CORRIDOR ARCHIVE · 仿 {article.inspiredAuthor}
+    <div className="sw-w2403">
+      <header className="sw2403-hero">
+        <div className="sw-wide-wrap">
+          <div className="sw-kicker" style={{ color: '#5A554E' }}>
+            CORRIDOR ARCHIVE · 115 CM · DIARY
+          </div>
+          <h1 className="sw-display-title">{article.title}</h1>
+          <p className="sw-sub">{article.subtitle}</p>
+          <div className="sw-meta-line" style={{ justifyContent: 'center' }}>
+            <span>仿 {article.inspiredAuthor}</span>
+            <span>{article.genre}</span>
+            <span className="tabular-nums">{article.wordCount} 字</span>
+          </div>
         </div>
-        <h1 className="reader-title">{article.title}</h1>
-        <p className="reader-subtitle">{article.subtitle}</p>
       </header>
 
-      <figure className="reader-measure reader-figure">
+      <figure className="sw-full-plate" style={{ backgroundColor: '#CCC7BF' }}>
         <img
           src={resolveAssetPath(article.image)}
           alt={article.imageCaption || article.title}
-          className="plate-img"
         />
-        <figcaption className="reader-figcaption">{article.imageCaption}</figcaption>
+        {article.imageCaption && (
+          <figcaption style={{ color: '#2B2926', paddingBottom: '1rem' }}>
+            {article.imageCaption}
+          </figcaption>
+        )}
       </figure>
 
-      {/* Each diary entry physically narrows its reading column like the corridor's shrinking low door */}
-      <article className={`ed-kafka-entries book-prose ${sizeClass}`}>
-        {entries.map((entry, idx) => (
-          <section key={entry.date} className={`ed-kafka-day ed-kafka-day-${Math.min(idx, 3)}`}>
-            <div className="ed-kafka-day-head">
-              <span className="ed-mini-label">{entry.date}</span>
-              <span className="ed-kafka-door-height tabular-nums">
-                {DOOR_HEIGHTS[idx] ?? '走廊尽头'}
-              </span>
+      {tiers.map((tier, idx) => {
+        const clamped = Math.min(idx, 3);
+        return (
+          <section
+            key={`tier-${idx}`}
+            className={`sw2403-tier sw2403-tier-${clamped}`}
+            aria-label={tier.dateLabel || `手记 ${idx + 1}`}
+          >
+            <div className={`sw2403-inner sw2403-w-${clamped} book-prose ${sizeClass}`}>
+              {tier.dateLabel && <h2 className="sw2403-date">{tier.dateLabel}</h2>}
+              {tier.paragraphs.map((text, pIdx) => (
+                <p key={`tp-${idx}-${pIdx}`}>{text}</p>
+              ))}
             </div>
-            <p style={{ marginBottom: 0 }}>{entry.text}</p>
           </section>
-        ))}
-      </article>
+        );
+      })}
     </div>
   );
 }
 
-LowDoorDiaryEdition.editionMeta = {
+NarrowingCorridorDoorWorld.editionMeta = {
   articleId: '20261224-03',
-  editionBadge: '实验版 · 逐日收窄低门',
-  editionTitle: '版心递减荒诞日记版',
+  editionBadge: '',
+  editionTitle: '混凝土逐日收窄走廊版',
+  fullBleed: true,
+  surfaceTone: 'dark',
 };
 
-export default LowDoorDiaryEdition;
+export default NarrowingCorridorDoorWorld;

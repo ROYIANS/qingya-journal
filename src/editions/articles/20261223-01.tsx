@@ -1,56 +1,72 @@
 import { resolveAssetPath } from '../../utils/text';
 import type { ExperimentalEditionProps } from '../types';
 
-function BridgeCarpenterEdition({ article, fontSize }: ExperimentalEditionProps) {
+function BridgeCarpenterShadowWorld({ article, fontSize }: ExperimentalEditionProps) {
   const sizeClass =
     fontSize === 'sm' ? 'reader-sm' : fontSize === 'lg' ? 'reader-lg' : 'reader-md';
 
   return (
-    <div className="reader-measure">
-      <header className="ed-classical-head">
-        <div>
-          <span className="ed-classical-seal">志怪笔记</span>
-          <h1 className="reader-title">{article.title}</h1>
-          <p className="reader-subtitle">
-            {article.subtitle} · 仿 {article.inspiredAuthor}
-          </p>
+    <div className="sw-w2301">
+      <header className="sw-split-hero">
+        <div className="sw-split-copy">
+          <div>
+            <span className="sw2301-seal">景州笔记 · 志怪</span>
+          </div>
+          <h1 className="sw-display-title">{article.title}</h1>
+          <p className="sw-sub">{article.subtitle}</p>
+          <div className="sw-meta-line">
+            <span>仿 {article.inspiredAuthor}</span>
+            <span>{article.inspiredWork}</span>
+            <span className="tabular-nums">{article.wordCount} 字</span>
+          </div>
         </div>
-        <aside className="ed-vert-short" aria-hidden="true">
-          冬月南溪，灯芯忽爆一花。
-        </aside>
+
+        <div className="sw-split-art">
+          <img
+            src={resolveAssetPath(article.image)}
+            alt={article.imageCaption || article.title}
+          />
+        </div>
       </header>
 
-      <figure className="reader-figure">
-        <img
-          src={resolveAssetPath(article.image)}
-          alt={article.imageCaption || article.title}
-          className="plate-img"
-        />
-        <figcaption className="reader-figcaption">{article.imageCaption}</figcaption>
-      </figure>
-
-      <article className={`book-prose ${sizeClass}`}>
+      <article className={`sw-prose-col book-prose ${sizeClass}`}>
         {article.blocks.slice(0, 2).map((b, i) => (
-          <p key={`c1-${i}`}>{b.text}</p>
+          <p key={`p1-${i}`} className={i === 0 ? 'sw-dropcap' : undefined}>
+            {b.text}
+          </p>
         ))}
+      </article>
 
-        <aside className="ed-classical-gloss">
-          <span className="ed-mini-label">〔眉批 · 东侧第二墩〕</span>{' '}
-          灯芯忽爆一花，铁箍下渗出一线细黑水，如漆如墨，嗒然有声。
-        </aside>
+      {article.blocks[2] && (
+        <section className="sw2301-black-band" aria-label="夜见水影">
+          <div className={`sw-prose-col book-prose ${sizeClass}`} style={{ padding: 0 }}>
+            <p
+              style={{
+                color: '#EFE7D8',
+                textAlign: 'left',
+              }}
+            >
+              {article.blocks[2].text}
+            </p>
+          </div>
+        </section>
+      )}
 
-        {article.blocks.slice(2).map((b, i) => (
-          <p key={`c2-${i}`}>{b.text}</p>
+      <article className={`sw-prose-col book-prose ${sizeClass}`}>
+        {article.blocks.slice(3).map((b, i) => (
+          <p key={`p2-${i}`}>{b.text}</p>
         ))}
       </article>
     </div>
   );
 }
 
-BridgeCarpenterEdition.editionMeta = {
+BridgeCarpenterShadowWorld.editionMeta = {
   articleId: '20261223-01',
-  editionBadge: '实验版 · 线装志怪笔记',
-  editionTitle: '古典线装印记与眉批版',
+  editionBadge: '',
+  editionTitle: '古籍黄宣徽墨印泥版',
+  fullBleed: true,
+  surfaceTone: 'light',
 };
 
-export default BridgeCarpenterEdition;
+export default BridgeCarpenterShadowWorld;

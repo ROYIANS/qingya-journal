@@ -1,76 +1,67 @@
-import { useState } from 'react';
 import { resolveAssetPath } from '../../utils/text';
 import type { ExperimentalEditionProps } from '../types';
 
-function CinemaDoomsdayEdition({ article, fontSize }: ExperimentalEditionProps) {
-  const [highlightSatire, setHighlightSatire] = useState(true);
+function SiliconValleyCinemaWorld({ article, fontSize }: ExperimentalEditionProps) {
   const sizeClass =
     fontSize === 'sm' ? 'reader-sm' : fontSize === 'lg' ? 'reader-lg' : 'reader-md';
 
   return (
-    <div>
-      <header className="reader-measure" style={{ marginBottom: '2rem' }}>
-        <div className="ed-marquee">
-          <div className="ed-exchange-head" style={{ marginBottom: '0.85rem' }}>
-            <span className="ed-mini-label">DEC 2026 · 贺岁档排片表</span>
-            <button
-              type="button"
-              className={`ed-persp-btn ${highlightSatire ? 'active' : ''}`}
-              onClick={() => setHighlightSatire((v) => !v)}
-            >
-              {highlightSatire ? '反讽高亮：开' : '反讽高亮：关'}
-            </button>
-          </div>
-          <div className="ed-marquee-row">
-            <div className="ed-marquee-hall">
-              <div className="ed-marquee-code">HALL 01 · 硅谷寓言</div>
-              <div className="ed-marquee-name">把科技焦虑打包成贺岁档</div>
-              <div className="ed-marquee-note">场次：十二月 · 满座</div>
-            </div>
-            <div className="ed-marquee-hall">
-              <div className="ed-marquee-code">HALL 02 · 现实沙粒</div>
-              <div className="ed-marquee-name">鞋里倒不出来的那粒沙</div>
-              <div className="ed-marquee-note">场次：日常循环放映</div>
-            </div>
+    <div className="sw-w2406">
+      <header className="sw2406-hero">
+        <div className="sw2406-watermark" aria-hidden="true">
+          DUNESDAY · 2026
+        </div>
+        <div className="sw-wide-wrap" style={{ position: 'relative', zIndex: 1, width: '100%' }}>
+          <div className="sw2406-tag">BOX OFFICE SATIRE · NO. 004 · 2026.12.24</div>
+          <h1 className="sw2406-title">{article.title}</h1>
+          <p className="sw-sub" style={{ maxWidth: '38rem' }}>
+            {article.subtitle}
+          </p>
+          <div className="sw-meta-line">
+            <span>仿 {article.inspiredAuthor}</span>
+            <span>{article.genre}</span>
+            <span className="tabular-nums">{article.wordCount} 字</span>
           </div>
         </div>
-
-        <div className="ed-tin-kicker">
-          <span>{article.genre}</span>
-          <span>·</span>
-          <span>仿 {article.inspiredAuthor}</span>
-        </div>
-        <h1 className="reader-title">{article.title}</h1>
-        <p className="reader-subtitle">{article.subtitle}</p>
       </header>
 
-      <figure className="reader-plate-measure reader-figure">
+      <article className={`sw-prose-col book-prose ${sizeClass}`}>
+        {article.blocks.slice(0, 4).map((b, i) => (
+          <p key={`p1-${i}`} className={i === 0 ? 'sw-dropcap' : undefined}>
+            {b.text}
+          </p>
+        ))}
+      </article>
+
+      <section className="sw2406-band" aria-label="影评金句">
+        <blockquote>
+          “在银幕上，所有模糊不清的焦虑都被捏成了具体的、有鼻子有眼的活人——电影院成了最便宜的情绪代工厂。”
+        </blockquote>
+      </section>
+
+      <figure className="sw-full-plate" style={{ paddingTop: '4.5rem' }}>
         <img
           src={resolveAssetPath(article.image)}
           alt={article.imageCaption || article.title}
-          className="plate-img"
         />
-        <figcaption className="reader-figcaption">{article.imageCaption}</figcaption>
+        {article.imageCaption && <figcaption>{article.imageCaption}</figcaption>}
       </figure>
 
-      <article className={`reader-measure book-prose ${sizeClass}`}>
-        {article.blocks.map((block, idx) => (
-          <p
-            key={idx}
-            className={highlightSatire && idx === 4 ? 'ed-satire-mark' : undefined}
-          >
-            {block.text}
-          </p>
+      <article className={`sw-prose-col book-prose ${sizeClass}`}>
+        {article.blocks.slice(4).map((b, i) => (
+          <p key={`p2-${i}`}>{b.text}</p>
         ))}
       </article>
     </div>
   );
 }
 
-CinemaDoomsdayEdition.editionMeta = {
+SiliconValleyCinemaWorld.editionMeta = {
   articleId: '20261224-06',
-  editionBadge: '实验版 · 贺岁档排片表',
-  editionTitle: '影院排片表杂文版',
+  editionBadge: '',
+  editionTitle: '影院黑与荧光黄海报版',
+  fullBleed: true,
+  surfaceTone: 'dark',
 };
 
-export default CinemaDoomsdayEdition;
+export default SiliconValleyCinemaWorld;

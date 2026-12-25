@@ -1,0 +1,1058 @@
+/* =========================================================
+   NO. 001 – NO. 004 全部 20 篇独立全屏视觉世界样式
+   每篇独占 100vw，独立色系与平面构图，零表单/小玩具，移动端零溢出
+   ========================================================= */
+
+/* Shared helpers for standalone worlds */
+.sw-prose-col {
+  max-width: 42rem;
+  margin: 0 auto;
+  padding: 4rem 1.5rem;
+}
+
+.sw-wide-wrap {
+  max-width: 74rem;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .sw-wide-wrap {
+    padding: 0 clamp(2rem, 5vw, 4.5rem);
+  }
+}
+
+.sw-full-plate {
+  margin: 0;
+  width: 100%;
+}
+
+.sw-full-plate img {
+  width: 100%;
+  max-height: 76vh;
+  object-fit: cover;
+  display: block;
+}
+
+.sw-full-plate figcaption {
+  max-width: 74rem;
+  margin: 0.85rem auto 0;
+  padding: 0 1.5rem;
+  font-family: var(--font-serif);
+  font-size: 0.76rem;
+  opacity: 0.65;
+  text-align: right;
+}
+
+/* =========================================================
+   20261224-06 《花钱进电影院围观硅谷》— 影院黑 × 酸性荧光黄
+   ========================================================= */
+.sw-w2406 {
+  background-color: #0B0D0C;
+  color: #EAEAE4;
+  --ink-primary: #EAEAE4;
+  --ink-secondary: #B2B5AE;
+  --ink-muted: #7C8078;
+  --accent: #DDF247;
+}
+.sw2406-hero {
+  min-height: 88vh;
+  display: flex;
+  align-items: flex-end;
+  padding: 6.5rem 1.5rem 4rem;
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(circle at 82% 18%, rgba(221, 242, 71, 0.14) 0%, transparent 48%), #0B0D0C;
+}
+.sw2406-watermark {
+  position: absolute;
+  top: 8%;
+  left: -1%;
+  font-family: var(--font-sans);
+  font-size: clamp(3.8rem, 15vw, 14rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  color: rgba(221, 242, 71, 0.08);
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+}
+.sw2406-tag {
+  display: inline-block;
+  background-color: #DDF247;
+  color: #0B0D0C;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  padding: 0.35rem 0.85rem;
+  margin-bottom: 1.5rem;
+}
+.sw2406-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(2.2rem, 5.6vw, 4.6rem);
+  font-weight: 700;
+  line-height: 1.2;
+  color: #F4F5EE;
+  max-width: 24ch;
+  text-wrap: balance;
+}
+.sw2406-band {
+  background-color: #DDF247;
+  color: #0B0D0C;
+  padding: 4.5rem 1.5rem;
+}
+.sw2406-band blockquote {
+  max-width: 58rem;
+  margin: 0 auto;
+  font-family: var(--font-serif);
+  font-size: clamp(1.35rem, 3.2vw, 2.35rem);
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+/* =========================================================
+   20261224-07 《平安夜的排期表》— 赤朱宣纸 × 雕塑巨字 24
+   ========================================================= */
+.sw-w2407 {
+  background-color: #F5EDE2;
+  color: #241C17;
+  --ink-primary: #241C17;
+  --ink-secondary: #5C4B40;
+  --ink-muted: #8C7A6C;
+  --accent: #B52D22;
+}
+.sw2407-hero {
+  min-height: 92vh;
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: center;
+  padding: 6rem 1.5rem 4rem;
+  max-width: 78rem;
+  margin: 0 auto;
+  gap: 2rem;
+}
+@media (min-width: 860px) {
+  .sw2407-hero {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 5rem;
+    padding: 6rem clamp(2rem, 6vw, 5rem);
+  }
+}
+.sw2407-giant-24 {
+  font-family: var(--font-serif);
+  font-size: clamp(7rem, 23vw, 20rem);
+  font-weight: 300;
+  line-height: 0.85;
+  color: #B52D22;
+  letter-spacing: -0.04em;
+  user-select: none;
+}
+.sw2407-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 4.5vw, 3.6rem);
+  font-weight: 500;
+  line-height: 1.3;
+  color: #241C17;
+}
+.sw2407-red-band {
+  background-color: #8F221A;
+  color: #F8EFE4;
+  padding: 5rem 1.5rem;
+  text-align: center;
+}
+.sw2407-red-band blockquote {
+  max-width: 50rem;
+  margin: 0 auto;
+  font-family: var(--font-serif);
+  font-size: clamp(1.25rem, 2.8vw, 1.95rem);
+  line-height: 1.85;
+}
+
+/* =========================================================
+   20261224-08 《晚十一点的便利店》— 冷青荧光 × 暖金热汤
+   ========================================================= */
+.sw-w2408 {
+  background-color: #0E1922;
+  color: #E7ECF0;
+  --ink-primary: #E7ECF0;
+  --ink-secondary: #B1C0CC;
+  --ink-muted: #768A9A;
+  --accent: #63C7BA;
+}
+.sw2408-hero {
+  position: relative;
+  min-height: 90vh;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+}
+.sw2408-hero img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.54) contrast(1.06);
+}
+.sw2408-hero-mask {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(14, 25, 34, 0.25) 0%, rgba(14, 25, 34, 0.55) 55%, #0E1922 100%);
+}
+.sw2408-hero-inner {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 66rem;
+  margin: 0 auto;
+  padding: 6rem 1.5rem 4rem;
+}
+.sw2408-clock {
+  font-family: var(--font-sans);
+  font-size: clamp(3rem, 9vw, 7rem);
+  font-weight: 300;
+  letter-spacing: 0.08em;
+  color: rgba(99, 199, 186, 0.45);
+  line-height: 1;
+  margin-bottom: 1rem;
+}
+.sw2408-dialog {
+  padding-left: 1.75rem;
+  color: #F4C380;
+}
+
+/* =========================================================
+   20261224-09 《为什么“年度总结”》— 极客暗黑数据墙 → 清醒纯白纸
+   ========================================================= */
+.sw-w2409-top {
+  background-color: #101114;
+  color: #F3F1EB;
+  padding: 7rem 1.5rem 5.5rem;
+}
+.sw2409-metrics {
+  max-width: 74rem;
+  margin: 3.5rem auto 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.25rem;
+}
+@media (min-width: 720px) {
+  .sw2409-metrics {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 3rem;
+  }
+}
+.sw2409-stat-num {
+  font-family: var(--font-sans);
+  font-size: clamp(3.2rem, 7.5vw, 6.2rem);
+  font-weight: 600;
+  line-height: 0.95;
+  color: #FF4D2E;
+}
+.sw2409-stat-cap {
+  margin-top: 0.75rem;
+  font-family: var(--font-serif);
+  font-size: 0.88rem;
+  line-height: 1.75;
+  color: #A7A9B0;
+}
+.sw-w2409-paper {
+  background-color: #F7F6F2;
+  color: #151517;
+  --ink-primary: #151517;
+  --ink-secondary: #4B4B4F;
+  padding: 5rem 0 4rem;
+}
+
+/* =========================================================
+   20261224-10 《一颗洋葱与两张发票》— 极白美术馆诗集 × 紫褐
+   ========================================================= */
+.sw-w2410 {
+  background-color: #FAF9F6;
+  color: #1F1C1E;
+  --ink-primary: #1F1C1E;
+  --ink-secondary: #5E384B;
+  --ink-muted: #8E7D85;
+  --accent: #6E3A54;
+}
+.sw2410-hero {
+  display: grid;
+  grid-template-columns: 1fr;
+  min-height: 86vh;
+}
+@media (min-width: 880px) {
+  .sw2410-hero {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.sw2410-hero-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 6rem clamp(1.5rem, 6vw, 5.5rem) 3.5rem;
+}
+.sw2410-hero-art img {
+  width: 100%;
+  height: 100%;
+  min-height: 46vh;
+  object-fit: cover;
+}
+.sw2410-poem-gallery {
+  max-width: 36rem;
+  margin: 0 auto;
+  padding: 5.5rem 1.5rem 5rem;
+}
+
+/* =========================================================
+   20261224-01 《空信箱》— 1940s 黑白硬汉电影 Film Noir
+   ========================================================= */
+.sw-w2401 {
+  background-color: #0B0C0E;
+  color: #E7E4DC;
+  --ink-primary: #E7E4DC;
+  --ink-secondary: #A9A69E;
+  --ink-muted: #74716A;
+  --accent: #C7A46B;
+}
+.sw2401-hero {
+  position: relative;
+  min-height: 92vh;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+}
+.sw2401-hero img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(1) contrast(1.24) brightness(0.5);
+}
+.sw2401-mask {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(11, 12, 14, 0.25) 0%, #0B0C0E 96%);
+}
+.sw2401-band {
+  background-color: #16181C;
+  padding: 4.5rem 1.5rem;
+  text-align: center;
+}
+.sw2401-band p {
+  max-width: 44rem;
+  margin: 0 auto;
+  font-family: var(--font-serif);
+  font-size: clamp(1.2rem, 2.5vw, 1.7rem);
+  color: #C7A46B;
+  line-height: 1.85;
+}
+
+/* =========================================================
+   20261224-02 《风雪天修补羊圈门》— 阿勒泰雪原苍白蓝 × 原木
+   ========================================================= */
+.sw-w2402 {
+  background-color: #E9EFF4;
+  color: #241F1B;
+  --ink-primary: #241F1B;
+  --ink-secondary: #534A43;
+  --ink-muted: #7C8791;
+  --accent: #5A7B96;
+}
+.sw2402-hero {
+  padding: 7.5rem 1.5rem 4rem;
+  max-width: 72rem;
+  margin: 0 auto;
+}
+.sw2402-tilted {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(2.3rem, 6vw, 4.8rem);
+  font-weight: 500;
+  line-height: 1.2;
+  color: #241F1B;
+  display: inline-block;
+  transform: rotate(-1.4deg);
+  transform-origin: left center;
+}
+
+/* =========================================================
+   20261224-03 《走廊尽头的低门》— 混凝土逐日向内挤压收窄空间
+   ========================================================= */
+.sw-w2403 {
+  width: 100%;
+}
+.sw2403-hero {
+  background-color: #D8D4CD;
+  color: #1C1B19;
+  padding: 7rem 1.5rem 4.5rem;
+  text-align: center;
+}
+.sw2403-tier {
+  width: 100%;
+  padding: 5rem 1.5rem;
+}
+.sw2403-tier-0 { background-color: #CCC7BF; color: #1C1B19; --ink-primary: #1C1B19; }
+.sw2403-tier-1 { background-color: #A8A39B; color: #171614; --ink-primary: #171614; }
+.sw2403-tier-2 { background-color: #5C5852; color: #EFECE6; --ink-primary: #EFECE6; }
+.sw2403-tier-3 { background-color: #191817; color: #E8E4DC; --ink-primary: #E8E4DC; }
+
+.sw2403-inner {
+  margin: 0 auto;
+  width: 100%;
+}
+.sw2403-w-0 { max-width: 48rem; }
+.sw2403-w-1 { max-width: 41rem; }
+.sw2403-w-2 { max-width: 34rem; }
+.sw2403-w-3 { max-width: 28rem; }
+
+.sw2403-date {
+  font-family: var(--font-serif);
+  font-size: clamp(1.6rem, 3.6vw, 2.5rem);
+  font-weight: 300;
+  letter-spacing: 0.16em;
+  opacity: 0.65;
+  margin-bottom: 1.5rem;
+}
+
+/* =========================================================
+   20261224-04 《隔着玻璃读完的那一页》— 墨绿天鹅绒 × 三重嵌套书页
+   ========================================================= */
+.sw-w2404 {
+  background-color: #10231B;
+  color: #EDE6D8;
+  padding: 7rem 1rem 5rem;
+}
+@media (min-width: 640px) {
+  .sw-w2404 {
+    padding: 7.5rem 2.5rem 6rem;
+  }
+}
+.sw2404-frame-1 {
+  max-width: 68rem;
+  margin: 0 auto;
+  background-color: #F4EEE2;
+  color: #1E1C19;
+  --ink-primary: #1E1C19;
+  padding: clamp(1.5rem, 5vw, 4.5rem);
+}
+.sw2404-frame-2 {
+  margin-top: 2.5rem;
+  background-color: #152D23;
+  color: #EFE8DB;
+  --ink-primary: #EFE8DB;
+  padding: clamp(1.5rem, 4.5vw, 3.75rem);
+}
+.sw2404-frame-3 {
+  margin-top: 2.5rem;
+  background-color: #F4EEE2;
+  color: #1E1C19;
+  --ink-primary: #1E1C19;
+  padding: clamp(1.5rem, 4vw, 3.25rem);
+}
+
+/* =========================================================
+   20261224-05 《冻土上的两盏灯》— 铁青木刻夜 × 双点孤灯余烬
+   ========================================================= */
+.sw-w2405 {
+  background-color: #0D1217;
+  color: #E7E3DA;
+  --ink-primary: #E7E3DA;
+  --ink-secondary: #A9AEB4;
+  --accent: #DF5A2B;
+}
+.sw2405-hero {
+  min-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 6rem 1.5rem;
+}
+.sw2405-embers {
+  display: flex;
+  gap: 5.5rem;
+  margin: 3rem 0;
+}
+.sw2405-ember {
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  background-color: #E46030;
+  box-shadow: 0 0 36px 14px rgba(228, 96, 48, 0.42);
+}
+
+/* =========================================================
+   20261223-01 《修桥木工夜见影》— 古籍黄宣 × 徽墨 × 印泥朱砂
+   ========================================================= */
+.sw-w2301 {
+  background-color: #F2E9D8;
+  color: #1B1814;
+  --ink-primary: #1B1814;
+  --ink-secondary: #534A3F;
+  --accent: #A8241C;
+}
+.sw2301-black-band {
+  background-color: #141311;
+  color: #EFE7D8;
+  padding: 5rem 1.5rem;
+  text-align: center;
+}
+.sw2301-seal {
+  display: inline-block;
+  background-color: #A8241C;
+  color: #F5EFE2;
+  padding: 0.35rem 0.7rem;
+  font-family: var(--font-serif);
+  font-size: 0.78rem;
+  letter-spacing: 0.25em;
+  margin-bottom: 1.5rem;
+}
+
+/* =========================================================
+   20261223-02 《暖气片漏水的周二》— 搪瓷纯白 × 极致负空间
+   ========================================================= */
+.sw-w2302 {
+  background-color: #FAFAF8;
+  color: #151719;
+  --ink-primary: #151719;
+  --ink-secondary: #585D63;
+  --accent: #4B7190;
+}
+.sw2302-hero {
+  min-height: 86vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 5rem 1.5rem;
+}
+.sw2302-drop {
+  width: 10px;
+  height: 14px;
+  border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
+  background-color: #4B7190;
+  margin-bottom: 2.5rem;
+}
+.sw2302-prose p {
+  margin-bottom: 2.4em !important;
+}
+
+/* =========================================================
+   20261223-03 《寄往旧址的退信》— 维也纳羊皮纸 × 巨型绛紫退信戳
+   ========================================================= */
+.sw-w2303 {
+  background-color: #E8DFD0;
+  color: #221B18;
+  --ink-primary: #221B18;
+  --ink-secondary: #5A4B45;
+  --accent: #542F69;
+}
+.sw2303-hero {
+  position: relative;
+  min-height: 84vh;
+  display: flex;
+  align-items: center;
+  padding: 6rem 1.5rem 4rem;
+  overflow: hidden;
+}
+.sw2303-stamp {
+  position: absolute;
+  right: 5%;
+  top: 18%;
+  padding: 1.1rem 2rem;
+  background-color: rgba(84, 47, 105, 0.12);
+  color: #542F69;
+  font-family: var(--font-serif);
+  text-align: center;
+  transform: rotate(-11deg);
+  pointer-events: none;
+}
+.sw2303-purple-band {
+  background-color: #361E45;
+  color: #EFE7F4;
+  padding: 5rem 1.5rem;
+  text-align: center;
+}
+
+/* =========================================================
+   20261223-04 《三号站台的维修公告》— 荒诞浓雾剧场 × 左右舞台
+   ========================================================= */
+.sw-w2304 {
+  background-color: #16181A;
+  color: #E2E5E9;
+  --ink-primary: #E2E5E9;
+  --ink-secondary: #9EA6AE;
+  --accent: #C7CFD8;
+}
+.sw2304-hero {
+  min-height: 86vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 6rem 1.5rem;
+  background: radial-gradient(ellipse at 50% 0%, rgba(226, 232, 240, 0.14) 0%, transparent 62%), #16181A;
+}
+.sw2304-board {
+  width: min(560px, 90vw);
+  min-height: 110px;
+  background-color: #212529;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 2.5rem;
+  font-family: var(--font-serif);
+  font-size: 0.78rem;
+  letter-spacing: 0.35em;
+  color: #6B737C;
+}
+.sw2304-stage-band {
+  width: 100%;
+  background-color: #1E2226;
+  padding: 2rem 1.5rem;
+  margin: 2rem 0;
+  color: #969FA8;
+  font-family: var(--font-serif);
+}
+.sw2304-stage-band p {
+  max-width: 58rem;
+  margin: 0 auto;
+  text-indent: 0 !important;
+}
+
+/* =========================================================
+   20261223-05 《自动贩卖机前的四十七分钟》— 红白瑞士时间编目矩阵
+   ========================================================= */
+.sw-w2305 {
+  background-color: #F4F2EC;
+  color: #17191B;
+  --ink-primary: #17191B;
+  --ink-secondary: #4E5358;
+  --accent: #C92A2A;
+}
+.sw2305-red-hero {
+  background-color: #C92A2A;
+  color: #FAF8F4;
+  padding: 7.5rem 1.5rem 5rem;
+}
+.sw2305-time-giant {
+  font-family: var(--font-sans);
+  font-size: clamp(2.8rem, 9.5vw, 8rem);
+  font-weight: 700;
+  line-height: 0.92;
+  letter-spacing: -0.04em;
+}
+.sw2305-sec-bar {
+  background-color: #17191B;
+  color: #F4F2EC;
+  padding: 1.5rem 1.5rem;
+  margin: 2.5rem 0 1.5rem;
+}
+.sw2305-sec-bar h2 {
+  max-width: 64rem;
+  margin: 0 auto;
+  font-family: var(--font-sans);
+  font-size: clamp(1.3rem, 3vw, 2rem);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+}
+.sw2305-row {
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: 0.9rem 1.5rem;
+  display: grid;
+  grid-template-columns: 3.5rem minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: baseline;
+  font-family: var(--font-serif);
+}
+
+/* =========================================================
+   20261222-01 《冬至前后的灰萝卜》— 青灰瓷纸 × 萝卜青绿
+   ========================================================= */
+.sw-w2201 {
+  background-color: #EAECE7;
+  color: #212925;
+  --ink-primary: #212925;
+  --ink-secondary: #4D5C54;
+  --accent: #3F6051;
+}
+.sw2201-green-band {
+  background-color: #2E4238;
+  color: #EAECE7;
+  padding: 5rem 1.5rem;
+  text-align: center;
+}
+
+/* =========================================================
+   20261222-02 《失踪索引残页的补注》— 暗褐亚麻珍本 × 古典双栏注疏
+   ========================================================= */
+.sw-w2202-cover {
+  background-color: #1D1713;
+  color: #EAE0CF;
+  min-height: 86vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 6rem 1.5rem;
+}
+.sw2202-gold-num {
+  font-family: var(--font-serif);
+  font-size: clamp(4.5rem, 13vw, 10rem);
+  font-weight: 300;
+  color: rgba(206, 168, 107, 0.36);
+  line-height: 1.08;
+  margin-bottom: 2.25rem;
+}
+.sw-w2202-body {
+  background-color: #EFE7D8;
+  color: #221B16;
+  --ink-primary: #221B16;
+  --ink-secondary: #5B4E42;
+  padding: 5rem 0;
+}
+
+/* =========================================================
+   20261222-03 《轻城·萨尔维亚》— 盐白天光 × 地中海蔚蓝悬挑阶梯
+   ========================================================= */
+.sw-w2203 {
+  background-color: #F1F6FA;
+  color: #162230;
+  --ink-primary: #162230;
+  --ink-secondary: #475E75;
+  --accent: #275B8C;
+}
+.sw2203-hero {
+  min-height: 84vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 7rem 1.5rem 4rem;
+  background: linear-gradient(180deg, #CFE2F2 0%, #F1F6FA 100%);
+}
+.sw2203-tier {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 3.5rem 1.5rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+@media (min-width: 780px) {
+  .sw2203-tier {
+    grid-template-columns: 180px minmax(0, 38rem);
+    gap: 3rem;
+  }
+  .sw2203-shift-1 { padding-left: 7vw; }
+  .sw2203-shift-2 { padding-left: 14vw; }
+}
+.sw2203-elev {
+  font-family: var(--font-sans);
+  font-size: clamp(2.2rem, 4.5vw, 3.6rem);
+  font-weight: 300;
+  color: rgba(39, 91, 140, 0.32);
+  line-height: 1;
+}
+
+/* =========================================================
+   20261222-04 《末班电车经过河口时》— 铅灰河水夜 × 仓库橘灯
+   ========================================================= */
+.sw-w2204 {
+  background-color: #11191F;
+  color: #E0E6EA;
+  --ink-primary: #E0E6EA;
+  --ink-secondary: #9EABB5;
+  --accent: #E68A3C;
+}
+.sw2204-tide {
+  background: linear-gradient(90deg, #16232C 0%, #241D18 100%);
+  padding: 4.5rem 1.5rem;
+  margin: 2.5rem 0;
+}
+.sw2204-tide p {
+  max-width: 52rem;
+  margin: 0 auto;
+  font-family: var(--font-serif);
+  font-size: clamp(1.1rem, 2.3vw, 1.5rem);
+  line-height: 1.95;
+  color: #F0C493;
+  text-indent: 0 !important;
+}
+
+/* =========================================================
+   20261222-05 《七楼停电夜的笔录》— 停电 22 分钟明暗反转罗生门
+   ========================================================= */
+.sw-w2205-hero {
+  background-color: #0E0D0C;
+  color: #EDE6DA;
+  min-height: 88vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 6rem 1.5rem;
+}
+.sw2205-brass-clock {
+  font-family: var(--font-sans);
+  font-size: clamp(2.8rem, 9.5vw, 7.8rem);
+  font-weight: 300;
+  letter-spacing: 0.04em;
+  color: #C99D4E;
+  line-height: 1;
+  margin-bottom: 1.5rem;
+}
+.sw2205-band {
+  width: 100%;
+  padding: 5.5rem 1.5rem;
+}
+.sw2205-band-0 { background-color: #181614; color: #EAE4D9; --ink-primary: #EAE4D9; }
+.sw2205-band-1 { background-color: #ECE6DA; color: #1A1815; --ink-primary: #1A1815; }
+.sw2205-band-2 { background-color: #141311; color: #EAE4D9; --ink-primary: #EAE4D9; }
+.sw2205-band-3 { background-color: #DFD7C8; color: #1A1815; --ink-primary: #1A1815; }
+.sw2205-witness-head {
+  font-family: var(--font-serif);
+  font-size: clamp(1.35rem, 3vw, 2rem);
+  font-weight: 500;
+  color: #C99D4E;
+  margin: 0 0 1.75rem;
+}
+
+/* =========================================================
+   Editorial Shared Helpers for Archive Worlds
+   ========================================================= */
+.sw-kicker {
+  font-size: 11px;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 1.25rem;
+}
+
+.sw-display-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(2.1rem, 5.2vw, 4.2rem);
+  font-weight: 500;
+  line-height: 1.24;
+  letter-spacing: 0.02em;
+}
+
+.sw-sub {
+  margin: 1.15rem 0 0;
+  font-family: var(--font-serif);
+  font-size: clamp(0.92rem, 1.4vw, 1.05rem);
+  line-height: 1.8;
+  opacity: 0.72;
+}
+
+.sw-meta-line {
+  margin-top: 2rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem 1.25rem;
+  font-family: var(--font-serif);
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  opacity: 0.62;
+}
+
+.sw-dropcap {
+  text-indent: 0 !important;
+}
+
+.sw-dropcap::first-letter {
+  float: left;
+  font-family: var(--font-serif);
+  font-size: 3.35em;
+  line-height: 0.9;
+  padding-right: 0.16em;
+  padding-top: 0.06em;
+  color: var(--accent);
+}
+
+/* Magazine 2-column prose on desktop, single column on mobile */
+.sw-two-col {
+  max-width: 68rem;
+  margin: 0 auto;
+  padding: 4rem 1.5rem;
+  column-count: 1;
+}
+
+@media (min-width: 860px) {
+  .sw-two-col {
+    column-count: 2;
+    column-gap: clamp(2.5rem, 5vw, 4.5rem);
+    padding: 4.5rem clamp(2rem, 5vw, 4.5rem);
+  }
+}
+
+.sw-two-col p {
+  break-inside: avoid-column;
+}
+
+/* 50/50 split hero for book-like worlds (20261223-01, 20261222-01) */
+.sw-split-hero {
+  display: grid;
+  grid-template-columns: 1fr;
+  min-height: 88vh;
+}
+
+@media (min-width: 900px) {
+  .sw-split-hero {
+    grid-template-columns: 1fr 1fr;
+    min-height: 96vh;
+  }
+}
+
+.sw-split-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 6rem clamp(1.5rem, 6vw, 5rem) 3.5rem;
+}
+
+.sw-split-art {
+  min-height: 46vh;
+  overflow: hidden;
+  position: relative;
+}
+
+.sw-split-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* 20261224-10 Poem gallery typography */
+.sw2410-poem-line {
+  margin: 0 0 0.55rem;
+  font-family: var(--font-serif);
+  font-size: clamp(1.06rem, 1.6vw, 1.24rem);
+  line-height: 2;
+  letter-spacing: 0.03em;
+  color: #1F1C1E;
+}
+
+.sw2410-poem-gap {
+  margin: 0 0 2.6rem;
+  font-family: var(--font-serif);
+  font-size: clamp(1.06rem, 1.6vw, 1.24rem);
+  line-height: 2;
+  letter-spacing: 0.03em;
+  color: #5E384B;
+}
+
+/* 20261223-04 Beckett left/right stage blocking */
+.sw2304-stage-grid {
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.sw2304-line {
+  max-width: 34rem;
+  margin-bottom: 1.45rem;
+  font-family: var(--font-serif);
+  line-height: 1.95;
+}
+
+.sw2304-line-a {
+  margin-right: auto;
+  color: #E2E5E9;
+}
+
+.sw2304-line-b {
+  margin-left: auto;
+  color: #C7CFD8;
+}
+
+.sw2304-speaker {
+  display: inline-block;
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  padding: 0.1rem 0.45rem;
+  margin-right: 0.65rem;
+  background-color: rgba(226, 229, 233, 0.12);
+  color: #F4F6F8;
+  vertical-align: 0.1em;
+}
+
+/* 20261223-05 Inventory row index */
+.sw2305-row-num {
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #C92A2A;
+  letter-spacing: 0.08em;
+}
+
+.sw2305-row-text {
+  margin: 0;
+  line-height: 1.95;
+  text-indent: 0 !important;
+}
+
+.sw2305-row-alt {
+  background-color: rgba(23, 25, 27, 0.04);
+}
+
+/* 20261222-02 Borges archival footnotes */
+.sw2202-notes {
+  max-width: 68rem;
+  margin: 1rem auto 0;
+  padding: 2.5rem 1.5rem 0;
+}
+
+@media (min-width: 860px) {
+  .sw2202-notes {
+    padding: 2.5rem clamp(2rem, 5vw, 4.5rem) 0;
+  }
+}
+
+.sw2202-notes-label {
+  font-size: 11px;
+  letter-spacing: 0.26em;
+  color: #8A6A3A;
+  margin-bottom: 1rem;
+}
+
+.sw2202-note-item {
+  margin: 0 0 0.85rem;
+  font-family: var(--font-serif);
+  font-size: 0.88rem;
+  line-height: 1.9;
+  color: #5B4E42;
+}
+
+/* 20261222-04 Woolf alternating river drift */
+.sw2204-drift-wrap {
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+}
+
+.sw2204-voice {
+  max-width: 39rem;
+  margin-bottom: 2.75rem;
+}
+
+.sw2204-voice-0 { margin-right: auto; }
+.sw2204-voice-1 { margin-left: auto; margin-right: auto; }
+.sw2204-voice-2 { margin-left: auto; }
+
+.sw2204-voice-tag {
+  font-size: 11px;
+  letter-spacing: 0.28em;
+  color: #E68A3C;
+  margin-bottom: 0.75rem;
+  font-family: var(--font-serif);
+}
+

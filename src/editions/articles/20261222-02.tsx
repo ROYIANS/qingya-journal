@@ -1,67 +1,74 @@
 import { resolveAssetPath } from '../../utils/text';
 import type { ExperimentalEditionProps } from '../types';
 
-function MissingIndexEdition({ article, fontSize }: ExperimentalEditionProps) {
+function MissingIndexCodexWorld({ article, fontSize }: ExperimentalEditionProps) {
   const sizeClass =
     fontSize === 'sm' ? 'reader-sm' : fontSize === 'lg' ? 'reader-lg' : 'reader-md';
 
   return (
     <div>
-      <header style={{ marginBottom: '2.25rem' }}>
-        <div className="ed-critique-rubric" style={{ marginBottom: '0.7rem' }}>
-          <span>MONTEVIDEO ARCHIVE · 1978 · FOLIO p.142</span>
-          <span>扉页已撕去 · 伪学术考据</span>
+      <header className="sw-w2202-cover">
+        <div className="sw2202-gold-num tabular-nums" aria-hidden="true">
+          p.142
         </div>
-        <h1 className="ed-critique-title">{article.title}</h1>
-        <p className="ed-critique-sub">
-          {article.subtitle} · 仿 {article.inspiredAuthor}
-        </p>
+        <div className="sw-kicker" style={{ color: '#CEA86B' }}>
+          MONTEVIDEO CODEX · 1978 · PSEUDO-PHILOLOGY
+        </div>
+        <h1 className="sw-display-title" style={{ maxWidth: '16ch' }}>
+          {article.title}
+        </h1>
+        <p className="sw-sub">{article.subtitle}</p>
+        <div className="sw-meta-line" style={{ justifyContent: 'center' }}>
+          <span>仿 {article.inspiredAuthor}</span>
+          <span>{article.inspiredWork}</span>
+          <span className="tabular-nums">{article.wordCount} 字</span>
+        </div>
       </header>
 
-      <div className="ed-borges-grid">
-        <article className={`book-prose ${sizeClass}`}>
-          {article.blocks.map((b, i) => (
-            <p key={i} className={i === 0 ? 'ed-dropcap' : undefined}>
+      <section className="sw-w2202-body">
+        <article className={`sw-two-col book-prose ${sizeClass}`}>
+          {article.blocks.slice(0, 4).map((b, i) => (
+            <p key={`p1-${i}`} className={i === 0 ? 'sw-dropcap' : undefined}>
               {b.text}
             </p>
           ))}
         </article>
 
-        <aside className="ed-borges-margin" aria-label="考据旁注与图版">
-          <figure style={{ margin: 0 }}>
-            <img
-              src={resolveAssetPath(article.image)}
-              alt={article.imageCaption || article.title}
-              className="plate-img"
-            />
-            <figcaption className="reader-figcaption">{article.imageCaption}</figcaption>
-          </figure>
+        <figure className="sw-full-plate" style={{ margin: '1.5rem 0' }}>
+          <img
+            src={resolveAssetPath(article.image)}
+            alt={article.imageCaption || article.title}
+          />
+          {article.imageCaption && <figcaption>{article.imageCaption}</figcaption>}
+        </figure>
 
-          <div className="ed-borges-note">
-            <div className="ed-mini-label" style={{ marginBottom: '0.45rem' }}>
-              书志档案 · 十六开亚麻布本
-            </div>
-            书脊无烫金字样，扉页已撕去，仅余一百四十二页密密麻麻的索引残页。
-          </div>
-
-          {(article.footnotes ?? []).map((note, idx) => (
-            <div key={idx} className="ed-borges-note">
-              <div className="ed-mini-label" style={{ marginBottom: '0.35rem' }}>
-                考据补注 〔{idx + 1}〕
-              </div>
-              {note}
-            </div>
+        <article className={`sw-two-col book-prose ${sizeClass}`}>
+          {article.blocks.slice(4).map((b, i) => (
+            <p key={`p2-${i}`}>{b.text}</p>
           ))}
-        </aside>
-      </div>
+        </article>
+
+        {article.footnotes && article.footnotes.length > 0 && (
+          <aside className="sw2202-notes" aria-label="考据补注">
+            <div className="sw2202-notes-label">ARCHIVAL FOOTNOTES · 文献补注</div>
+            {article.footnotes.map((note, idx) => (
+              <p key={`fn-${idx}`} className="sw2202-note-item">
+                {note}
+              </p>
+            ))}
+          </aside>
+        )}
+      </section>
     </div>
   );
 }
 
-MissingIndexEdition.editionMeta = {
+MissingIndexCodexWorld.editionMeta = {
   articleId: '20261222-02',
-  editionBadge: '实验版 · 残页互文旁注',
-  editionTitle: '博尔赫斯考据双栏注疏版',
+  editionBadge: '',
+  editionTitle: '暗褐亚麻珍本双栏注疏版',
+  fullBleed: true,
+  surfaceTone: 'light',
 };
 
-export default MissingIndexEdition;
+export default MissingIndexCodexWorld;

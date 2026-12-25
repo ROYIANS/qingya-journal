@@ -1,81 +1,49 @@
 import { resolveAssetPath } from '../../utils/text';
 import type { ExperimentalEditionProps } from '../types';
 
-function OnionAndReceiptsEdition({ article, fontSize }: ExperimentalEditionProps) {
-  const sizeClass =
-    fontSize === 'sm' ? 'reader-sm' : fontSize === 'lg' ? 'reader-lg' : 'reader-md';
-
+function OnionReceiptsGalleryWorld({ article }: ExperimentalEditionProps) {
   return (
-    <div>
-      <header className="ed-seventh-title-grid" style={{ maxWidth: 'var(--measure-journal)', marginBottom: '2.5rem' }}>
-        <div>
-          <div className="ed-tin-kicker">
-            <span>{article.genre}</span>
-            <span>·</span>
+    <div className="sw-w2410">
+      <header className="sw2410-hero">
+        <div className="sw2410-hero-text">
+          <div className="sw-kicker">MODERN POETRY · GALLERY EDITION</div>
+          <h1 className="sw-display-title">{article.title}</h1>
+          <p className="sw-sub">{article.subtitle}</p>
+          <div className="sw-meta-line">
             <span>仿 {article.inspiredAuthor}</span>
+            <span>{article.inspiredWork}</span>
+            <span className="tabular-nums">{article.wordCount} 字</span>
           </div>
-          <h1 className="reader-title">{article.title}</h1>
-          <p className="reader-subtitle">{article.subtitle}</p>
         </div>
-        <aside className="ed-vert-short" aria-hidden="true">
-          一颗洋葱，不写年终总结。
-        </aside>
+
+        <div className="sw2410-hero-art">
+          <img
+            src={resolveAssetPath(article.image)}
+            alt={article.imageCaption || article.title}
+          />
+        </div>
       </header>
 
-      <div className="ed-poem-stage">
-        <article className={`book-prose ${sizeClass}`}>
-          {article.blocks.map((block, idx) => (
-            <p key={idx} className={block.type === 'poem_gap' ? 'poem-gap' : 'poem-line'}>
-              {block.text}
-            </p>
-          ))}
-        </article>
-
-        <aside style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
-          <figure style={{ margin: 0 }}>
-            <img
-              src={resolveAssetPath(article.image)}
-              alt={article.imageCaption || article.title}
-              className="plate-img"
-            />
-            <figcaption className="reader-figcaption">{article.imageCaption}</figcaption>
-          </figure>
-
-          <div className="ed-thermal-slip" aria-label="十二月二十四日超市小票">
-            <div className="ed-mini-label" style={{ marginBottom: '0.65rem' }}>
-              收银热敏票 · 12/24
-            </div>
-            <div className="ed-thermal-row">
-              <span>洋葱 × 1</span>
-              <span className="tabular-nums">¥ 2.40</span>
-            </div>
-            <div className="ed-thermal-row">
-              <span>青菜 × 2 把</span>
-              <span className="tabular-nums">¥ 6.80</span>
-            </div>
-            <div className="ed-thermal-row">
-              <span>鸡蛋 × 1 盒</span>
-              <span className="tabular-nums">¥ 14.50</span>
-            </div>
-            <div className="ed-thermal-row">
-              <span>垃圾袋 × 1 卷</span>
-              <span className="tabular-nums">¥ 5.90</span>
-            </div>
-            <div className="ed-thermal-total">
-              <span>日常小计</span>
-              <span className="tabular-nums">¥ 29.60</span>
-            </div>
-          </div>
-        </aside>
-      </div>
+      <article className="sw2410-poem-gallery" aria-label="诗歌正文">
+        {article.blocks.map((b, i) => (
+          <p
+            key={`poem-${i}`}
+            className={b.type === 'poem_gap' ? 'sw2410-poem-gap' : 'sw2410-poem-line'}
+          >
+            {b.text}
+          </p>
+        ))}
+      </article>
     </div>
   );
 }
 
-OnionAndReceiptsEdition.editionMeta = {
+OnionReceiptsGalleryWorld.editionMeta = {
   articleId: '20261224-10',
-  editionBadge: '实验版 · 诗行与热敏小票',
-  editionTitle: '现代诗与超市小票对开版',
+  editionBadge: '',
+  editionTitle: '极白美术馆诗集版',
+  fullBleed: true,
+  surfaceTone: 'light',
 };
 
-export default OnionAndReceiptsEdition;
+export default OnionReceiptsGalleryWorld;

@@ -1,60 +1,75 @@
 import { resolveAssetPath } from '../../utils/text';
 import type { ExperimentalEditionProps } from '../types';
 
-function LastTramEstuaryEdition({ article, fontSize }: ExperimentalEditionProps) {
+function detectVoiceMeta(text: string, fallbackIndex: number): { tag: string; lane: number } {
+  if (text.includes('陈说')) return { tag: '第一声部 · 陈', lane: 0 };
+  if (text.includes('林说')) return { tag: '第二声部 · 林', lane: 1 };
+  if (text.includes('周说')) return { tag: '第三声部 · 周', lane: 2 };
+  return { tag: `声部 ${fallbackIndex + 1}`, lane: fallbackIndex % 3 };
+}
+
+function EstuaryLastTramWorld({ article, fontSize }: ExperimentalEditionProps) {
   const sizeClass =
     fontSize === 'sm' ? 'reader-sm' : fontSize === 'lg' ? 'reader-lg' : 'reader-md';
 
   return (
-    <div>
-      <header className="ed-seventh-title-grid" style={{ maxWidth: 'var(--measure-journal)', marginBottom: '2.25rem' }}>
-        <div>
-          <div className="ed-tin-kicker">
-            <span>STREAM OF CONSCIOUSNESS · 复调独白</span>
-            <span>·</span>
-            <span>仿 {article.inspiredAuthor}</span>
-          </div>
-          <h1 className="ed-critique-title">{article.title}</h1>
-          <p className="ed-critique-sub">{article.subtitle}</p>
-        </div>
-        <aside className="ed-vert-short" aria-hidden="true">
-          铁桥下的河水，一块缓慢起伏的铅板。
-        </aside>
-      </header>
-
-      <figure className="reader-plate-measure reader-figure">
+    <div className="sw-w2204">
+      <header className="sw2408-hero">
         <img
           src={resolveAssetPath(article.image)}
           alt={article.imageCaption || article.title}
-          className="plate-img"
         />
-        <figcaption className="reader-figcaption">{article.imageCaption}</figcaption>
-      </figure>
+        <div
+          className="sw2408-hero-mask"
+          style={{
+            background:
+              'linear-gradient(180deg, rgba(17, 25, 31, 0.25) 0%, rgba(17, 25, 31, 0.65) 55%, #11191F 100%)',
+          }}
+          aria-hidden="true"
+        />
+        <div className="sw2408-hero-inner">
+          <div className="sw-kicker">THREE VOICES · ESTUARY NIGHT TRAM</div>
+          <h1 className="sw-display-title">{article.title}</h1>
+          <p className="sw-sub">{article.subtitle}</p>
+          <div className="sw-meta-line">
+            <span>仿 {article.inspiredAuthor}</span>
+            <span>{article.inspiredWork}</span>
+            <span className="tabular-nums">{article.wordCount} 字</span>
+          </div>
+        </div>
+      </header>
 
-      <article className={`book-prose ${sizeClass}`}>
-        {article.blocks.map((block, idx) => {
-          if (block.type === 'interlude') {
+      <div style={{ paddingBottom: '4.5rem' }}>
+        {article.blocks.map((b, i) => {
+          if (b.type === 'interlude') {
             return (
-              <div key={idx} className="ed-woolf-tide">
-                <p style={{ marginBottom: 0, textIndent: 0 }}>{block.text}</p>
-              </div>
+              <section key={`tide-${i}`} className="sw2204-tide" aria-label="河口自然插曲">
+                <p>{b.text}</p>
+              </section>
             );
           }
+
+          const { tag, lane } = detectVoiceMeta(b.text, i);
           return (
-            <p key={idx} className={idx % 2 === 1 ? 'ed-woolf-drift-a' : 'ed-woolf-drift-b'}>
-              {block.text}
-            </p>
+            <div key={`voice-${i}`} className="sw2204-drift-wrap">
+              <div className={`sw2204-voice sw2204-voice-${lane} book-prose ${sizeClass}`}>
+                <div className="sw2204-voice-tag">{tag}</div>
+                <p>{b.text}</p>
+              </div>
+            </div>
           );
         })}
-      </article>
+      </div>
     </div>
   );
 }
 
-LastTramEstuaryEdition.editionMeta = {
+EstuaryLastTramWorld.editionMeta = {
   articleId: '20261222-04',
-  editionBadge: '实验版 · 河口潮汐意识流',
-  editionTitle: '伍尔夫潮带与漂移独白版',
+  editionBadge: '',
+  editionTitle: '铅灰河口夜三声部潮汐版',
+  fullBleed: true,
+  surfaceTone: 'dark',
 };
 
-export default LastTramEstuaryEdition;
+export default EstuaryLastTramWorld;

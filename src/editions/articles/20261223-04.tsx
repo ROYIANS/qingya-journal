@@ -1,89 +1,78 @@
-import { useState } from 'react';
 import { resolveAssetPath } from '../../utils/text';
 import type { ExperimentalEditionProps } from '../types';
 
-function PlatformThreePlayEdition({ article, fontSize }: ExperimentalEditionProps) {
-  const [stageLayout, setStageLayout] = useState<'spatial' | 'script'>('spatial');
+function parseDialogue(text: string): { speaker: '甲' | '乙' | null; line: string } {
+  if (text.startsWith('甲：')) {
+    return { speaker: '甲', line: text.slice(2) };
+  }
+  if (text.startsWith('乙：')) {
+    return { speaker: '乙', line: text.slice(2) };
+  }
+  return { speaker: null, line: text };
+}
+
+function PlatformThreeFogStageWorld({ article, fontSize }: ExperimentalEditionProps) {
   const sizeClass =
     fontSize === 'sm' ? 'reader-sm' : fontSize === 'lg' ? 'reader-lg' : 'reader-md';
 
   return (
-    <div>
-      <header className="ed-station-board">
-        <div>
-          <div className="ed-mini-label">三号公交站台 · 空白铁皮告示牌</div>
-          <h1 className="reader-title" style={{ marginTop: '0.35rem' }}>
-            {article.title}
-          </h1>
-          <p className="reader-subtitle">
-            {article.subtitle} · 仿 {article.inspiredAuthor}
-          </p>
+    <div className="sw-w2304">
+      <header className="sw2304-hero">
+        <div className="sw-kicker">ONE-ACT PLAY · PLATFORM NO. 3</div>
+        <h1 className="sw-display-title">{article.title}</h1>
+        <p className="sw-sub">{article.subtitle}</p>
+        <div className="sw2304-board" aria-hidden="true">
+          〔 空 白 告 示 牌 〕
         </div>
-
-        <div className="ed-pessoa-modebar">
-          <button
-            type="button"
-            className={`ed-persp-btn ${stageLayout === 'spatial' ? 'active' : ''}`}
-            onClick={() => setStageLayout('spatial')}
-          >
-            左右站位
-          </button>
-          <button
-            type="button"
-            className={`ed-persp-btn ${stageLayout === 'script' ? 'active' : ''}`}
-            onClick={() => setStageLayout('script')}
-          >
-            标准台本
-          </button>
+        <div className="sw-meta-line" style={{ justifyContent: 'center' }}>
+          <span>仿 {article.inspiredAuthor}</span>
+          <span>{article.inspiredWork}</span>
+          <span className="tabular-nums">{article.wordCount} 字</span>
         </div>
       </header>
 
-      <figure className="reader-plate-measure reader-figure">
+      <figure className="sw-full-plate" style={{ marginBottom: '2.5rem' }}>
         <img
           src={resolveAssetPath(article.image)}
           alt={article.imageCaption || article.title}
-          className="plate-img"
+          style={{ filter: 'grayscale(0.35) brightness(0.84)' }}
         />
-        <figcaption className="reader-figcaption">{article.imageCaption}</figcaption>
+        {article.imageCaption && <figcaption>{article.imageCaption}</figcaption>}
       </figure>
 
-      <article className={`ed-script-flow ${sizeClass}`}>
-        {article.blocks.map((block, idx) => {
-          if (block.type === 'stage') {
+      <div className={sizeClass} style={{ paddingBottom: '4rem' }}>
+        {article.blocks.map((b, i) => {
+          if (b.type === 'stage') {
             return (
-              <div key={idx} className="ed-script-stage">
-                {block.text}
+              <div key={`stage-${i}`} className="sw2304-stage-band">
+                <p>{b.text}</p>
               </div>
             );
           }
 
-          const speakerMatch = block.text.match(/^([甲乙])：([\s\S]*)$/);
-          const speaker = speakerMatch?.[1];
-          const spoken = speakerMatch?.[2] ?? block.text;
-
-          const alignClass =
-            stageLayout === 'spatial'
-              ? speaker === '乙'
-                ? 'ed-script-b'
-                : 'ed-script-a'
-              : 'reader-measure';
+          const { speaker, line } = parseDialogue(b.text);
+          const sideClass = speaker === '乙' ? 'sw2304-line-b' : 'sw2304-line-a';
 
           return (
-            <div key={idx} className={`ed-script-line ${alignClass}`}>
-              {speaker && <span className="ed-speaker-tag">〔{speaker}〕</span>}
-              <span>{spoken}</span>
+            <div key={`dlg-${i}`} className="sw2304-stage-grid">
+              <p className={`sw2304-line ${sideClass}`}>
+                {speaker && <span className="sw2304-speaker">{speaker}</span>}
+                {line}
+              </p>
             </div>
           );
         })}
-      </article>
+      </div>
     </div>
   );
 }
 
-PlatformThreePlayEdition.editionMeta = {
+PlatformThreeFogStageWorld.editionMeta = {
   articleId: '20261223-04',
-  editionBadge: '实验版 · 站台剧场台本',
-  editionTitle: '左右舞台站位独幕剧版',
+  editionBadge: '',
+  editionTitle: '荒诞浓雾左右舞台剧本版',
+  fullBleed: true,
+  surfaceTone: 'dark',
 };
 
-export default PlatformThreePlayEdition;
+export default PlatformThreeFogStageWorld;

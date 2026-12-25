@@ -51,8 +51,11 @@
 .sw-float-folio {
   font-family: var(--font-serif);
   font-size: 0.72rem;
-  letter-spacing: 0.18em;
-  opacity: 0.65;
+  letter-spacing: 0.16em;
+  padding: 0.36rem 0.85rem;
+  border-radius: 999px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   display: none;
 }
 
@@ -62,22 +65,16 @@
   }
 }
 
-.sw-float-nav.sw-tone-light .sw-float-back {
-  background-color: rgba(250, 248, 244, 0.72);
+.sw-float-nav.sw-tone-light .sw-float-back,
+.sw-float-nav.sw-tone-light .sw-float-folio {
+  background-color: rgba(250, 248, 244, 0.76);
   color: #1A1917;
 }
 
-.sw-float-nav.sw-tone-light .sw-float-folio {
-  color: #2A2825;
-}
-
-.sw-float-nav.sw-tone-dark .sw-float-back {
+.sw-float-nav.sw-tone-dark .sw-float-back,
+.sw-float-nav.sw-tone-dark .sw-float-folio {
   background-color: rgba(14, 15, 17, 0.62);
   color: #EFECE6;
-}
-
-.sw-float-nav.sw-tone-dark .sw-float-folio {
-  color: #E6E1D8;
 }
 
 /* Tone-matched quiet colophon footer for standalone worlds */

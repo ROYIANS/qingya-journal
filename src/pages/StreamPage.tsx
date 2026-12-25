@@ -8,7 +8,7 @@ import { useUtcCountdown } from '../hooks/useUtcCountdown';
 import { contentRepository } from '../services/contentRepository';
 import type { CategoryFilter } from '../types/journal';
 import { buildHomeSeo } from '../utils/seo';
-import { resolveAssetPath } from '../utils/text';
+import { parseDateParts, parseIssueNumericOrder, resolveAssetPath } from '../utils/text';
 
 export function StreamPage() {
   const [categoryFilter, setCategoryFilter] = useState<CategoryFilter>('all');
@@ -49,9 +49,19 @@ export function StreamPage() {
     [allArticles, activeTag, categoryFilter, isBookmarked],
   );
 
-  // In the default full view, elevate the latest issue's editor note & opening essay as a book frontispiece.
-  const leadArticle = isDefaultAllView ? filteredArticles[0] : undefined;
-  const listArticles = leadArticle ? filteredArticles.slice(1) : filteredArticles;
+  const latestArticles = useMemo(
+    () =>
+      latestIssue
+        ? allArticles.filter((article) => article.issueNumber === latestIssue.issueNumber)
+        : [],
+    [allArticles, latestIssue],
+  );
+
+  const coverArticle = latestArticles[0];
+  const latestDateParts = parseDateParts(latestIssue?.date || '');
+  const issueNumStr = latestIssue
+    ? String(parseIssueNumericOrder(latestIssue.issueNumber)).padStart(3, '0')
+    : '001';
 
   const resetFilters = () => {
     setCategoryFilter('all');
@@ -64,165 +74,196 @@ export function StreamPage() {
 
   return (
     <div>
-      <section className="masthead">
-        {latestIssue && (
-          <div className="masthead-issue-kicker">
-            {latestIssue.issueNumber} · {latestIssue.displayDate}
-          </div>
-        )}
-
-        <button
-          type="button"
-          id="masthead-home"
-          className="masthead-title-btn"
-          onClick={resetFilters}
-          aria-label="重置筛选并返回全部目录"
-        >
-          <h1 className="masthead-title">{SITE_CONFIG.name}</h1>
-          <span className="masthead-seal-dot" aria-hidden="true" />
-        </button>
-
-        <div className="masthead-subtitle">{SITE_CONFIG.englishSubtitle}</div>
-
-        <div className="masthead-meta">
-          <span>
-            共 {issues.length} 期 · 收录 {allArticles.length} 篇
-          </span>
-          <span>
-            下期更新{' '}
-            <span id="countdown-text" className="tabular-nums meta-emphasis">
-              {countdown}
-            </span>
-          </span>
-        </div>
-
-        <div className="category-filters" role="group" aria-label="文体筛选">
-          <button
-            type="button"
-            id="filter-all"
-            className={`filter-item ${categoryFilter === 'all' && !activeTag ? 'active' : ''}`}
-            onClick={() => {
-              setCategoryFilter('all');
-              setActiveTag('');
-            }}
-          >
-            全部 ({allArticles.length})
-          </button>
-          <button
-            type="button"
-            id="filter-trad"
-            className={`filter-item ${categoryFilter === '传统文体' ? 'active' : ''}`}
-            onClick={() => {
-              setCategoryFilter('传统文体');
-              setActiveTag('');
-            }}
-          >
-            传统 ({tradCount})
-          </button>
-          <button
-            type="button"
-            id="filter-exp"
-            className={`filter-item ${categoryFilter === '实验文体' ? 'active' : ''}`}
-            onClick={() => {
-              setCategoryFilter('实验文体');
-              setActiveTag('');
-            }}
-          >
-            实验 ({expCount})
-          </button>
-          <button
-            type="button"
-            id="filter-bookmarks"
-            className={`filter-item ${categoryFilter === 'bookmarks' ? 'active' : ''}`}
-            onClick={() => {
-              setCategoryFilter('bookmarks');
-              setActiveTag('');
-            }}
-          >
-            书签 ({bookmarkCount})
-          </button>
-        </div>
-
-        {activeTag && (
-          <div className="active-tag-banner">
-            <span>
-              当前标签：<strong>#{activeTag}</strong>（{filteredArticles.length} 篇）
-            </span>
-            <button
-              type="button"
-              id="clear-tag-btn"
-              className="accent-action"
-              onClick={() => setActiveTag('')}
-            >
-              清除
-            </button>
-          </div>
-        )}
-      </section>
-
-      {isDefaultAllView && latestIssue && leadArticle && (
-        <section className="frontispiece" aria-label="当期卷首">
-          {latestIssue.editorNote && (
-            <div className="editor-note-box">
-              <div className="editor-note-head">
-                <span className="editor-note-label">卷首语</span>
-                <span className="editor-note-issue">
-                  {latestIssue.issueNumber} · {latestIssue.displayDate}
-                </span>
+      {isDefaultAllView && latestIssue && coverArticle ? (
+        <section className="mag-cover-stage" aria-label="当期杂志封面">
+          <div className="mag-cover-sheet">
+            <div className="mag-cover-toprow">
+              <h1 className="mag-cover-wordmark">{SITE_CONFIG.name}</h1>
+              <div className="mag-cover-issueno">
+                <span className="mag-cover-issueno-big tabular-nums">{issueNumStr}</span>
+                <span className="mag-cover-issueno-sub">QINGYA JOURNAL</span>
               </div>
-              <p className="editor-note-text">{latestIssue.editorNote}</p>
             </div>
-          )}
 
-          <article className="lead-feature">
             <Link
-              to={`/article/${leadArticle.id}`}
-              className="lead-plate-link"
-              aria-label={`阅读卷首篇《${leadArticle.title}》`}
+              to={`/article/${coverArticle.id}`}
+              className="mag-cover-artlink"
+              aria-label={`展阅当期卷首篇《${coverArticle.title}》`}
             >
               <img
-                src={resolveAssetPath(leadArticle.image)}
-                alt={leadArticle.imageCaption || leadArticle.title}
-                className="lead-plate-img"
+                src={resolveAssetPath(coverArticle.image)}
+                alt={coverArticle.imageCaption || coverArticle.title}
+                className="mag-cover-artimg"
               />
+              <div className="mag-cover-seal" aria-hidden="true">
+                <span className="mag-cover-seal-num tabular-nums">{latestArticles.length}</span>
+                <span className="mag-cover-seal-txt">实验版</span>
+              </div>
             </Link>
 
-            <div className="lead-content">
-              <div className="lead-kicker">
-                <span className="lead-badge">卷首篇</span>
-                <span className="toc-eyebrow-dot" aria-hidden="true">
-                  ·
-                </span>
-                <span>{leadArticle.genre}</span>
-                <span className="toc-eyebrow-dot" aria-hidden="true">
-                  ·
-                </span>
-                <span className="tabular-nums">约 {leadArticle.readMinutes} 分钟</span>
+            <div className="mag-cover-bottom">
+              <div className="mag-cover-dateblock">
+                <span className="mag-cover-daynum tabular-nums">{latestDateParts.day}</span>
+                <span className="mag-cover-ym tabular-nums">{latestDateParts.ym}</span>
               </div>
 
-              <Link to={`/article/${leadArticle.id}`}>
-                <h2 className="lead-title">{leadArticle.title}</h2>
-              </Link>
-
-              <div className="lead-meta">
-                仿 <span className="lead-meta-strong">{leadArticle.inspiredAuthor}</span>{' '}
-                {leadArticle.inspiredWork}
+              <div className="mag-cover-tagline">
+                <div className="mag-cover-tagline-title">{latestIssue.displayDate}</div>
+                <p className="mag-cover-tagline-note">{latestIssue.editorNote}</p>
               </div>
 
-              <Link to={`/article/${leadArticle.id}`} className="lead-excerpt">
-                {leadArticle.excerpt}
-              </Link>
+              <nav className="mag-cover-index" aria-label="本期封面篇目">
+                {latestArticles.map((art) => (
+                  <Link
+                    key={art.id}
+                    to={`/article/${art.id}`}
+                    className="mag-cover-index-item"
+                  >
+                    <span className="mag-cover-index-title">{art.title}</span>
+                    <span className="mag-cover-index-author">{art.inspiredAuthor}</span>
+                  </Link>
+                ))}
+              </nav>
             </div>
-          </article>
+          </div>
+
+          <div className="masthead-meta" style={{ marginTop: '1.35rem' }}>
+            <span>
+              共 {issues.length} 期 · 收录 {allArticles.length} 篇
+            </span>
+            <span>
+              下期更新{' '}
+              <span id="countdown-text" className="tabular-nums meta-emphasis">
+                {countdown}
+              </span>
+            </span>
+          </div>
+
+          <div className="category-filters" role="group" aria-label="文体筛选">
+            <button
+              type="button"
+              id="filter-all"
+              className="filter-item active"
+              onClick={resetFilters}
+            >
+              全部 ({allArticles.length})
+            </button>
+            <button
+              type="button"
+              id="filter-trad"
+              className="filter-item"
+              onClick={() => {
+                setCategoryFilter('传统文体');
+                setActiveTag('');
+              }}
+            >
+              传统 ({tradCount})
+            </button>
+            <button
+              type="button"
+              id="filter-exp"
+              className="filter-item"
+              onClick={() => {
+                setCategoryFilter('实验文体');
+                setActiveTag('');
+              }}
+            >
+              实验 ({expCount})
+            </button>
+            <button
+              type="button"
+              id="filter-bookmarks"
+              className="filter-item"
+              onClick={() => {
+                setCategoryFilter('bookmarks');
+                setActiveTag('');
+              }}
+            >
+              书签 ({bookmarkCount})
+            </button>
+          </div>
+        </section>
+      ) : (
+        <section className="masthead">
+          <button
+            type="button"
+            id="masthead-home"
+            className="masthead-title-btn"
+            onClick={resetFilters}
+            aria-label="重置筛选并返回全部目录"
+          >
+            <h1 className="masthead-title">{SITE_CONFIG.name}</h1>
+            <span className="masthead-seal-dot" aria-hidden="true" />
+          </button>
+
+          <div className="masthead-subtitle">{SITE_CONFIG.englishSubtitle}</div>
+
+          <div className="category-filters" role="group" aria-label="文体筛选">
+            <button
+              type="button"
+              id="filter-all"
+              className="filter-item"
+              onClick={resetFilters}
+            >
+              全部 ({allArticles.length})
+            </button>
+            <button
+              type="button"
+              id="filter-trad"
+              className={`filter-item ${categoryFilter === '传统文体' ? 'active' : ''}`}
+              onClick={() => {
+                setCategoryFilter('传统文体');
+                setActiveTag('');
+              }}
+            >
+              传统 ({tradCount})
+            </button>
+            <button
+              type="button"
+              id="filter-exp"
+              className={`filter-item ${categoryFilter === '实验文体' ? 'active' : ''}`}
+              onClick={() => {
+                setCategoryFilter('实验文体');
+                setActiveTag('');
+              }}
+            >
+              实验 ({expCount})
+            </button>
+            <button
+              type="button"
+              id="filter-bookmarks"
+              className={`filter-item ${categoryFilter === 'bookmarks' ? 'active' : ''}`}
+              onClick={() => {
+                setCategoryFilter('bookmarks');
+                setActiveTag('');
+              }}
+            >
+              书签 ({bookmarkCount})
+            </button>
+          </div>
+
+          {activeTag && (
+            <div className="active-tag-banner">
+              <span>
+                当前标签：<strong>#{activeTag}</strong>（{filteredArticles.length} 篇）
+              </span>
+              <button
+                type="button"
+                id="clear-tag-btn"
+                className="accent-action"
+                onClick={() => setActiveTag('')}
+              >
+                清除
+              </button>
+            </div>
+          )}
         </section>
       )}
 
       <ChronoList
-        articles={listArticles}
+        articles={filteredArticles}
         activeTag={activeTag}
         groupByIssue={isDefaultAllView}
-        skipIssueHeaderFor={leadArticle ? leadArticle.issueNumber : ''}
-        startingIndexOffset={leadArticle ? 1 : 0}
         onSelectTag={handleSelectTag}
         onResetFilters={resetFilters}
       />

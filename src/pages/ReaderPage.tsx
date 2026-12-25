@@ -3,6 +3,8 @@ import { Link, useNavigate, useParams } from 'react-router';
 import { ArticleBlocks } from '../components/ArticleBlocks';
 import { TagChip } from '../components/TagChip';
 import { useJournalPreferences } from '../context/useJournalPreferences';
+import { EditionColophonFooter, EditionTopBar } from '../editions/EditionChrome';
+import { getExperimentalEdition } from '../editions/registry';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
 import { contentRepository } from '../services/contentRepository';
 import type { FontSizeMode } from '../types/journal';
@@ -20,8 +22,15 @@ export function ReaderPage() {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const [craftOpenArticleId, setCraftOpenArticleId] = useState<string | null>(null);
-  const { fontSize, setFontSize, isBookmarked, toggleBookmark, rememberArticle, showToast } =
-    useJournalPreferences();
+  const {
+    theme,
+    fontSize,
+    setFontSize,
+    isBookmarked,
+    toggleBookmark,
+    rememberArticle,
+    showToast,
+  } = useJournalPreferences();
 
   const article = id ? contentRepository.getArticleById(id) : undefined;
   const craftOpen = Boolean(article && craftOpenArticleId === article.id);
@@ -63,7 +72,6 @@ export function ReaderPage() {
   }
 
   const bookmarked = isBookmarked(article.id);
-
   const handleCopyLink = async () => {
     if (typeof window === 'undefined') return;
     try {
@@ -74,6 +82,38 @@ export function ReaderPage() {
     }
   };
 
+  // Mount bespoke per-article experimental layout if registered
+  const experimentalEdition = getExperimentalEdition(article.id);
+  if (experimentalEdition) {
+    const EditionComponent = experimentalEdition.Component;
+    return (
+      <div className="reader-page">
+        <EditionTopBar
+          article={article}
+          editionBadge={experimentalEdition.editionBadge}
+          fontSize={fontSize}
+          bookmarked={bookmarked}
+          onSetFontSize={setFontSize}
+          onToggleBookmark={() => toggleBookmark(article.id)}
+          onCopyLink={handleCopyLink}
+        />
+
+        <EditionComponent
+          article={article}
+          fontSize={fontSize}
+          theme={theme}
+          bookmarked={bookmarked}
+          onSetFontSize={setFontSize}
+          onToggleBookmark={() => toggleBookmark(article.id)}
+          onCopyLink={handleCopyLink}
+        />
+
+        <EditionColophonFooter article={article} prev={prev} next={next} />
+      </div>
+    );
+  }
+
+  // Standard published-book fallback for articles without a bespoke edition
   return (
     <div className="reader-page">
       <div className="reader-measure">

@@ -1,0 +1,1354 @@
+/* =========================================================
+   青芽 · 杂志封面与「一文一实验版」专属美术排版样式
+   适配 纸本 / 素笺 / 墨夜 三主题与 390px 手机端零溢出
+   ========================================================= */
+
+/* ---------- 1. 《萌芽》灵感杂志封面块（首页最新一期） ---------- */
+.mag-cover-stage {
+  margin-top: 0.75rem;
+  margin-bottom: 3rem;
+}
+
+@media (min-width: 640px) {
+  .mag-cover-stage {
+    margin-top: 1.5rem;
+    margin-bottom: 4.25rem;
+  }
+}
+
+.mag-cover-sheet {
+  position: relative;
+  background-color: var(--bg-surface);
+  border-radius: 3px;
+  padding: 1.5rem 1.25rem 1.65rem;
+  overflow: hidden;
+}
+
+@media (min-width: 640px) {
+  .mag-cover-sheet {
+    padding: 2.35rem 2.75rem 2.4rem;
+  }
+}
+
+.mag-cover-toprow {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.45rem;
+}
+
+@media (min-width: 640px) {
+  .mag-cover-toprow {
+    margin-bottom: 0.65rem;
+  }
+}
+
+.mag-cover-wordmark {
+  margin: 0 0 -1.55rem;
+  font-family: var(--font-serif);
+  font-size: 3.15rem;
+  font-weight: 600;
+  line-height: 0.95;
+  letter-spacing: 0.16em;
+  color: var(--accent);
+  opacity: 0.86;
+  user-select: none;
+}
+
+@media (min-width: 640px) {
+  .mag-cover-wordmark {
+    margin: 0 0 -2.85rem;
+    font-size: 5.2rem;
+    letter-spacing: 0.18em;
+  }
+}
+
+.mag-cover-issueno {
+  text-align: right;
+  font-family: var(--font-serif);
+  color: var(--ink-muted);
+  padding-top: 0.25rem;
+}
+
+.mag-cover-issueno-big {
+  display: block;
+  font-size: 1.45rem;
+  font-weight: 300;
+  letter-spacing: 0.14em;
+  line-height: 1;
+  color: var(--ink-secondary);
+}
+
+@media (min-width: 640px) {
+  .mag-cover-issueno-big {
+    font-size: 1.95rem;
+  }
+}
+
+.mag-cover-issueno-sub {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.mag-cover-artlink {
+  position: relative;
+  z-index: 1;
+  display: block;
+  overflow: hidden;
+  border-radius: 2px;
+  background-color: var(--bg-page);
+}
+
+.mag-cover-artimg {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  transition: transform 0.65s ease, opacity 0.3s ease;
+}
+
+.mag-cover-artlink:hover .mag-cover-artimg {
+  transform: scale(1.015);
+  opacity: 0.95;
+}
+
+.mag-cover-seal {
+  position: absolute;
+  right: 0.85rem;
+  bottom: 0.85rem;
+  width: 52px;
+  height: 52px;
+  border-radius: 9999px;
+  background-color: color-mix(in srgb, var(--accent) 88%, transparent);
+  color: #FAF8F4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-serif);
+  line-height: 1.1;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+}
+
+.mag-cover-seal-num {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.mag-cover-seal-txt {
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  opacity: 0.92;
+}
+
+.mag-cover-bottom {
+  margin-top: 1.35rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+  align-items: end;
+}
+
+@media (min-width: 680px) {
+  .mag-cover-bottom {
+    margin-top: 1.75rem;
+    grid-template-columns: auto 1fr minmax(210px, 0.95fr);
+    gap: 1.75rem;
+  }
+}
+
+.mag-cover-dateblock {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  font-family: var(--font-serif);
+}
+
+.mag-cover-daynum {
+  font-size: 2.5rem;
+  font-weight: 300;
+  line-height: 0.92;
+  color: var(--accent);
+  opacity: 0.84;
+}
+
+@media (min-width: 640px) {
+  .mag-cover-daynum {
+    font-size: 3.1rem;
+  }
+}
+
+.mag-cover-ym {
+  font-size: 0.78rem;
+  letter-spacing: 0.16em;
+  color: var(--ink-muted);
+}
+
+.mag-cover-tagline {
+  min-width: 0;
+}
+
+.mag-cover-tagline-title {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--ink-primary);
+  margin-bottom: 0.35rem;
+}
+
+.mag-cover-tagline-note {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 0.78rem;
+  line-height: 1.85;
+  color: var(--ink-secondary);
+  text-align: justify;
+}
+
+.mag-cover-index {
+  display: flex;
+  flex-direction: column;
+  gap: 0.42rem;
+}
+
+.mag-cover-index-item {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.65rem;
+  font-family: var(--font-serif);
+  font-size: 0.76rem;
+  color: var(--ink-secondary);
+  transition: color 0.2s ease;
+}
+
+.mag-cover-index-item:hover {
+  color: var(--accent);
+}
+
+.mag-cover-index-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mag-cover-index-author {
+  flex-shrink: 0;
+  font-size: 0.7rem;
+  color: var(--ink-muted);
+}
+
+.toc-exp-dot {
+  display: inline-block;
+  padding: 0 5px;
+  border-radius: 2px;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  background-color: color-mix(in srgb, var(--accent) 10%, transparent);
+}
+
+/* ---------- 2. 共享实验版顶栏与底栏 ---------- */
+.ed-topbar {
+  max-width: var(--measure-journal);
+  margin: 0 auto 2rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.25rem;
+  font-size: 0.75rem;
+  color: var(--ink-muted);
+}
+
+.ed-topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.ed-badge-pill {
+  font-family: var(--font-serif);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+  background-color: color-mix(in srgb, var(--accent) 10%, transparent);
+  padding: 2px 8px;
+  border-radius: 2px;
+}
+
+.ed-folio-inline {
+  font-family: var(--font-serif);
+  color: var(--ink-muted);
+}
+
+.ed-colophon-wrap {
+  margin-top: 1.5rem;
+}
+
+.ed-mini-label {
+  font-family: var(--font-serif);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: var(--accent);
+}
+
+.ed-mini-sub {
+  font-size: 11px;
+  color: var(--ink-muted);
+}
+
+.ed-persp-btn {
+  font-size: 0.74rem;
+  padding: 3px 10px;
+  border-radius: 2px;
+  color: var(--ink-muted);
+  background-color: transparent;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.ed-persp-btn:hover {
+  color: var(--ink-primary);
+}
+
+.ed-persp-btn.active {
+  background-color: var(--ink-primary);
+  color: var(--bg-page);
+}
+
+/* ---------- 3. 20261225-01 《清点一只旧铁盒》旧物手账实验版 ---------- */
+.ed-tin-opening {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  margin-bottom: 2.75rem;
+}
+
+@media (min-width: 720px) {
+  .ed-tin-opening {
+    grid-template-columns: 52px minmax(0, 1fr);
+    gap: 2.25rem;
+    align-items: stretch;
+  }
+}
+
+.ed-tin-band {
+  display: none;
+}
+
+@media (min-width: 720px) {
+  .ed-tin-band {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 1.5rem 0;
+    border-radius: 2px;
+    background-color: color-mix(in srgb, #B98389 24%, var(--bg-surface));
+  }
+}
+
+.ed-tin-band-text {
+  writing-mode: vertical-rl;
+  font-family: var(--font-serif);
+  font-size: 11px;
+  letter-spacing: 0.28em;
+  color: var(--ink-secondary);
+}
+
+.ed-tin-kicker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  font-family: var(--font-serif);
+  font-size: 0.76rem;
+  letter-spacing: 0.14em;
+  color: var(--accent);
+  margin-bottom: 0.75rem;
+}
+
+.ed-tin-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.85rem;
+  font-weight: 600;
+  line-height: 1.38;
+  letter-spacing: 0.03em;
+  color: var(--ink-primary);
+}
+
+@media (min-width: 640px) {
+  .ed-tin-title {
+    font-size: 2.3rem;
+  }
+}
+
+.ed-tin-subtitle {
+  margin: 0.65rem 0 1.75rem;
+  font-family: var(--font-serif);
+  font-size: 0.88rem;
+  color: var(--ink-muted);
+}
+
+.ed-tin-plate {
+  margin: 0;
+}
+
+.ed-tin-body {
+  max-width: var(--measure-reading);
+  margin: 0 auto;
+}
+
+/* Artifact 1: 1998 Receipt */
+.ed-artifact-wrap {
+  margin: 2.25rem auto;
+  display: flex;
+  justify-content: center;
+}
+
+.ed-receipt {
+  width: 100%;
+  max-width: 420px;
+  text-align: left;
+  padding: 1.25rem 1.45rem;
+  background-color: var(--bg-surface);
+  border-radius: 2px;
+  transform: rotate(-0.8deg);
+  transition: transform 0.25s ease, background-color 0.25s ease;
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.05);
+}
+
+.ed-receipt:hover {
+  transform: rotate(0deg) translateY(-2px);
+}
+
+.ed-receipt.flipped {
+  transform: rotate(0.6deg);
+}
+
+.ed-receipt-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.75rem;
+}
+
+.ed-receipt-stamp {
+  font-family: var(--font-serif);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: var(--accent);
+  padding: 1px 7px;
+  background-color: color-mix(in srgb, var(--accent) 12%, transparent);
+}
+
+.ed-receipt-no {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: var(--ink-muted);
+}
+
+.ed-receipt-title {
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--ink-primary);
+  margin-bottom: 0.65rem;
+}
+
+.ed-receipt-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-family: var(--font-serif);
+  font-size: 0.8rem;
+  color: var(--ink-secondary);
+}
+
+.ed-faded-ink {
+  color: #5E7699;
+  opacity: 0.78;
+}
+
+.ed-receipt-backnote {
+  margin: 0 !important;
+  text-indent: 0 !important;
+  font-size: 0.82rem;
+  line-height: 1.85;
+  color: var(--ink-secondary);
+}
+
+.ed-artifact-hint {
+  margin-top: 0.9rem;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: var(--ink-muted);
+  text-align: right;
+}
+
+/* Artifact 2: Buttons Specimen Card */
+.ed-buttons-card {
+  margin: 2.35rem 0;
+  padding: 1.35rem 1.5rem;
+  background-color: var(--bg-surface);
+  border-radius: 2px;
+}
+
+.ed-buttons-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 1.15rem;
+}
+
+.ed-buttons-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+@media (min-width: 540px) {
+  .ed-buttons-row {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.ed-button-disc {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.75rem 0.5rem;
+  border-radius: 2px;
+  background-color: transparent;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.ed-button-disc:hover,
+.ed-button-disc.active {
+  background-color: var(--bg-hover);
+  transform: translateY(-2px);
+}
+
+.ed-button-name {
+  font-family: var(--font-serif);
+  font-size: 0.74rem;
+  color: var(--ink-primary);
+  text-align: center;
+}
+
+.ed-button-caption {
+  margin: 1rem 0 0 !important;
+  text-indent: 0 !important;
+  font-size: 0.84rem;
+  line-height: 1.85;
+  color: var(--ink-secondary);
+}
+
+/* Artifact 3: Folded Postcard */
+.ed-postcard-wrap {
+  margin: 2.35rem 0;
+}
+
+.ed-postcard {
+  padding: 1.35rem 1.5rem;
+  background-color: var(--bg-surface);
+  border-radius: 2px;
+}
+
+.ed-postcard-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.ed-postcard-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+@media (min-width: 560px) {
+  .ed-postcard-grid {
+    grid-template-columns: 1.35fr 1fr;
+    gap: 1.75rem;
+  }
+}
+
+.ed-postcard-left {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  font-family: var(--font-serif);
+  font-size: 0.88rem;
+  color: var(--ink-primary);
+}
+
+.ed-postcard-muted {
+  color: var(--ink-muted);
+  font-size: 0.78rem;
+  margin-top: 0.35rem;
+}
+
+.ed-postcard-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.ed-stamp-void {
+  width: 58px;
+  height: 70px;
+  background-color: var(--bg-hover);
+  border-radius: 2px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  color: var(--ink-muted);
+}
+
+.ed-postcard-meta {
+  font-size: 0.74rem;
+  color: var(--ink-muted);
+}
+
+.ed-postcard-closed-note {
+  margin: 0 !important;
+  text-indent: 0 !important;
+  font-style: italic;
+  font-size: 0.86rem;
+  color: var(--ink-secondary);
+}
+
+/* ---------- 4. 20261225-02 《绝无AI参与》双栏画报 + 反讽印章 ---------- */
+.ed-critique-head {
+  margin-bottom: 2.25rem;
+}
+
+.ed-critique-rubric {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 10.5px;
+  letter-spacing: 0.24em;
+  color: var(--ink-muted);
+  margin-bottom: 1.25rem;
+}
+
+.ed-critique-title-row {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  align-items: flex-start;
+}
+
+@media (min-width: 640px) {
+  .ed-critique-title-row {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+  }
+}
+
+.ed-critique-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.85rem;
+  font-weight: 600;
+  line-height: 1.36;
+  color: var(--ink-primary);
+}
+
+@media (min-width: 640px) {
+  .ed-critique-title {
+    font-size: 2.35rem;
+  }
+}
+
+.ed-critique-sub {
+  margin: 0.65rem 0 0;
+  font-family: var(--font-serif);
+  font-size: 0.86rem;
+  color: var(--ink-muted);
+}
+
+.ed-ironic-stamp {
+  flex-shrink: 0;
+  width: 104px;
+  height: 104px;
+  border-radius: 9999px;
+  background-color: color-mix(in srgb, var(--accent) 12%, transparent);
+  color: var(--accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transform: rotate(-11deg);
+  transition: transform 0.35s ease, background-color 0.35s ease, color 0.35s ease;
+}
+
+.ed-ironic-stamp:hover {
+  transform: rotate(-5deg) scale(1.04);
+}
+
+.ed-ironic-stamp.revealed {
+  transform: rotate(9deg);
+  background-color: var(--ink-primary);
+  color: var(--bg-page);
+}
+
+.ed-stamp-ring {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  font-family: var(--font-serif);
+}
+
+.ed-stamp-top {
+  font-size: 9px;
+  letter-spacing: 0.16em;
+  opacity: 0.85;
+}
+
+.ed-stamp-mid {
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.ed-stamp-bot {
+  font-size: 9.5px;
+  opacity: 0.72;
+}
+
+.ed-critique-cols {
+  column-count: 1;
+}
+
+@media (min-width: 760px) {
+  .ed-critique-cols {
+    column-count: 2;
+    column-gap: 2.75rem;
+  }
+}
+
+.ed-dropcap {
+  text-indent: 0 !important;
+}
+
+.ed-dropcap::first-letter {
+  float: left;
+  font-family: var(--font-serif);
+  font-size: 3.1em;
+  line-height: 0.92;
+  padding-right: 0.16em;
+  padding-top: 0.06em;
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.ed-critique-pull {
+  margin: 2.75rem 0;
+  padding: 2rem 1.75rem;
+  background-color: var(--bg-surface);
+  border-radius: 2px;
+  position: relative;
+}
+
+@media (min-width: 640px) {
+  .ed-critique-pull {
+    padding: 2.5rem 3rem;
+  }
+}
+
+.ed-critique-pull-mark {
+  font-family: var(--font-serif);
+  font-size: 3.5rem;
+  line-height: 0.7;
+  color: var(--accent);
+  opacity: 0.45;
+  margin-bottom: 0.5rem;
+}
+
+.ed-critique-pull p {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  line-height: 1.85;
+  color: var(--ink-primary);
+}
+
+.ed-critique-pull footer {
+  margin-top: 1rem;
+  font-family: var(--font-serif);
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+  text-align: right;
+}
+
+.ed-critique-split {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  align-items: start;
+  margin-bottom: 2rem;
+}
+
+@media (min-width: 760px) {
+  .ed-critique-split {
+    grid-template-columns: 1.25fr 1fr;
+    gap: 2.5rem;
+  }
+}
+
+.ed-critique-plate {
+  margin: 0;
+}
+
+.ed-vinyl-note {
+  margin-top: 1rem;
+  padding: 0.9rem 1rem;
+  background-color: var(--bg-surface);
+  border-radius: 2px;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--font-serif);
+  font-size: 0.76rem;
+  line-height: 1.7;
+  color: var(--ink-secondary);
+}
+
+.ed-vinyl-disc {
+  width: 24px;
+  height: 24px;
+  border-radius: 9999px;
+  background: radial-gradient(circle, var(--accent) 0 22%, var(--ink-primary) 24% 100%);
+  flex-shrink: 0;
+}
+
+.ed-critique-coda {
+  max-width: var(--measure-reading);
+  margin: 0 auto;
+}
+
+/* ---------- 5. 20261225-03 《第七街二手表带》冬夜账本与撕裂票根 ---------- */
+.ed-seventh-header {
+  max-width: var(--measure-journal);
+  margin: 0 auto 2.5rem;
+}
+
+.ed-ledger-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  padding: 1rem 1.25rem;
+  background-color: var(--bg-surface);
+  border-radius: 2px;
+  margin-bottom: 2rem;
+}
+
+.ed-ledger-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.ed-ledger-k {
+  font-size: 11px;
+  color: var(--ink-muted);
+  font-family: var(--font-serif);
+}
+
+.ed-ledger-v {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: var(--ink-primary);
+}
+
+@media (min-width: 640px) {
+  .ed-ledger-v {
+    font-size: 1.3rem;
+  }
+}
+
+.ed-ledger-accent {
+  color: var(--accent);
+}
+
+.ed-seventh-title-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  max-width: var(--measure-reading);
+  margin: 0 auto;
+}
+
+@media (min-width: 680px) {
+  .ed-seventh-title-grid {
+    grid-template-columns: minmax(0, 1fr) 36px;
+    gap: 2rem;
+    align-items: start;
+  }
+}
+
+.ed-seventh-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.85rem;
+  font-weight: 600;
+  line-height: 1.38;
+  color: var(--ink-primary);
+}
+
+@media (min-width: 640px) {
+  .ed-seventh-title {
+    font-size: 2.25rem;
+  }
+}
+
+.ed-seventh-sub {
+  margin: 0.65rem 0 0;
+  font-family: var(--font-serif);
+  font-size: 0.86rem;
+  color: var(--ink-muted);
+}
+
+.ed-seventh-vert {
+  display: none;
+}
+
+@media (min-width: 680px) {
+  .ed-seventh-vert {
+    display: block;
+    writing-mode: vertical-rl;
+    font-family: var(--font-serif);
+    font-size: 0.78rem;
+    letter-spacing: 0.28em;
+    color: var(--ink-muted);
+    padding-top: 0.35rem;
+  }
+}
+
+.ed-exchange-stage {
+  margin: 2.5rem auto 2.75rem;
+  max-width: var(--measure-journal);
+  padding: 1.5rem 1.35rem;
+  background-color: var(--bg-surface);
+  border-radius: 2px;
+}
+
+@media (min-width: 640px) {
+  .ed-exchange-stage {
+    padding: 1.85rem 2.15rem;
+  }
+}
+
+.ed-exchange-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1.35rem;
+}
+
+.ed-perspective-tabs {
+  display: inline-flex;
+  gap: 0.35rem;
+}
+
+.ed-exchange-cards {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .ed-exchange-cards {
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+}
+
+.ed-parcel-card,
+.ed-ticket-card {
+  padding: 1.25rem 1.35rem;
+  background-color: var(--bg-page);
+  border-radius: 2px;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.ed-parcel-card.dimmed,
+.ed-ticket-card.dimmed {
+  opacity: 0.42;
+}
+
+.ed-parcel-card.focused,
+.ed-ticket-card.focused {
+  transform: translateY(-2px);
+}
+
+.ed-parcel-tag,
+.ed-ticket-stub-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: var(--accent);
+  font-family: var(--font-serif);
+  margin-bottom: 0.65rem;
+}
+
+.ed-parcel-item {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+  margin-bottom: 0.35rem;
+}
+
+.ed-parcel-trade {
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  margin-bottom: 0.85rem;
+}
+
+.ed-parcel-whisper {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 0.82rem;
+  line-height: 1.8;
+  color: var(--ink-secondary);
+}
+
+.ed-seventh-plate {
+  margin: 2.5rem auto 2.75rem;
+}
+
+/* ---------- 6. 20261225-04 《灰盐镇的十二月没有雪》风蚀散排 + 复调双声部 ---------- */
+.ed-rulfo-head {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  margin-bottom: 3rem;
+  padding-top: 0.5rem;
+}
+
+@media (min-width: 700px) {
+  .ed-rulfo-head {
+    grid-template-columns: minmax(0, 1fr) 64px;
+    gap: 2.5rem;
+    align-items: start;
+  }
+}
+
+.ed-rulfo-kicker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: var(--ink-muted);
+  margin-bottom: 1.5rem;
+}
+
+.ed-wind-toggle {
+  font-family: var(--font-serif);
+  font-size: 11.5px;
+  letter-spacing: 0.12em;
+  padding: 3px 10px;
+  border-radius: 2px;
+  background-color: var(--bg-surface);
+  color: var(--ink-secondary);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.ed-wind-toggle:hover {
+  background-color: var(--bg-hover);
+  color: var(--ink-primary);
+}
+
+.ed-rulfo-title {
+  margin: 0 0 2.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.22em 0.16em;
+  font-family: var(--font-serif);
+  font-size: 2rem;
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--ink-primary);
+}
+
+@media (min-width: 640px) {
+  .ed-rulfo-title {
+    font-size: 2.75rem;
+    gap: 0.25em 0.22em;
+  }
+}
+
+.ed-scatter-char {
+  display: inline-block;
+  transition: transform 0.6s ease, opacity 0.6s ease;
+}
+
+.ed-rulfo-faint .ed-scatter-char:nth-child(even) {
+  opacity: 0.52;
+}
+
+.ed-rulfo-sub {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+}
+
+.ed-rulfo-vert-echo {
+  display: none;
+}
+
+@media (min-width: 700px) {
+  .ed-rulfo-vert-echo {
+    display: block;
+    writing-mode: vertical-rl;
+    font-family: var(--font-serif);
+    font-size: 0.88rem;
+    letter-spacing: 0.34em;
+    line-height: 2;
+    color: var(--ink-muted);
+    opacity: 0.72;
+    padding-top: 2.5rem;
+    transition: opacity 0.5s ease;
+  }
+}
+
+.ed-rulfo-faint .ed-rulfo-vert-echo {
+  opacity: 0.26;
+}
+
+.ed-rulfo-stream {
+  max-width: var(--measure-journal);
+  margin: 0 auto;
+}
+
+.ed-voice-living {
+  max-width: var(--measure-reading);
+}
+
+.ed-voice-ghost {
+  margin: 2.4rem 0 2.4rem auto;
+  max-width: 34rem;
+  padding: 1.2rem 1.5rem;
+  background-color: var(--bg-surface);
+  border-radius: 2px;
+  color: var(--ink-secondary);
+  transition: opacity 0.5s ease;
+}
+
+.ed-rulfo-faint .ed-voice-ghost {
+  opacity: 0.42;
+}
+
+.ed-ghost-tag {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  color: var(--ink-muted);
+  margin-bottom: 0.55rem;
+}
+
+.ed-voice-ghost p {
+  margin: 0 !important;
+  text-indent: 0 !important;
+  font-style: italic;
+  color: var(--ink-secondary);
+}
+
+.ed-voice-offset {
+  max-width: 36rem;
+  margin-left: auto !important;
+  color: var(--ink-secondary);
+  opacity: 0.88;
+}
+
+.ed-rulfo-plate {
+  margin: 2.6rem 0;
+  filter: saturate(0.76) contrast(1.04);
+}
+
+/* ---------- 7. 20261225-05 《账房窗外的七则碎笔》里斯本七笺 ---------- */
+.ed-pessoa-header {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  margin-bottom: 2.25rem;
+}
+
+@media (min-width: 680px) {
+  .ed-pessoa-header {
+    grid-template-columns: minmax(0, 1fr) 54px;
+    gap: 2.5rem;
+    align-items: start;
+  }
+}
+
+.ed-pessoa-rubric {
+  font-size: 10.5px;
+  letter-spacing: 0.22em;
+  color: var(--ink-muted);
+  margin-bottom: 0.85rem;
+}
+
+.ed-pessoa-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.85rem;
+  font-weight: 600;
+  line-height: 1.38;
+  color: var(--ink-primary);
+}
+
+@media (min-width: 640px) {
+  .ed-pessoa-title {
+    font-size: 2.25rem;
+  }
+}
+
+.ed-pessoa-sub {
+  margin: 0.65rem 0 1.25rem;
+  font-family: var(--font-serif);
+  font-size: 0.86rem;
+  color: var(--ink-muted);
+}
+
+.ed-pessoa-modebar {
+  display: inline-flex;
+  gap: 0.4rem;
+  padding: 3px;
+  background-color: var(--bg-surface);
+  border-radius: 2px;
+}
+
+.ed-pessoa-vert {
+  display: none;
+}
+
+@media (min-width: 680px) {
+  .ed-pessoa-vert {
+    display: block;
+    writing-mode: vertical-rl;
+    font-family: var(--font-serif);
+    font-size: 0.84rem;
+    letter-spacing: 0.3em;
+    color: var(--ink-muted);
+    padding-top: 0.35rem;
+  }
+}
+
+.ed-pessoa-plate {
+  margin: 0 0 2.75rem;
+}
+
+.ed-slips-desk {
+  display: flex;
+  flex-direction: column;
+  gap: 1.85rem;
+}
+
+@media (min-width: 640px) {
+  .ed-slips-desk {
+    gap: 2.4rem;
+  }
+}
+
+.ed-slip {
+  position: relative;
+  width: 100%;
+  max-width: 39rem;
+  padding: 1.45rem 1.4rem;
+  background-color: var(--bg-surface);
+  border-radius: 2px;
+}
+
+@media (min-width: 640px) {
+  .ed-slip {
+    padding: 1.85rem 2.2rem;
+  }
+  .ed-slip-left {
+    margin-right: auto;
+  }
+  .ed-slip-right {
+    margin-left: auto;
+  }
+  .ed-slip-center {
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+.ed-slip-lamp-glow {
+  background-image: radial-gradient(
+    ellipse at 92% 14%,
+    rgba(218, 174, 96, 0.16) 0%,
+    transparent 55%
+  );
+}
+
+.ed-slip-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.9rem;
+}
+
+.ed-slip-num {
+  font-family: var(--font-serif);
+  font-size: 1.4rem;
+  font-weight: 400;
+  color: var(--accent);
+  line-height: 1;
+}
+
+.ed-slip-time {
+  font-family: var(--font-serif);
+  font-size: 0.74rem;
+  letter-spacing: 0.12em;
+  color: var(--ink-muted);
+}
+
+.ed-slip p {
+  margin-bottom: 0 !important;
+}
+
+.ed-ink-blot {
+  position: absolute;
+  right: 1.5rem;
+  bottom: 1.25rem;
+  width: 11px;
+  height: 11px;
+  border-radius: 58% 42% 48% 52% / 46% 54% 46% 54%;
+  background-color: #27446E;
+  opacity: 0.42;
+}

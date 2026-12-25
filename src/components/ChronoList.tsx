@@ -1,6 +1,7 @@
 import { Fragment, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router';
 import { SITE_CONFIG } from '../config/site';
+import { hasExperimentalEdition } from '../editions/registry';
 import type { Article } from '../types/journal';
 import { resolveAssetPath } from '../utils/text';
 
@@ -125,6 +126,9 @@ export function ChronoList({
 
                 <div className="toc-body">
                   <div className="toc-eyebrow">
+                    {hasExperimentalEdition(art.id) && (
+                      <span className="toc-exp-dot">实验版</span>
+                    )}
                     <span>{art.genre}</span>
                     <span className="toc-eyebrow-dot" aria-hidden="true">
                       ·

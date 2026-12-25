@@ -1,0 +1,28 @@
+import { StrictMode } from 'react';
+import { createRoot, hydrateRoot } from 'react-dom/client';
+import { BrowserRouter } from 'react-router';
+import { App } from './App';
+import './styles/tokens.css';
+import './styles/editorial.css';
+
+const container = document.getElementById('root');
+
+if (container) {
+  const tree = (
+    <StrictMode>
+      <BrowserRouter>
+        <App />
+      </BrowserRouter>
+    </StrictMode>
+  );
+
+  // Hydrate when prerendered HTML is present; otherwise mount cleanly in dev mode
+  const hasPrerenderedMarkup =
+    container.childElementCount > 0 && !container.innerHTML.includes('<!--app-html-->');
+
+  if (hasPrerenderedMarkup) {
+    hydrateRoot(container, tree);
+  } else {
+    createRoot(container).render(tree);
+  }
+}

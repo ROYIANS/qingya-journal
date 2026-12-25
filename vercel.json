@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/tags/:path*",
+      "destination": "/index.html"
+    }
+  ]
+}

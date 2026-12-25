@@ -1,0 +1,126 @@
+:root {
+  --bg-page: #FAF8F4;
+  --bg-surface: #F2EFE8;
+  --bg-hover: #EAE5DB;
+  --ink-primary: #1F1E1C;
+  --ink-secondary: #54504A;
+  --ink-muted: #938D84;
+  --ink-faint: #C9C3B9;
+  --accent: #A63A32;
+  --grain-opacity: 0.045;
+  --grain-blend: multiply;
+  --paper-vignette: radial-gradient(
+    ellipse at 50% 0%,
+    rgba(255, 253, 249, 0.55) 0%,
+    rgba(235, 228, 214, 0.22) 100%
+  );
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", sans-serif;
+  --font-serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", Georgia, serif;
+  --max-width: 64rem;
+  --radius-sm: 2px;
+}
+
+[data-theme="sepia"] {
+  --bg-page: #EDE7DB;
+  --bg-surface: #E3DCCD;
+  --bg-hover: #DAD1BF;
+  --ink-primary: #27211A;
+  --ink-secondary: #584D40;
+  --ink-muted: #887D6E;
+  --ink-faint: #B8AE9E;
+  --accent: #8F3325;
+  --grain-opacity: 0.06;
+  --grain-blend: multiply;
+  --paper-vignette: radial-gradient(
+    ellipse at 50% 0%,
+    rgba(247, 241, 229, 0.45) 0%,
+    rgba(214, 203, 182, 0.25) 100%
+  );
+}
+
+[data-theme="ink"] {
+  --bg-page: #171614;
+  --bg-surface: #211F1C;
+  --bg-hover: #2B2824;
+  --ink-primary: #E6E1D7;
+  --ink-secondary: #B3ACA0;
+  --ink-muted: #7C766C;
+  --ink-faint: #46423B;
+  --accent: #C96A5E;
+  --grain-opacity: 0.042;
+  --grain-blend: screen;
+  --paper-vignette: radial-gradient(
+    ellipse at 50% 0%,
+    rgba(44, 41, 36, 0.35) 0%,
+    rgba(14, 13, 12, 0.35) 100%
+  );
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  border: 0 solid transparent;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  position: relative;
+  min-height: 100vh;
+  background-color: var(--bg-page);
+  background-image: var(--paper-vignette);
+  background-attachment: fixed;
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  transition: background-color 0.25s ease, color 0.25s ease;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Tactile cotton-paper grain overlay */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+  opacity: var(--grain-opacity);
+  mix-blend-mode: var(--grain-blend);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23p)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 220px 220px;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  padding: 0;
+  margin: 0;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+:focus-visible {
+  outline: 1.5px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}

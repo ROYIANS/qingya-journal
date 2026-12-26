@@ -922,3 +922,538 @@
   opacity: 0.72;
   margin-bottom: 1.25rem;
 }
+
+/* =========================================================
+   NO. 007 · 20261226-01 《一九第五天，菜市口的白菜堆与煤球烟》
+   东北冻土白菜深冬版 · 灰白霜冻与煤球暗红炉火
+   ========================================================= */
+.sw-w2601 {
+  background-color: #EDE8DF;
+  color: #23201D;
+  --ink-primary: #23201D;
+  --ink-secondary: #5C554D;
+  --ink-muted: #8E8478;
+  --accent: #C84626;
+}
+
+.sw2601-split-hero {
+  display: grid;
+  grid-template-columns: 1fr;
+  min-height: 90vh;
+}
+
+@media (min-width: 960px) {
+  .sw2601-split-hero {
+    grid-template-columns: 1.1fr 0.9fr;
+    min-height: 100vh;
+  }
+}
+
+.sw2601-hero-photo {
+  position: relative;
+  min-height: 48vh;
+  background-color: #C8BFAF;
+  overflow: hidden;
+}
+
+.sw2601-hero-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.sw2601-hero-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 5rem 1.75rem 3.5rem;
+}
+
+@media (min-width: 960px) {
+  .sw2601-hero-copy {
+    padding: 6.5rem clamp(2.5rem, 5.5vw, 5rem);
+  }
+}
+
+.sw2601-badge {
+  display: inline-block;
+  align-self: flex-start;
+  font-family: var(--font-serif);
+  font-size: 0.78rem;
+  letter-spacing: 0.22em;
+  color: #C84626;
+  border-bottom: 2px solid #C84626;
+  padding-bottom: 0.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.sw2601-counter {
+  font-family: var(--font-serif);
+  font-size: clamp(1rem, 2vw, 1.35rem);
+  letter-spacing: 0.16em;
+  color: #8E8478;
+  margin-bottom: 0.75rem;
+}
+
+.sw2601-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 4.2vw, 3.5rem);
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0.02em;
+  color: #1F1C19;
+}
+
+.sw2601-sub {
+  margin: 1.25rem 0 0;
+  font-family: var(--font-serif);
+  font-size: 0.95rem;
+  color: #5C554D;
+  line-height: 1.6;
+}
+
+.sw2601-lead {
+  margin: 2rem 0 0;
+  font-family: var(--font-serif);
+  font-size: 0.98rem;
+  line-height: 1.95;
+  color: #4A433B;
+  border-left: 3px solid #C84626;
+  padding-left: 1.25rem;
+}
+
+.sw2601-meta {
+  margin-top: 2.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+  font-family: var(--font-serif);
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  color: #8E8478;
+}
+
+.sw2601-smoke-band {
+  background-color: #211F1D;
+  color: #FAF6EF;
+  padding: 4.5rem 1.5rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.sw2601-smoke-band blockquote {
+  max-width: 48rem;
+  margin: 0 auto;
+  font-family: var(--font-serif);
+  font-size: clamp(1.2rem, 2.6vw, 1.85rem);
+  line-height: 1.85;
+  color: #FAF6EF;
+}
+
+.sw2601-smoke-band cite {
+  display: block;
+  margin-top: 1.25rem;
+  font-size: 0.82rem;
+  letter-spacing: 0.2em;
+  color: #C84626;
+  font-style: normal;
+}
+
+/* =========================================================
+   NO. 007 · 20261226-02 《拆箱日，以及关于“断舍离”的四次乐章变奏》
+   中欧激进红白黑大字报四乐章版 · 瑞士网格与纸箱对撞
+   ========================================================= */
+.sw-w2602 {
+  background-color: #0D0E10;
+  color: #F6F5F2;
+  --ink-primary: #F6F5F2;
+  --ink-secondary: #B8B6AE;
+  --ink-muted: #7E7C74;
+  --accent: #E52E20;
+}
+
+.sw2602-hero {
+  padding: 7.5rem 1.5rem 4.5rem;
+  border-bottom: 2px solid #E52E20;
+}
+
+.sw2602-kicker {
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: #E52E20;
+  font-weight: 700;
+  margin-bottom: 1.25rem;
+}
+
+.sw2602-title {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: clamp(2.2rem, 5.2vw, 4.5rem);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  color: #FFFFFF;
+  max-width: 22ch;
+}
+
+.sw2602-sub {
+  margin: 1.25rem 0 0;
+  font-family: var(--font-serif);
+  font-size: clamp(0.95rem, 1.6vw, 1.25rem);
+  color: #C8A97E;
+  max-width: 40rem;
+}
+
+.sw2602-meta {
+  margin-top: 2rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  letter-spacing: 0.14em;
+  color: #88867E;
+  text-transform: uppercase;
+}
+
+.sw2602-paper-grid {
+  background-color: #F6F4EE;
+  color: #121416;
+  --ink-primary: #121416;
+  --ink-secondary: #484C52;
+  --ink-muted: #7A808A;
+  --accent: #E52E20;
+  padding: 4.5rem 0;
+}
+
+.sw2602-movement-block {
+  max-width: 58rem;
+  margin: 0 auto;
+  padding: 3.5rem 1.5rem;
+  border-top: 1px solid rgba(18, 20, 22, 0.15);
+}
+
+.sw2602-movement-head {
+  display: flex;
+  align-items: baseline;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.sw2602-mvt-num {
+  font-family: var(--font-sans);
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  font-weight: 900;
+  color: #E52E20;
+  line-height: 0.9;
+}
+
+.sw2602-mvt-title {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: clamp(1.2rem, 2.4vw, 1.75rem);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: #121416;
+}
+
+.sw2602-red-band {
+  background-color: #E52E20;
+  color: #FFFFFF;
+  padding: 4.5rem 1.5rem;
+  text-align: center;
+}
+
+.sw2602-red-band blockquote {
+  max-width: 50rem;
+  margin: 0 auto;
+  font-family: var(--font-serif);
+  font-size: clamp(1.25rem, 2.8vw, 2rem);
+  line-height: 1.8;
+  font-weight: 500;
+}
+
+/* =========================================================
+   NO. 007 · 20261226-03 《马格达莱纳河上的最后一次靠岸》
+   热带河口青苔墨金宽银幕版 (Midnight Cinematic Scroll)
+   ========================================================= */
+.sw-w2603 {
+  background-color: #09130F;
+  color: #ECE7DA;
+  --ink-primary: #ECE7DA;
+  --ink-secondary: #9FA694;
+  --ink-muted: #646D5B;
+  --accent: #D4AF37;
+}
+
+.sw2603-hero {
+  position: relative;
+  min-height: 88vh;
+  display: flex;
+  align-items: flex-end;
+  padding-bottom: 4.5rem;
+  overflow: hidden;
+}
+
+.sw2603-hero-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.38;
+  filter: saturate(1.15) contrast(1.1);
+}
+
+.sw2603-hero-mask {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(9, 19, 15, 0.4) 0%, rgba(9, 19, 15, 0.78) 60%, #09130F 100%);
+}
+
+.sw2603-kicker {
+  font-family: var(--font-serif);
+  font-size: 0.78rem;
+  letter-spacing: 0.32em;
+  color: #D4AF37;
+  margin-bottom: 1.25rem;
+}
+
+.sw2603-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(2.1rem, 4.6vw, 3.8rem);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: 0.04em;
+  color: #F8F4E8;
+  text-shadow: 0 2px 20px rgba(0, 0, 0, 0.6);
+}
+
+.sw2603-sub {
+  margin: 1.25rem 0 0;
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  color: #C2BAA6;
+  line-height: 1.6;
+}
+
+.sw2603-meta {
+  margin-top: 2rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  font-family: var(--font-serif);
+  font-size: 0.82rem;
+  letter-spacing: 0.16em;
+  color: #D4AF37;
+}
+
+.sw2603-gold-band {
+  background: linear-gradient(135deg, #13241D 0%, #193126 100%);
+  border-top: 1px solid rgba(212, 175, 55, 0.35);
+  border-bottom: 1px solid rgba(212, 175, 55, 0.35);
+  color: #F4EFE2;
+  padding: 4.5rem 1.5rem;
+  text-align: center;
+}
+
+.sw2603-gold-band blockquote {
+  max-width: 48rem;
+  margin: 0 auto;
+  font-family: var(--font-serif);
+  font-size: clamp(1.15rem, 2.5vw, 1.8rem);
+  line-height: 1.9;
+  color: #F4EFE2;
+}
+
+.sw2603-gold-band cite {
+  display: block;
+  margin-top: 1.25rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.22em;
+  color: #D4AF37;
+  font-style: normal;
+}
+
+/* =========================================================
+   NO. 007 · 20261226-04 《在冬日的尽头，拒绝虚妄的和解》
+   地中海冬岩冷冽极白与海盐灰版 (Mediterranean Stark Stone)
+   ========================================================= */
+.sw-w2604 {
+  background-color: #FAF9F6;
+  color: #1B1E21;
+  --ink-primary: #1B1E21;
+  --ink-secondary: #4E5660;
+  --ink-muted: #85909B;
+  --accent: #2A3845;
+}
+
+.sw2604-hero {
+  padding: 8rem 1.5rem 5rem;
+  max-width: 64rem;
+  margin: 0 auto;
+}
+
+.sw2604-kicker {
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: #556270;
+  margin-bottom: 1.5rem;
+}
+
+.sw2604-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(2.3rem, 5vw, 4.2rem);
+  font-weight: 500;
+  line-height: 1.22;
+  letter-spacing: 0.02em;
+  color: #14171A;
+}
+
+.sw2604-sub {
+  margin: 1.5rem 0 0;
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  color: #626D78;
+  line-height: 1.7;
+}
+
+.sw2604-meta {
+  margin-top: 2.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  letter-spacing: 0.16em;
+  color: #85909B;
+}
+
+.sw2604-stone-band {
+  background-color: #EAECEF;
+  border-top: 1px solid #D6DBE0;
+  border-bottom: 1px solid #D6DBE0;
+  color: #1A1F24;
+  padding: 4.5rem 1.5rem;
+  text-align: center;
+}
+
+.sw2604-stone-band blockquote {
+  max-width: 46rem;
+  margin: 0 auto;
+  font-family: var(--font-serif);
+  font-size: clamp(1.2rem, 2.7vw, 1.9rem);
+  line-height: 1.85;
+  color: #1A1F24;
+}
+
+/* =========================================================
+   NO. 007 · 20261226-05 《北纬六十度的十二月二十六日（五首）》
+   极北深渊靛蓝夜空与水银月光版 (Subarctic Aurora Deep Blue & Silver Frost)
+   ========================================================= */
+.sw-w2605 {
+  background: radial-gradient(circle at 50% 8%, #101B30 0%, #060912 65%);
+  color: #E2EAF5;
+  --ink-primary: #E2EAF5;
+  --ink-secondary: #8BA0BD;
+  --ink-muted: #536A88;
+  --accent: #5EEAD4;
+}
+
+.sw2605-hero {
+  min-height: 72vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 7rem 1.5rem 4rem;
+}
+
+.sw2605-kicker {
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: #5EEAD4;
+  margin-bottom: 1.25rem;
+}
+
+.sw2605-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 4.4vw, 3.6rem);
+  font-weight: 400;
+  line-height: 1.26;
+  letter-spacing: 0.05em;
+  color: #F0F6FF;
+}
+
+.sw2605-sub {
+  margin: 1.25rem 0 0;
+  font-family: var(--font-serif);
+  font-size: 0.95rem;
+  color: #8BA0BD;
+}
+
+.sw2605-meta {
+  margin-top: 2rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  letter-spacing: 0.16em;
+  color: #536A88;
+}
+
+.sw2605-stanza {
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: 3.5rem 1.5rem;
+  border-bottom: 1px solid rgba(94, 234, 212, 0.12);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+@media (min-width: 680px) {
+  .sw2605-stanza {
+    grid-template-columns: 5.5rem minmax(0, 1fr);
+    gap: 2.5rem;
+    align-items: baseline;
+  }
+}
+
+.sw2605-stanza-num {
+  font-family: var(--font-sans);
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  font-weight: 300;
+  color: rgba(94, 234, 212, 0.4);
+  line-height: 1;
+}
+
+.sw2605-stanza-title {
+  margin: 0 0 1.25rem;
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  letter-spacing: 0.22em;
+  color: #5EEAD4;
+  font-weight: 500;
+}
+
+.sw2605-line {
+  margin: 0 0 0.65rem;
+  font-family: var(--font-serif);
+  font-size: clamp(1.05rem, 1.6vw, 1.22rem);
+  line-height: 2.1;
+  letter-spacing: 0.03em;
+  color: #E2EAF5;
+}

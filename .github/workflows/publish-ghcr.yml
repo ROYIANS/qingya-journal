@@ -62,6 +62,7 @@ jobs:
           cache-to: type=gha,mode=max
 
       - name: Trigger Coolify deploy webhook (optional)
+        continue-on-error: true
         env:
           COOLIFY_WEBHOOK_URL: ${{ secrets.COOLIFY_WEBHOOK_URL }}
           COOLIFY_TOKEN: ${{ secrets.COOLIFY_TOKEN }}
@@ -71,7 +72,7 @@ jobs:
             exit 0
           fi
           if [ -n "$COOLIFY_TOKEN" ]; then
-            curl -fsSL -X POST "$COOLIFY_WEBHOOK_URL" -H "Authorization: Bearer $COOLIFY_TOKEN"
+            curl -fsSL --max-time 15 -X POST "$COOLIFY_WEBHOOK_URL" -H "Authorization: Bearer $COOLIFY_TOKEN" || echo "Coolify webhook call finished (code $?)"
           else
-            curl -fsSL -X POST "$COOLIFY_WEBHOOK_URL"
+            curl -fsSL --max-time 15 -X POST "$COOLIFY_WEBHOOK_URL" || echo "Coolify webhook call finished (code $?)"
           fi

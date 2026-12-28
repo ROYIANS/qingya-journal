@@ -2599,3 +2599,829 @@
   margin-bottom: 0;
 }
 
+
+/* ==========================================================================
+   ISSUE 009 STANDALONE WORLDS (2026-12-28)
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   20261228-01: 史铁生 · 深玄武岩与生铁重力世界 (sw-w2801)
+   -------------------------------------------------------------------------- */
+.sw-w2801 {
+  width: 100%;
+  overflow-x: clip;
+  background-color: #121417;
+  color: #E2DDD4;
+}
+
+.sw2801-hero {
+  display: grid;
+  grid-template-columns: 1fr;
+  min-height: 90vh;
+  background: linear-gradient(170deg, #0E1012 0%, #15181C 60%, #111316 100%);
+  border-bottom: 1px solid rgba(208, 96, 52, 0.3);
+}
+
+@media (min-width: 960px) {
+  .sw2801-hero {
+    grid-template-columns: 1.05fr 0.95fr;
+    min-height: 100vh;
+  }
+}
+
+.sw2801-stage {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 4.5rem 1.25rem 2rem;
+  background-color: #0A0C0E;
+}
+
+@media (min-width: 960px) {
+  .sw2801-stage {
+    padding: 5rem 3.5rem;
+  }
+}
+
+.sw2801-frame {
+  position: relative;
+  border: 1px solid rgba(226, 221, 212, 0.18);
+  padding: 0.6rem;
+  background-color: #14171B;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+}
+
+.sw2801-frame img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
+  filter: contrast(1.05) brightness(0.96);
+}
+
+.sw2801-caption {
+  margin-top: 1rem;
+  font-family: var(--font-serif);
+  font-size: 0.78rem;
+  line-height: 1.6;
+  color: #928D84;
+  letter-spacing: 0.05em;
+}
+
+.sw2801-hero-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 2.5rem 1.5rem 4.5rem;
+  max-width: 42rem;
+  margin: 0 auto;
+}
+
+@media (min-width: 960px) {
+  .sw2801-hero-copy {
+    padding: 5rem 3.5rem 5rem 2rem;
+  }
+}
+
+.sw2801-kicker {
+  font-family: var(--font-serif);
+  font-size: 0.76rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #D06034;
+  margin-bottom: 1.25rem;
+}
+
+.sw2801-title {
+  margin: 0 0 1rem;
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 3.8vw, 3.2rem);
+  font-weight: 600;
+  line-height: 1.25;
+  color: #FAF7F2;
+  text-wrap: balance;
+  letter-spacing: 0.03em;
+}
+
+.sw2801-sub {
+  margin: 0 0 1.5rem;
+  font-family: var(--font-serif);
+  font-size: clamp(1rem, 1.6vw, 1.18rem);
+  line-height: 1.7;
+  color: #ADA79B;
+  text-wrap: balance;
+}
+
+.sw2801-rust-rule {
+  width: 4rem;
+  height: 2px;
+  background-color: #D06034;
+  margin: 0.5rem 0 1.75rem;
+}
+
+.sw2801-lead {
+  margin: 0 0 2rem;
+  font-family: var(--font-serif);
+  font-size: 1.02rem;
+  line-height: 2;
+  color: #CFC9BE;
+}
+
+.sw2801-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-serif);
+  font-size: 0.82rem;
+  color: #8C867C;
+  letter-spacing: 0.06em;
+}
+
+.sw2801-stone-sheet {
+  background-color: #121417;
+  padding: 4rem 1.25rem 3rem;
+}
+
+@media (min-width: 768px) {
+  .sw2801-stone-sheet {
+    padding: 5.5rem 2.5rem 4rem;
+  }
+}
+
+.sw2801-prose {
+  max-width: 45rem;
+  margin: 0 auto;
+}
+
+.sw2801-prose p {
+  margin-bottom: 2.2rem;
+  font-family: var(--font-serif);
+  line-height: 2.15;
+  color: #DBD6CD;
+  text-align: justify;
+}
+
+.sw2801-dropcap::first-letter {
+  float: left;
+  font-size: 3.6rem;
+  line-height: 0.9;
+  padding: 0.25rem 0.6rem 0.1rem 0;
+  font-weight: 700;
+  color: #D06034;
+  font-family: var(--font-serif);
+}
+
+.sw2801-monument {
+  background-color: #0A0C0E;
+  border-top: 1px solid rgba(208, 96, 52, 0.25);
+  border-bottom: 1px solid rgba(208, 96, 52, 0.25);
+  padding: 4.5rem 1.25rem;
+}
+
+.sw2801-monument-inner {
+  max-width: 44rem;
+  margin: 0 auto;
+  border-left: 3px solid #D06034;
+  padding-left: 2rem;
+}
+
+.sw2801-monument blockquote {
+  margin: 0 0 1.25rem;
+  font-family: var(--font-serif);
+  font-size: clamp(1.15rem, 2vw, 1.45rem);
+  line-height: 1.85;
+  color: #F5EFE6;
+  font-style: normal;
+  letter-spacing: 0.04em;
+}
+
+.sw2801-monument cite {
+  font-family: var(--font-serif);
+  font-size: 0.82rem;
+  color: #9E978C;
+  letter-spacing: 0.1em;
+  font-style: normal;
+  display: block;
+}
+
+
+/* --------------------------------------------------------------------------
+   20261228-02: 汪曾祺 · 暖冬炭火小炉与岁暮食单手卷 (sw-w2802)
+   -------------------------------------------------------------------------- */
+.sw-w2802 {
+  width: 100%;
+  overflow-x: clip;
+  background-color: #FAF5EA;
+  color: #26211C;
+}
+
+.sw2802-hero {
+  max-width: 66rem;
+  margin: 0 auto;
+  padding: 4.5rem 1.25rem 2.5rem;
+  text-align: center;
+}
+
+@media (min-width: 768px) {
+  .sw2802-hero {
+    padding: 6rem 2.5rem 3.5rem;
+  }
+}
+
+.sw2802-kicker {
+  display: inline-block;
+  padding: 0.35rem 0.9rem;
+  background-color: #EFE4D0;
+  border: 1px solid #DFCEB2;
+  font-family: var(--font-serif);
+  font-size: 0.78rem;
+  letter-spacing: 0.16em;
+  color: #B8431E;
+  margin-bottom: 1.75rem;
+  border-radius: 2px;
+}
+
+.sw2802-title {
+  margin: 0 0 1.15rem;
+  font-family: var(--font-serif);
+  font-size: clamp(2.1rem, 4vw, 3.4rem);
+  font-weight: 600;
+  line-height: 1.3;
+  color: #1E1914;
+  text-wrap: balance;
+  letter-spacing: 0.04em;
+}
+
+.sw2802-sub {
+  margin: 0 auto 1.5rem;
+  max-width: 40rem;
+  font-family: var(--font-serif);
+  font-size: clamp(1rem, 1.5vw, 1.15rem);
+  line-height: 1.75;
+  color: #63584B;
+  text-wrap: balance;
+}
+
+.sw2802-meta {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  font-family: var(--font-serif);
+  font-size: 0.82rem;
+  color: #8C7F70;
+  letter-spacing: 0.06em;
+  margin-bottom: 2.5rem;
+}
+
+.sw2802-stage {
+  max-width: 58rem;
+  margin: 0 auto 3rem;
+  padding: 0 1.25rem;
+}
+
+.sw2802-plate-box {
+  background-color: #F2E8D5;
+  border: 1px solid #E0D1B8;
+  padding: 0.75rem;
+  box-shadow: 0 18px 45px rgba(50, 36, 20, 0.08);
+}
+
+.sw2802-plate-box img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
+}
+
+.sw2802-caption {
+  margin-top: 0.85rem;
+  font-family: var(--font-serif);
+  font-size: 0.8rem;
+  color: #7A6D5E;
+  text-align: center;
+  letter-spacing: 0.05em;
+}
+
+.sw2802-body {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 1rem 1.25rem 6rem;
+}
+
+@media (min-width: 768px) {
+  .sw2802-body {
+    padding: 2rem 2.5rem 7rem;
+  }
+}
+
+.sw2802-prose p {
+  margin-bottom: 2rem;
+  font-family: var(--font-serif);
+  line-height: 2.15;
+  color: #2C2621;
+  text-align: justify;
+}
+
+.sw2802-dropcap::first-letter {
+  float: left;
+  font-size: 3.5rem;
+  line-height: 0.9;
+  padding: 0.2rem 0.55rem 0.1rem 0;
+  font-weight: 700;
+  color: #B8431E;
+  font-family: var(--font-serif);
+}
+
+.sw2802-hearth-break {
+  margin: 3.5rem 0;
+  padding: 2rem 1.5rem;
+  background-color: #F2E7D3;
+  border-top: 1.5px solid #DECBB0;
+  border-bottom: 1.5px solid #DECBB0;
+  text-align: center;
+}
+
+.sw2802-hearth-break blockquote {
+  margin: 0 0 0.8rem;
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  line-height: 1.85;
+  color: #2B241E;
+}
+
+.sw2802-hearth-break cite {
+  font-family: var(--font-serif);
+  font-size: 0.78rem;
+  color: #8C7D6B;
+  font-style: normal;
+  letter-spacing: 0.08em;
+}
+
+
+/* --------------------------------------------------------------------------
+   20261228-03: 卡夫卡 · 第三测试车间冷光机械场 (sw-w2803)
+   -------------------------------------------------------------------------- */
+.sw-w2803 {
+  width: 100%;
+  overflow-x: clip;
+  background-color: #0B0E14;
+  color: #E2E8F0;
+  font-family: var(--font-sans);
+}
+
+.sw2803-hero {
+  border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+  background: radial-gradient(circle at 50% 20%, #151C28 0%, #0B0E14 80%);
+  padding: 4.5rem 1.25rem 2.5rem;
+}
+
+@media (min-width: 768px) {
+  .sw2803-hero {
+    padding: 6rem 2.5rem 3.5rem;
+  }
+}
+
+.sw2803-hero-inner {
+  max-width: 66rem;
+  margin: 0 auto;
+}
+
+.sw2803-spec-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.8rem 1.5rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  color: #FF8533;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid rgba(255, 133, 51, 0.25);
+  margin-bottom: 2rem;
+}
+
+.sw2803-title {
+  margin: 0 0 1.25rem;
+  font-family: var(--font-serif);
+  font-size: clamp(2.1rem, 4vw, 3.4rem);
+  font-weight: 600;
+  line-height: 1.25;
+  color: #F8FAFC;
+  text-wrap: balance;
+  letter-spacing: 0.02em;
+}
+
+.sw2803-sub {
+  margin: 0 0 1.5rem;
+  font-family: var(--font-serif);
+  font-size: clamp(1rem, 1.6vw, 1.18rem);
+  line-height: 1.7;
+  color: #94A3B8;
+  text-wrap: balance;
+  max-width: 48rem;
+}
+
+.sw2803-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-serif);
+  font-size: 0.82rem;
+  color: #64748B;
+  margin-bottom: 2.5rem;
+}
+
+.sw2803-stage {
+  max-width: 66rem;
+  margin: 0 auto 3rem;
+  position: relative;
+  border: 1px solid #334155;
+  background-color: #0F172A;
+  padding: 0.5rem;
+}
+
+.sw2803-stage img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
+}
+
+.sw2803-caption {
+  margin-top: 0.8rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+  font-size: 0.74rem;
+  color: #94A3B8;
+  padding: 0 0.5rem;
+}
+
+.sw2803-body {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 6rem;
+}
+
+@media (min-width: 768px) {
+  .sw2803-body {
+    padding: 2.5rem 2.5rem 7rem;
+  }
+}
+
+.sw2803-prose p {
+  margin-bottom: 2.2rem;
+  font-family: var(--font-serif);
+  line-height: 2.15;
+  color: #CBD5E1;
+  text-align: justify;
+}
+
+.sw2803-memo-callout {
+  margin: 3.5rem 0;
+  border: 1px solid #334155;
+  border-left: 3px solid #FF8533;
+  background-color: #0F172A;
+  padding: 1.75rem;
+}
+
+.sw2803-memo-header {
+  font-family: ui-monospace, SFMono-Regular, monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.15em;
+  color: #FF8533;
+  margin-bottom: 0.75rem;
+  text-transform: uppercase;
+}
+
+.sw2803-memo-callout blockquote {
+  margin: 0 0 0.75rem;
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  line-height: 1.85;
+  color: #F1F5F9;
+}
+
+.sw2803-memo-callout cite {
+  font-family: ui-monospace, monospace;
+  font-size: 0.74rem;
+  color: #64748B;
+  font-style: normal;
+  display: block;
+}
+
+
+/* --------------------------------------------------------------------------
+   20261228-04: 博尔赫斯 · 布宜诺斯艾利斯水力档案馆 (sw-w2804)
+   -------------------------------------------------------------------------- */
+.sw-w2804 {
+  width: 100%;
+  overflow-x: clip;
+  background-color: #F4EFE6;
+  color: #1F1913;
+}
+
+.sw2804-hero {
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: 4.5rem 1.25rem 2.5rem;
+  text-align: center;
+}
+
+@media (min-width: 768px) {
+  .sw2804-hero {
+    padding: 6rem 2.5rem 3.5rem;
+  }
+}
+
+.sw2804-latin-kicker {
+  font-family: var(--font-serif);
+  font-size: 0.76rem;
+  letter-spacing: 0.22em;
+  color: #2D584A;
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+  display: inline-block;
+  border-bottom: 1px solid #2D584A;
+  padding-bottom: 0.25rem;
+}
+
+.sw2804-title {
+  margin: 0 0 1.25rem;
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 3.8vw, 3.2rem);
+  font-weight: 600;
+  line-height: 1.3;
+  color: #1A140F;
+  text-wrap: balance;
+  letter-spacing: 0.03em;
+}
+
+.sw2804-sub {
+  margin: 0 auto 1.5rem;
+  max-width: 42rem;
+  font-family: var(--font-serif);
+  font-size: clamp(0.98rem, 1.5vw, 1.15rem);
+  line-height: 1.75;
+  color: #5C4F40;
+  text-wrap: balance;
+}
+
+.sw2804-meta {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  font-family: var(--font-serif);
+  font-size: 0.82rem;
+  color: #8C7B68;
+  margin-bottom: 2.5rem;
+}
+
+.sw2804-stage {
+  max-width: 58rem;
+  margin: 0 auto 3rem;
+  padding: 0 1.25rem;
+}
+
+.sw2804-engraving-frame {
+  border: 1px solid #2D584A;
+  padding: 0.7rem;
+  background-color: #EBE3D3;
+  box-shadow: 0 20px 50px rgba(35, 25, 15, 0.1);
+}
+
+.sw2804-engraving-frame img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
+}
+
+.sw2804-caption {
+  margin-top: 0.85rem;
+  font-family: var(--font-serif);
+  font-size: 0.78rem;
+  color: #695947;
+  text-align: center;
+  letter-spacing: 0.05em;
+}
+
+.sw2804-body {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 1rem 1.25rem 6rem;
+}
+
+@media (min-width: 768px) {
+  .sw2804-body {
+    padding: 2rem 2.5rem 7rem;
+  }
+}
+
+.sw2804-section-header {
+  margin: 3.5rem 0 1.5rem;
+  text-align: center;
+}
+
+.sw2804-section-num {
+  font-family: var(--font-serif);
+  font-size: 0.82rem;
+  letter-spacing: 0.18em;
+  color: #2D584A;
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 0.4rem;
+}
+
+.sw2804-section-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #1A140F;
+  letter-spacing: 0.06em;
+}
+
+.sw2804-prose p {
+  margin-bottom: 2.1rem;
+  font-family: var(--font-serif);
+  line-height: 2.15;
+  color: #2E251D;
+  text-align: justify;
+}
+
+
+/* --------------------------------------------------------------------------
+   20261228-05: 辛波斯卡 · 岁末晨雾与霜窗麻雀静默诗笺 (sw-w2805)
+   -------------------------------------------------------------------------- */
+.sw-w2805 {
+  width: 100%;
+  overflow-x: clip;
+  background-color: #EFF2F5;
+  color: #1A2128;
+}
+
+.sw2805-hero {
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: 4.5rem 1.25rem 2rem;
+  text-align: center;
+}
+
+@media (min-width: 768px) {
+  .sw2805-hero {
+    padding: 6rem 2.5rem 3rem;
+  }
+}
+
+.sw2805-kicker {
+  display: inline-block;
+  padding: 0.3rem 0.85rem;
+  background-color: #E2E7ED;
+  border: 1px solid #CCD5DF;
+  font-family: var(--font-serif);
+  font-size: 0.76rem;
+  letter-spacing: 0.16em;
+  color: #4A6378;
+  margin-bottom: 1.5rem;
+  border-radius: 999px;
+}
+
+.sw2805-title {
+  margin: 0 0 1.2rem;
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 3.8vw, 3.2rem);
+  font-weight: 500;
+  line-height: 1.35;
+  color: #12181E;
+  text-wrap: balance;
+  letter-spacing: 0.04em;
+}
+
+.sw2805-sub {
+  margin: 0 auto 1.5rem;
+  max-width: 38rem;
+  font-family: var(--font-serif);
+  font-size: clamp(0.98rem, 1.5vw, 1.15rem);
+  line-height: 1.7;
+  color: #556270;
+  text-wrap: balance;
+}
+
+.sw2805-meta {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  font-family: var(--font-serif);
+  font-size: 0.82rem;
+  color: #7D8B99;
+  margin-bottom: 2.5rem;
+}
+
+.sw2805-stage {
+  max-width: 52rem;
+  margin: 0 auto 3.5rem;
+  padding: 0 1.25rem;
+}
+
+.sw2805-photo-box {
+  background-color: #FFFFFF;
+  border: 1px solid #D9E1E8;
+  padding: 0.65rem;
+  box-shadow: 0 16px 45px rgba(20, 30, 45, 0.06);
+}
+
+.sw2805-photo-box img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
+}
+
+.sw2805-caption {
+  margin-top: 0.85rem;
+  font-family: var(--font-serif);
+  font-size: 0.78rem;
+  color: #6C7A87;
+  text-align: center;
+  letter-spacing: 0.05em;
+}
+
+.sw2805-poetry-body {
+  max-width: 42rem;
+  margin: 0 auto;
+  padding: 0 1.25rem 6.5rem;
+}
+
+@media (min-width: 768px) {
+  .sw2805-poetry-body {
+    padding: 0 2.5rem 7.5rem;
+  }
+}
+
+.sw2805-poem-card {
+  background-color: #FFFFFF;
+  border: 1px solid #DBE2E8;
+  padding: 2.5rem 1.75rem;
+  margin-bottom: 2.75rem;
+  box-shadow: 0 10px 30px rgba(18, 30, 45, 0.03);
+}
+
+@media (min-width: 768px) {
+  .sw2805-poem-card {
+    padding: 3.25rem 3rem;
+  }
+}
+
+.sw2805-poem-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.75rem;
+  border-bottom: 1px solid #EAEFF4;
+  padding-bottom: 1rem;
+}
+
+.sw2805-frost-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: #4A6378;
+  flex-shrink: 0;
+}
+
+.sw2805-poem-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: #12181E;
+  letter-spacing: 0.08em;
+}
+
+.sw2805-poem-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.sw2805-line {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.02rem, 1.6vw, 1.15rem);
+  line-height: 2;
+  color: #232B33;
+  letter-spacing: 0.04em;
+}

@@ -1,0 +1,466 @@
+/* =========================================================
+   20261224-05 · 鲁迅《冻土上的两盏灯》
+   1930s Woodcut Black & Bone-White · Alternating Twin Embers & Curtain
+   ========================================================= */
+
+.w20261224-05 {
+  --wood-black: #0a0a09;
+  --wood-plate: #121210;
+  --wood-bone: #eee8da;
+  --wood-bone-soft: #c9c2b2;
+  --wood-muted: #8f897c;
+  --wood-line: rgba(238, 232, 218, 0.24);
+  --wood-line-strong: rgba(238, 232, 218, 0.78);
+  --ember-red: #bf3520;
+  --ember-gold: #ea882c;
+  --lamp-a: 1;
+  --lamp-b: 0.42;
+
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  overflow-x: clip;
+  background-color: var(--wood-black);
+  background-image:
+    repeating-linear-gradient(
+      180deg,
+      rgba(238, 232, 218, 0.025) 0px,
+      rgba(238, 232, 218, 0.025) 1px,
+      transparent 1px,
+      transparent 9px
+    );
+  color: var(--wood-bone);
+  font-family: var(--font-serif);
+}
+
+/* ==================== CARVED WOODBLOCK HERO ==================== */
+.w20261224-05 .w05-hero {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: clamp(5.2rem, 8.2vh, 6.4rem) clamp(1.1rem, 3.8vw, 3.25rem) clamp(2.5rem, 5vw, 4rem);
+}
+
+.w20261224-05 .w05-woodcut-box {
+  border: 2px solid var(--wood-line-strong);
+  padding: clamp(0.65rem, 1.5vw, 1rem);
+  background-color: var(--wood-black);
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.78);
+}
+
+.w20261224-05 .w05-woodcut-inner {
+  border: 1px solid var(--wood-line);
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  align-items: stretch;
+}
+
+.w20261224-05 .w05-print-fig {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid var(--wood-line-strong);
+  background-color: #090908;
+}
+
+.w20261224-05 .w05-print-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.w20261224-05 .w05-print-cap {
+  padding: 0.75rem 1.1rem;
+  border-top: 1px solid var(--wood-line);
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.75rem;
+  font-size: 0.78rem;
+  color: var(--wood-muted);
+}
+
+.w20261224-05 .w05-title-slab {
+  padding: clamp(1.6rem, 3.6vw, 2.8rem) clamp(1.35rem, 3.2vw, 2.5rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background-color: var(--wood-plate);
+}
+
+.w20261224-05 .w05-slab-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--wood-line);
+}
+
+.w20261224-05 .w05-kicker {
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  color: var(--wood-bone-soft);
+}
+
+/* Short 2-column vertical woodcut seal stamp (strictly 2 short lines) */
+.w20261224-05 .w05-vertical-seal {
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  padding: 0.45rem 0.4rem;
+  border: 1.5px solid var(--ember-red);
+  color: #f3c8be;
+  font-size: 0.74rem;
+  letter-spacing: 0.24em;
+  line-height: 1.45;
+  flex-shrink: 0;
+}
+
+.w20261224-05 .w05-title-group {
+  margin: 1.75rem 0;
+}
+
+.w20261224-05 .w05-title {
+  margin: 0;
+  font-size: clamp(1.9rem, 2.85vw, 2.6rem);
+  line-height: 1.22;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: #f8f3e8;
+  text-wrap: balance;
+}
+
+.w20261224-05 .w05-subtitle {
+  margin: 0.95rem 0 0;
+  font-size: clamp(0.95rem, 1.25vw, 1.08rem);
+  line-height: 1.7;
+  color: var(--wood-bone-soft);
+  letter-spacing: 0.08em;
+}
+
+.w20261224-05 .w05-byline {
+  padding-top: 1rem;
+  border-top: 1px solid var(--wood-line);
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 0.84rem;
+  color: var(--wood-muted);
+}
+
+/* ==================== MAIN WORKSPACE: ALTERNATING TWIN EMBERS + 5 WOODCUT PLATES ==================== */
+.w20261224-05 .w05-workspace {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: clamp(1.5rem, 4vw, 3.25rem) clamp(1.1rem, 3.8vw, 3.25rem) clamp(4rem, 7vw, 6.5rem);
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  gap: clamp(1.75rem, 4.5vw, 4.25rem);
+  align-items: start;
+}
+
+/* Sticky Carved Woodblock Lantern Monitor */
+.w20261224-05 .w05-ember-rail {
+  position: sticky;
+  top: 5.2rem;
+  border: 1.5px solid var(--wood-line-strong);
+  background-color: var(--wood-plate);
+  padding: 1.15rem;
+}
+
+.w20261224-05 .w05-rail-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 0.85rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--wood-line);
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  color: var(--wood-bone-soft);
+}
+
+.w20261224-05 .w05-ember-stage {
+  border: 1px solid var(--wood-line);
+  background-color: #070706;
+  padding: 0.35rem;
+}
+
+.w20261224-05 .w05-ember-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.w20261224-05 .w05-lamp-a {
+  opacity: var(--lamp-a);
+  transition: opacity 0.25s linear;
+}
+
+.w20261224-05 .w05-lamp-b {
+  opacity: var(--lamp-b);
+  transition: opacity 0.25s linear;
+}
+
+.w20261224-05 .w05-lamp-meters {
+  margin-top: 0.9rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+
+.w20261224-05 .w05-meter {
+  padding: 0.5rem 0.6rem;
+  border: 1px solid var(--wood-line);
+  background-color: #0b0b0a;
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+}
+
+.w20261224-05 .w05-meter-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--wood-bone-soft);
+  margin-bottom: 0.35rem;
+}
+
+.w20261224-05 .w05-meter-bar {
+  height: 3px;
+  background-color: rgba(238, 232, 218, 0.12);
+}
+
+.w20261224-05 .w05-meter-fill-a {
+  height: 100%;
+  background: linear-gradient(90deg, var(--ember-red), var(--ember-gold));
+  transform-origin: left center;
+}
+
+.w20261224-05 .w05-meter-fill-b {
+  height: 100%;
+  background: linear-gradient(90deg, var(--ember-red), var(--ember-gold));
+  transform-origin: left center;
+}
+
+.w20261224-05 .w05-rail-note {
+  margin: 0.85rem 0 0;
+  font-size: 0.76rem;
+  line-height: 1.55;
+  color: var(--wood-muted);
+}
+
+/* ==================== FIVE CARVED PROSE PLATES ==================== */
+.w20261224-05 .w05-plates {
+  min-width: 0;
+  max-width: 43rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2.25rem;
+}
+
+.w20261224-05 .w05-plate {
+  position: relative;
+  padding: clamp(1.5rem, 3.2vw, 2.35rem) clamp(1.3rem, 3.4vw, 2.6rem);
+  background-color: var(--wood-plate);
+  border: 1px solid var(--wood-line);
+}
+
+.w20261224-05 .w05-plate::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+}
+
+.w20261224-05 .w05-plate-odd::before {
+  left: 0;
+  background: linear-gradient(180deg, var(--ember-red), rgba(191, 53, 32, 0.25));
+}
+
+.w20261224-05 .w05-plate-even::before {
+  right: 0;
+  background: linear-gradient(180deg, var(--ember-gold), rgba(234, 136, 44, 0.25));
+}
+
+.w20261224-05 .w05-plate-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid var(--wood-line);
+}
+
+.w20261224-05 .w05-plate-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border: 1.5px solid var(--wood-bone);
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--wood-bone);
+  background-color: #0a0a09;
+}
+
+.w20261224-05 .w05-plate-spark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  color: var(--wood-muted);
+}
+
+.w20261224-05 .w05-spark-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffd28a 0%, var(--ember-gold) 45%, var(--ember-red) 100%);
+  box-shadow: 0 0 12px rgba(234, 136, 44, 0.7);
+}
+
+.w20261224-05 .w05-prose {
+  color: var(--wood-bone);
+}
+
+.w20261224-05 .w05-prose p {
+  margin: 0;
+  color: var(--wood-bone);
+}
+
+.w20261224-05 .w05-lead p {
+  text-indent: 0;
+}
+
+/* Interactive North-Window Curtain Strip before Final Stanza */
+.w20261224-05 .w05-curtain-panel {
+  border: 1.5px solid var(--wood-line-strong);
+  background-color: #080807;
+  overflow: hidden;
+}
+
+.w20261224-05 .w05-curtain-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.6rem 1rem;
+  padding: 0.72rem 1.15rem;
+  border-bottom: 1px solid var(--wood-line);
+  background-color: var(--wood-plate);
+}
+
+.w20261224-05 .w05-curtain-label {
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  color: var(--wood-bone-soft);
+}
+
+.w20261224-05 .w05-curtain-btn {
+  padding: 0.38rem 0.85rem;
+  border: 1px solid var(--wood-bone);
+  color: var(--wood-bone);
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.w20261224-05 .w05-curtain-btn:hover {
+  background-color: var(--wood-bone);
+  color: var(--wood-black);
+}
+
+.w20261224-05 .w05-window-sky {
+  position: relative;
+  height: 108px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #070809;
+}
+
+.w20261224-05 .w05-window-curtain {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      #141311 0px,
+      #1f1e1b 9px,
+      #0c0b0a 18px
+    );
+  border-color: rgba(238, 232, 218, 0.35);
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.w20261224-05 .w05-wc-left {
+  left: 0;
+  border-right: 1px solid rgba(238, 232, 218, 0.35);
+}
+
+.w20261224-05 .w05-wc-right {
+  right: 0;
+  border-left: 1px solid rgba(238, 232, 218, 0.35);
+}
+
+.w20261224-05 .w05-colophon-seal {
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--wood-line);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 1.25rem;
+  font-size: 0.82rem;
+  color: var(--wood-muted);
+}
+
+/* Non-hiding reveal */
+.w20261224-05 .kit-armed.w05-cue {
+  opacity: 0.92;
+  transform: translateY(10px);
+  transition: opacity 0.55s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.w20261224-05 .kit-armed.w05-cue.kit-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* ==================== RESPONSIVE (MOBILE <= 900px) ==================== */
+@media (max-width: 900px) {
+  .w20261224-05 .w05-woodcut-inner,
+  .w20261224-05 .w05-workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .w20261224-05 .w05-print-fig {
+    border-right: 0;
+    border-bottom: 1px solid var(--wood-line-strong);
+  }
+
+  .w20261224-05 .w05-ember-rail {
+    position: static;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .w20261224-05 .w05-lamp-a,
+  .w20261224-05 .w05-lamp-b,
+  .w20261224-05 .w05-window-curtain {
+    transition: none !important;
+  }
+}

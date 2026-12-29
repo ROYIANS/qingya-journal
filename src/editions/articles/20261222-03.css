@@ -1,0 +1,354 @@
+/* =========================================================
+   20261222-03 · 卡尔维诺《轻城·萨尔维亚》
+   盐晶透明气层 × 绳网悬挑城市块 × 指针轻牵视差 × 三十年声学风道
+   ========================================================= */
+
+.w20261222-03 {
+  --mist-sky: #f3f7f8;
+  --limestone: #fbfcfd;
+  --cliff-stone: #e6ecee;
+  --cavern-blue: #46697a;
+  --cavern-soft: #6c8997;
+  --ink: #19252c;
+  --ink-soft: #495d68;
+  --ink-muted: #708490;
+  --cable: rgba(70, 105, 122, 0.28);
+  --almond: #a6784e;
+
+  position: relative;
+  width: 100%;
+  background:
+    radial-gradient(ellipse 80% 45% at 50% 0%, #ffffff 0%, var(--mist-sky) 55%, #e8eff2 100%);
+  color: var(--ink);
+  font-family: var(--font-serif);
+  overflow-x: clip;
+}
+
+/* ── Suspended Chasm Hero ── */
+.w20261222-03-hero {
+  position: relative;
+  max-width: 74rem;
+  margin: 0 auto;
+  padding: 5.75rem 1.25rem 3.25rem;
+}
+
+@media (min-width: 768px) {
+  .w20261222-03-hero {
+    padding: 6.75rem 2.5rem 4.25rem;
+  }
+}
+
+.w20261222-03-hero-head {
+  text-align: center;
+  max-width: 44rem;
+  margin: 0 auto 2.75rem;
+}
+
+.w20261222-03-kicker {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.45rem 0.85rem;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  letter-spacing: 0.26em;
+  color: var(--cavern-blue);
+  margin-bottom: 1.15rem;
+}
+
+.w20261222-03-title {
+  margin: 0 0 0.75rem;
+  font-size: clamp(2.2rem, 5.8vw, 3.6rem);
+  font-weight: 400;
+  line-height: 1.18;
+  letter-spacing: 0.18em;
+  padding-left: 0.18em;
+  color: var(--ink);
+}
+
+.w20261222-03-subtitle {
+  margin: 0 0 1.45rem;
+  font-size: 1rem;
+  letter-spacing: 0.22em;
+  color: var(--ink-soft);
+}
+
+.w20261222-03-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.45rem 1.25rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  color: var(--ink-muted);
+}
+
+/* Suspended Architectural Plate hanging from fine catenary cables */
+.w20261222-03-plate-rig {
+  position: relative;
+  max-width: 56rem;
+  margin: 0 auto;
+}
+
+.w20261222-03-catenary-svg {
+  width: 100%;
+  height: 44px;
+  display: block;
+}
+
+.w20261222-03-plate {
+  margin: 0;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.w20261222-03-plate-frame {
+  background-color: #ffffff;
+  padding: 0.6rem;
+  border: 1px solid rgba(70, 105, 122, 0.22);
+  box-shadow: 0 24px 54px rgba(34, 58, 72, 0.1);
+}
+
+.w20261222-03-plate-img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.w20261222-03-plate-cap {
+  margin-top: 0.8rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.4rem 1rem;
+  font-size: 0.76rem;
+  letter-spacing: 0.1em;
+  color: var(--ink-muted);
+}
+
+/* ── Suspended City Blocks over Salt-Mine Wind Shaft ── */
+.w20261222-03-chasm {
+  position: relative;
+  max-width: 68rem;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 5.5rem;
+}
+
+@media (min-width: 768px) {
+  .w20261222-03-chasm {
+    padding: 2.5rem 2.5rem 6.5rem;
+  }
+}
+
+/* Architectural Vertical Suspension Web behind blocks */
+.w20261222-03-web-bg {
+  position: absolute;
+  inset: 0 2rem;
+  pointer-events: none;
+  display: none;
+}
+
+@media (min-width: 860px) {
+  .w20261222-03-web-bg {
+    display: block;
+  }
+}
+
+.w20261222-03-blocks {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2.75rem;
+}
+
+@media (min-width: 860px) {
+  .w20261222-03-blocks {
+    gap: 3.75rem;
+  }
+}
+
+.w20261222-03-tier {
+  display: flex;
+  width: 100%;
+  justify-content: center;
+}
+
+@media (min-width: 860px) {
+  .w20261222-03-tier-left {
+    justify-content: flex-start;
+    padding-left: 2rem;
+  }
+
+  .w20261222-03-tier-right {
+    justify-content: flex-end;
+    padding-right: 2rem;
+  }
+
+  .w20261222-03-tier-center {
+    justify-content: center;
+  }
+}
+
+/* Individual Suspended City Cantilever Block */
+.w20261222-03-city-block {
+  position: relative;
+  width: 100%;
+  max-width: 40rem;
+  background-color: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(70, 105, 122, 0.22);
+  border-top: 2px solid var(--cavern-blue);
+  padding: 1.85rem 1.35rem 2rem;
+  box-shadow: 0 18px 42px rgba(34, 58, 72, 0.08);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (min-width: 640px) {
+  .w20261222-03-city-block {
+    padding: 2.25rem 2.5rem 2.4rem;
+  }
+}
+
+/* Twin vertical cable pins at top corners of each suspended block */
+.w20261222-03-city-block::before,
+.w20261222-03-city-block::after {
+  content: '';
+  position: absolute;
+  top: -2.25rem;
+  width: 1px;
+  height: 2.25rem;
+  background: linear-gradient(180deg, rgba(70, 105, 122, 0.12), rgba(70, 105, 122, 0.45));
+  pointer-events: none;
+}
+
+.w20261222-03-city-block::before {
+  left: 2.2rem;
+}
+
+.w20261222-03-city-block::after {
+  right: 2.2rem;
+}
+
+.w20261222-03-tier-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.7rem;
+  border-bottom: 1px solid rgba(70, 105, 122, 0.14);
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  color: var(--cavern-blue);
+}
+
+.w20261222-03-elev {
+  color: var(--ink-muted);
+  letter-spacing: 0.12em;
+}
+
+.w20261222-03-city-block.book-prose {
+  color: var(--ink);
+}
+
+.w20261222-03-city-block.book-prose p {
+  margin-bottom: 0;
+  color: var(--ink);
+}
+
+/* ── Interactive 30-Year Acoustic Salt-Cavern Wind-Shaft ── */
+.w20261222-03-echo-chamber {
+  max-width: 44rem;
+  width: 100%;
+  margin: 0.5rem auto;
+  padding: 1.5rem 1.35rem;
+  background: linear-gradient(180deg, #eaf1f4 0%, #dde8ed 100%);
+  border: 1px solid rgba(70, 105, 122, 0.26);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+  align-items: center;
+}
+
+@media (min-width: 680px) {
+  .w20261222-03-echo-chamber {
+    padding: 1.75rem 2.25rem;
+    grid-template-columns: 1.15fr 0.85fr;
+  }
+}
+
+.w20261222-03-echo-kicker {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  color: var(--cavern-blue);
+  margin-bottom: 0.4rem;
+}
+
+.w20261222-03-echo-status {
+  margin: 0 0 1rem;
+  font-size: 0.86rem;
+  line-height: 1.7;
+  color: var(--ink-soft);
+}
+
+.w20261222-03-echo-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.52rem 1.05rem;
+  border: 1px solid var(--cavern-blue);
+  background-color: #ffffff;
+  color: var(--cavern-blue);
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  border-radius: 2px;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.w20261222-03-echo-btn:hover {
+  background-color: var(--cavern-blue);
+  color: #ffffff;
+}
+
+.w20261222-03-shaft-svg {
+  width: 100%;
+  max-width: 220px;
+  margin: 0 auto;
+  height: auto;
+  display: block;
+}
+
+@keyframes w20261222-03-echo-wave {
+  0% {
+    transform: translateY(0) scale(0.72);
+    opacity: 0.9;
+  }
+  50% {
+    transform: translateY(58px) scale(1.18);
+    opacity: 0.45;
+  }
+  100% {
+    transform: translateY(0) scale(1.02);
+    opacity: 0.92;
+  }
+}
+
+.w20261222-03-wave-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: w20261222-03-echo-wave 2.6s cubic-bezier(0.35, 0.05, 0.25, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .w20261222-03-plate,
+  .w20261222-03-city-block {
+    transition: none !important;
+    transform: none !important;
+  }
+  .w20261222-03-wave-ring {
+    animation: none !important;
+  }
+}

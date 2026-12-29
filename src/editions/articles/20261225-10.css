@@ -1,0 +1,482 @@
+/* 20261225-10 · 《十二月二十五日夜里的五件小事》
+   谷川俊太郎冬夜组诗 · 深夜靛蓝星空与五扇依次亮灯的公寓窗 */
+
+.w20261225-10 {
+  --night-deep: #0c1727;
+  --night-sky: #13233a;
+  --building: #19293f;
+  --building-edge: #293e5c;
+  --window-dim: #1d2f49;
+  --window-lit: #f7d488;
+  --window-glow: rgba(247, 212, 136, 0.36);
+  --moon-ink: #edf3fa;
+  --moon-soft: #b8c9de;
+  --moon-muted: #8ea6c2;
+  --frost: rgba(206, 226, 248, 0.18);
+
+  background: linear-gradient(180deg, var(--night-deep) 0%, #101e33 55%, #0b1524 100%);
+  color: var(--moon-ink);
+  font-family: var(--font-serif);
+  position: relative;
+  overflow-x: clip;
+}
+
+/* 极细冬夜星野背景层 */
+.w20261225-10-stars {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 44rem;
+  width: 100%;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.55;
+}
+
+/* ---------- HERO: 厨房冬夜窗台与星空 ---------- */
+.w20261225-10-hero {
+  position: relative;
+  z-index: 2;
+  padding: 5.75rem 1.35rem 3.25rem;
+  border-bottom: 1px solid var(--frost);
+}
+
+.w20261225-10-hero-inner {
+  max-width: 74rem;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.25rem;
+  align-items: center;
+}
+
+@media (min-width: 960px) {
+  .w20261225-10-hero {
+    padding: 6.75rem 2.75rem 4.25rem;
+  }
+
+  .w20261225-10-hero-inner {
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+    gap: 3.5rem;
+  }
+}
+
+.w20261225-10-kicker {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.65rem;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  color: var(--window-lit);
+  margin-bottom: 1.25rem;
+}
+
+.w20261225-10-title {
+  margin: 0 0 1rem;
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: clamp(1.9rem, 3.45vw, 3.05rem);
+  line-height: 1.3;
+  letter-spacing: 0.05em;
+  color: #f6f9fd;
+}
+
+.w20261225-10 .kit-armed.w20261225-10-reveal {
+  opacity: 0.88;
+  transform: translateY(10px);
+  transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.w20261225-10 .kit-armed.w20261225-10-reveal.kit-in {
+  opacity: 1;
+  transform: none;
+}
+
+.w20261225-10-subtitle {
+  margin: 0 0 1.75rem;
+  font-size: clamp(0.98rem, 1.3vw, 1.15rem);
+  line-height: 1.78;
+  color: var(--moon-soft);
+}
+
+.w20261225-10-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem 1.2rem;
+  padding-top: 1.15rem;
+  border-top: 1px solid var(--frost);
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+  letter-spacing: 0.08em;
+  color: var(--moon-muted);
+}
+
+/* 水彩插图：霜雪窗框 */
+.w20261225-10-plate {
+  margin: 0;
+  padding: 0.65rem;
+  background: rgba(24, 39, 61, 0.72);
+  border: 1px solid rgba(206, 226, 248, 0.26);
+  box-shadow: 0 24px 54px rgba(4, 10, 20, 0.52);
+}
+
+.w20261225-10-plate-img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
+}
+
+.w20261225-10-plate-cap {
+  margin-top: 0.7rem;
+  padding: 0.15rem 0.2rem 0.05rem;
+  font-size: 0.83rem;
+  line-height: 1.6;
+  color: var(--moon-soft);
+}
+
+/* ---------- 诗集主舞台：左栋公寓五扇窗 × 右侧清澈诗行 ---------- */
+.w20261225-10-stage {
+  position: relative;
+  z-index: 2;
+  max-width: 74rem;
+  margin: 0 auto;
+  padding: 3.5rem 1.25rem 6rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+  align-items: start;
+}
+
+@media (min-width: 960px) {
+  .w20261225-10-stage {
+    padding: 5rem 2.75rem 7rem;
+    grid-template-columns: 22rem minmax(0, 1fr);
+    gap: 4.5rem;
+  }
+}
+
+/* 左侧粘性冬夜公寓立面 */
+.w20261225-10-building-rail {
+  display: none;
+}
+
+@media (min-width: 960px) {
+  .w20261225-10-building-rail {
+    display: block;
+    position: sticky;
+    top: 5.75rem;
+  }
+}
+
+.w20261225-10-facade-wrap {
+  padding: 1.35rem 1.35rem 1.2rem;
+  background: linear-gradient(180deg, rgba(14, 26, 44, 0.92) 0%, rgba(19, 34, 56, 0.96) 100%);
+  border: 1px solid rgba(206, 226, 248, 0.2);
+  box-shadow: 0 20px 44px rgba(3, 9, 18, 0.45);
+}
+
+.w20261225-10-facade-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 1rem;
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  color: var(--moon-muted);
+}
+
+.w20261225-10-facade-active {
+  color: var(--window-lit);
+}
+
+/* 公寓建筑体：屋顶天际 + 三层五扇窗 */
+.w20261225-10-building {
+  position: relative;
+  padding: 1.45rem 1.15rem 1.15rem;
+  background: var(--building);
+  border: 1px solid var(--building-edge);
+  border-top: 4px solid #354e72;
+}
+
+/* 屋顶天台栏杆与天线 */
+.w20261225-10-roofline {
+  height: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding: 0 1.25rem;
+}
+
+.w20261225-10-chimney {
+  width: 24px;
+  height: 12px;
+  background: #233754;
+  border-top: 2px solid #446088;
+}
+
+.w20261225-10-antenna {
+  width: 1px;
+  height: 18px;
+  background: #5b78a1;
+  position: relative;
+}
+
+.w20261225-10-antenna::before {
+  content: '';
+  position: absolute;
+  top: 4px;
+  left: -7px;
+  width: 15px;
+  height: 1px;
+  background: #5b78a1;
+}
+
+/* 三层窗户网格（3F、2F、1F，其中 5 扇对应 5 首诗，1 格为静夜楼梯间） */
+.w20261225-10-win-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.1rem 1.25rem;
+}
+
+.w20261225-10-win {
+  position: relative;
+  height: 5.5rem;
+  padding: 0.55rem 0.5rem 0.45rem;
+  border: 2px solid #314869;
+  background: var(--window-dim);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--moon-muted);
+  transition:
+    background-color 0.55s ease,
+    border-color 0.55s ease,
+    box-shadow 0.55s ease,
+    color 0.55s ease,
+    transform 0.25s ease;
+}
+
+/* 窗棂十字线 */
+.w20261225-10-win::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to right, transparent calc(50% - 0.5px), rgba(16, 28, 46, 0.45) 50%, transparent calc(50% + 0.5px)),
+    linear-gradient(to bottom, transparent calc(52% - 0.5px), rgba(16, 28, 46, 0.45) 52%, transparent calc(52% + 0.5px));
+  pointer-events: none;
+}
+
+.w20261225-10-win:hover {
+  border-color: rgba(247, 212, 136, 0.65);
+  color: var(--moon-ink);
+}
+
+.w20261225-10-win--lit {
+  background: linear-gradient(180deg, #fae2a3 0%, #f1c369 100%);
+  border-color: #fff2cc;
+  color: #261c0f;
+  box-shadow:
+    0 0 28px var(--window-glow),
+    0 12px 24px rgba(247, 212, 136, 0.22);
+}
+
+.w20261225-10-win--lit:hover {
+  color: #261c0f;
+}
+
+.w20261225-10-win--earth.w20261225-10-win--lit {
+  /* 第五首：推开两指宽的缝，深邃冬夜星光与暖光交融 */
+  background: linear-gradient(125deg, #0d1d38 0%, #1a3357 46%, #f5cf84 100%);
+  color: #f6f9fd;
+  border-color: #cde3fb;
+  box-shadow: 0 0 28px rgba(154, 198, 245, 0.34);
+}
+
+.w20261225-10-win-num {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-sans);
+  font-size: 0.64rem;
+  letter-spacing: 0.14em;
+  opacity: 0.85;
+}
+
+.w20261225-10-win-name {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-serif);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+
+/* 暗着的楼梯间窗（不对应诗，留出真实建筑感） */
+.w20261225-10-stairwell {
+  height: 5.5rem;
+  border: 1px dashed rgba(142, 166, 194, 0.24);
+  background: rgba(11, 21, 36, 0.55);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  font-family: var(--font-sans);
+  font-size: 0.64rem;
+  letter-spacing: 0.14em;
+  color: rgba(142, 166, 194, 0.55);
+}
+
+.w20261225-10-facade-note {
+  margin-top: 0.95rem;
+  font-size: 0.76rem;
+  line-height: 1.6;
+  color: var(--moon-muted);
+  text-align: center;
+}
+
+/* ---------- 右侧五首短诗 ---------- */
+.w20261225-10-poems {
+  display: flex;
+  flex-direction: column;
+  gap: 4.5rem;
+  min-width: 0;
+}
+
+.w20261225-10-poem-card {
+  position: relative;
+  padding: 2rem 1.35rem 2.15rem 1.65rem;
+  border-left: 2px solid rgba(206, 226, 248, 0.2);
+  background: rgba(19, 35, 58, 0.34);
+  transition: border-color 0.5s ease, background-color 0.5s ease;
+}
+
+@media (min-width: 720px) {
+  .w20261225-10-poem-card {
+    padding: 2.6rem 2.4rem 2.75rem 2.75rem;
+  }
+}
+
+.w20261225-10-poem-card--lit {
+  border-left-color: var(--window-lit);
+  background: rgba(24, 42, 68, 0.62);
+}
+
+.w20261225-10-poem-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  margin-bottom: 1.65rem;
+}
+
+.w20261225-10-poem-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.22rem, 1.9vw, 1.52rem);
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  color: #f8fbff;
+}
+
+.w20261225-10-poem-room {
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  color: var(--moon-muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.w20261225-10-poem-card--lit .w20261225-10-poem-room {
+  color: var(--window-lit);
+}
+
+.w20261225-10-room-bulb {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: rgba(206, 226, 248, 0.28);
+  transition: background-color 0.45s ease, box-shadow 0.45s ease;
+}
+
+.w20261225-10-poem-card--lit .w20261225-10-room-bulb {
+  background: var(--window-lit);
+  box-shadow: 0 0 10px rgba(247, 212, 136, 0.9);
+}
+
+.w20261225-10-verse {
+  color: var(--moon-ink);
+}
+
+.w20261225-10-verse p.w20261225-10-line {
+  text-indent: 0;
+  text-align: left;
+  color: var(--moon-ink);
+  margin: 0 0 0.65em;
+  line-height: 2.05;
+  letter-spacing: 0.05em;
+}
+
+.w20261225-10-verse p.w20261225-10-gap {
+  text-indent: 0;
+  text-align: left;
+  color: #f8e5ba;
+  margin: 0.35em 0 0;
+  line-height: 2.05;
+  letter-spacing: 0.05em;
+}
+
+/* 移动端底部五扇亮灯小窗条 */
+.w20261225-10-mobile-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  position: sticky;
+  bottom: 0;
+  z-index: 25;
+  padding: 0.55rem 0.9rem;
+  background: rgba(12, 23, 39, 0.95);
+  border-top: 1px solid rgba(206, 226, 248, 0.2);
+}
+
+@media (min-width: 960px) {
+  .w20261225-10-mobile-strip {
+    display: none;
+  }
+}
+
+.w20261225-10-mobile-win {
+  flex: 1;
+  padding: 0.35rem 0.25rem;
+  border: 1px solid #304766;
+  background: #17273d;
+  color: var(--moon-muted);
+  font-family: var(--font-serif);
+  font-size: 0.72rem;
+  text-align: center;
+  transition: background-color 0.35s ease, color 0.35s ease, border-color 0.35s ease;
+}
+
+.w20261225-10-mobile-win--lit {
+  background: var(--window-lit);
+  border-color: #fff2cc;
+  color: #24190c;
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .w20261225-10-win,
+  .w20261225-10-poem-card,
+  .w20261225-10-room-bulb,
+  .w20261225-10-mobile-win {
+    transition: none;
+  }
+}

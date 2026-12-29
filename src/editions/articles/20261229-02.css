@@ -1,0 +1,547 @@
+/* =========================================================
+   20261229-02 · 海明威《在没有风的越冬急流上》
+   Iceberg Principle: Glacial White Surface × Abyssal River Emerald Undercurrent
+   ========================================================= */
+
+.w20261229-02 {
+  width: 100%;
+  min-height: 100vh;
+  overflow-x: clip;
+  background-color: #f3f7fa;
+  color: #102028;
+  --ink-primary: #102028;
+  --ink-secondary: #39505c;
+  --ink-muted: #647c88;
+  --accent: #b03a2e;
+  font-family: var(--font-serif);
+}
+
+/* --- HERO --- */
+.w20261229-02-hero {
+  background: linear-gradient(180deg, #f8fbfd 0%, #eaf1f6 100%);
+  padding-top: 6rem;
+  border-bottom: 1px solid #c6d7e2;
+}
+
+.w20261229-02-hero-top {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 0 1.35rem 2.75rem;
+  text-align: center;
+}
+
+.w20261229-02-telemetry {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.55rem;
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  letter-spacing: 0.16em;
+  color: #3e5866;
+  padding-bottom: 0.65rem;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid #b8cddb;
+}
+
+.w20261229-02-sep {
+  color: #8ca5b4;
+}
+
+.w20261229-02-title {
+  margin: 0;
+  font-size: clamp(2rem, 4.8vw, 3.6rem);
+  font-weight: 700;
+  line-height: 1.16;
+  letter-spacing: 0.04em;
+  color: #0b1920;
+}
+
+.w20261229-02-subtitle {
+  margin: 1.2rem auto 0;
+  max-width: 34rem;
+  font-size: clamp(0.96rem, 1.5vw, 1.12rem);
+  line-height: 1.72;
+  color: #364e5b;
+}
+
+.w20261229-02-author-row {
+  margin-top: 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.55rem;
+  font-size: 0.82rem;
+  color: #546c79;
+}
+
+.w20261229-02-ice-panorama {
+  margin: 0;
+  max-width: 78rem;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 0 1.25rem 3rem;
+}
+
+.w20261229-02-photo-wrap {
+  position: relative;
+  border: 1px solid #bfd1dd;
+  overflow: hidden;
+  background-color: #dce7ef;
+}
+
+.w20261229-02-hero-img {
+  width: 100%;
+  aspect-ratio: 21 / 10;
+  min-height: 220px;
+  object-fit: cover;
+  object-position: center 62%;
+  display: block;
+}
+
+.w20261229-02-ice-glare {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(248, 251, 253, 0.14) 0%,
+    transparent 35%,
+    rgba(11, 28, 34, 0.18) 100%
+  );
+  pointer-events: none;
+}
+
+.w20261229-02-figcaption {
+  margin-top: 0.85rem;
+  text-align: center;
+  font-size: 0.82rem;
+  line-height: 1.68;
+  color: #4b6370;
+}
+
+/* --- ICEBERG READING ZONE --- */
+.w20261229-02-iceberg-zone {
+  position: relative;
+  padding: 4.5rem 1.25rem 5.5rem;
+  background: linear-gradient(180deg, #eff5f9 0%, #e4eef4 55%, #d6e4ec 100%);
+}
+
+/* Continuous vertical braided nylon line */
+.w20261229-02-nylon-axis {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  transform: translateX(-50%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.w20261229-02-nylon-line {
+  width: 1px;
+  height: 100%;
+  margin: 0 auto;
+  background: linear-gradient(
+    180deg,
+    rgba(16, 46, 56, 0.45) 0%,
+    rgba(16, 46, 56, 0.28) 70%,
+    rgba(176, 58, 46, 0.65) 100%
+  );
+}
+
+.w20261229-02-nylon-sinker {
+  position: absolute;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  transition: top 0.14s linear;
+}
+
+.w20261229-02-sinker-dot {
+  display: block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background-color: #b03a2e;
+  box-shadow: 0 0 0 4px rgba(176, 58, 46, 0.16);
+}
+
+/* Desktop sticky hydrological rail */
+.w20261229-02-hydro-rail {
+  display: none;
+}
+
+@media (min-width: 1080px) {
+  .w20261229-02-hydro-rail {
+    display: block;
+    position: absolute;
+    top: 4.5rem;
+    bottom: 5rem;
+    right: 2.5rem;
+    width: 140px;
+    z-index: 3;
+    pointer-events: none;
+  }
+}
+
+.w20261229-02-hydro-sticky {
+  position: sticky;
+  top: 6.25rem;
+  padding: 1rem 0.9rem;
+  background-color: rgba(248, 251, 253, 0.86);
+  border: 1px solid #c3d5e0;
+  backdrop-filter: blur(8px);
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.w20261229-02-hydro-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.w20261229-02-hydro-k {
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  color: #5b7482;
+}
+
+.w20261229-02-hydro-v {
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #0e242e;
+}
+
+.w20261229-02-hydro-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-top: 0.4rem;
+  border-top: 1px solid #d4e2eb;
+}
+
+.w20261229-02-current-bar {
+  display: block;
+  height: 2px;
+  background: linear-gradient(90deg, #1b4e5e, transparent);
+  transform-origin: left center;
+  transform: translateX(calc(var(--flow-shift, 0px) * 0.35)) scaleX(calc(0.4 + var(--flow, 0) * 0.6));
+  transition: transform 0.1s linear;
+}
+
+.w20261229-02-current-bar.b2 {
+  transform: translateX(calc(var(--flow-shift, 0px) * -0.25)) scaleX(calc(0.65 + var(--flow, 0) * 0.35));
+}
+
+.w20261229-02-current-bar.b3 {
+  transform: translateX(calc(var(--flow-shift, 0px) * 0.5)) scaleX(calc(0.3 + var(--flow, 0) * 0.7));
+}
+
+/* Narrow Hemingway Column */
+.w20261229-02-column {
+  position: relative;
+  z-index: 2;
+  max-width: 31rem;
+  margin: 0 auto;
+}
+
+.w20261229-02-lead-ice {
+  margin-bottom: 4rem;
+  padding: 1.5rem 1.4rem;
+  background-color: rgba(255, 255, 255, 0.92);
+  border-top: 2px solid #0f252e;
+  border-bottom: 1px solid #c3d5e0;
+}
+
+.w20261229-02-lead-tag {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  color: #536f7d;
+  margin-bottom: 0.7rem;
+}
+
+.w20261229-02-lead-ice p {
+  margin: 0;
+  font-size: 0.94rem;
+  line-height: 1.9;
+  color: #203742;
+}
+
+/* Each Floating Ice Slab + Underwater Shadow Pair */
+.w20261229-02-ice-slab-wrap {
+  position: relative;
+}
+
+.w20261229-02-depth-stamp {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.65rem;
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  color: #4b6775;
+}
+
+.w20261229-02-depth-idx {
+  color: #b03a2e;
+  font-weight: 500;
+}
+
+.w20261229-02-iceberg-pair {
+  position: relative;
+}
+
+.w20261229-02-surface-card {
+  position: relative;
+  z-index: 2;
+  padding: 1.85rem 1.45rem;
+  background-color: #fafdff;
+  border: 1px solid #cadbe5;
+  box-shadow: 0 10px 30px rgba(15, 37, 46, 0.06);
+  color: #0e1e26;
+}
+
+@media (min-width: 640px) {
+  .w20261229-02-surface-card {
+    padding: 2.15rem 2.2rem;
+  }
+}
+
+.w20261229-02-surface-card p {
+  margin: 0;
+  color: #0e1e26;
+}
+
+.w20261229-02-first-p {
+  text-indent: 0 !important;
+}
+
+/* Submerged Blurred Iceberg Reflection */
+.w20261229-02-submerged-echo {
+  position: relative;
+  margin-top: -0.75rem;
+  padding: 1.35rem 1.55rem 1.15rem;
+  background: linear-gradient(180deg, rgba(16, 48, 58, 0.12) 0%, rgba(16, 48, 58, 0.03) 100%);
+  border-top: 1px solid rgba(27, 74, 88, 0.22);
+  overflow: hidden;
+  user-select: none;
+  pointer-events: none;
+  max-height: 6.4rem;
+}
+
+.w20261229-02-undercurrent-streaks {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    180deg,
+    transparent 0px,
+    transparent 9px,
+    rgba(24, 72, 86, 0.08) 9px,
+    rgba(24, 72, 86, 0.08) 10px
+  );
+  transform: translateX(calc(var(--flow-shift, 0px) * -0.6));
+  transition: transform 0.12s linear;
+}
+
+.w20261229-02-submerged-echo p {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.75;
+  color: #16404d;
+  opacity: calc(0.18 + var(--flow, 0) * 0.24);
+  filter: blur(calc(2.4px + var(--flow, 0) * 1.4px));
+  transform: scaleY(-0.82) skewX(calc(var(--flow, 0) * -14deg)) translateX(var(--flow-shift, 0px));
+  transform-origin: top center;
+  transition: transform 0.12s linear, opacity 0.15s linear;
+}
+
+/* Wide Glacial Crevasse Gap */
+.w20261229-02-crevasse {
+  padding: 2.8rem 0 3.2rem;
+  color: #8ba8b8;
+}
+
+.w20261229-02-fracture-svg {
+  width: 100%;
+  height: 28px;
+  display: block;
+}
+
+.w20261229-02-fracture-svg.is-flip {
+  transform: scaleX(-1);
+}
+
+/* --- ABYSSAL TRENCH: THE STRIKE & DUEL --- */
+.w20261229-02-abyss {
+  position: relative;
+  overflow: hidden;
+  padding: 5.5rem 1.25rem 6rem;
+  background:
+    radial-gradient(ellipse at 50% 24%, rgba(28, 92, 108, 0.34), transparent 58%),
+    linear-gradient(180deg, #09171d 0%, #0d232b 52%, #08151b 100%);
+  color: #edf5f8;
+  border-top: 3px solid #1e4d5c;
+  border-bottom: 3px solid #1e4d5c;
+}
+
+.w20261229-02-abyss-currents {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  transform: translateX(calc(var(--flow-shift, 0px) * 0.5));
+  transition: transform 0.12s linear;
+}
+
+.w20261229-02-abyss-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 34rem;
+  margin: 0 auto;
+}
+
+.w20261229-02-rod-stage {
+  margin-bottom: 2.75rem;
+  display: flex;
+  justify-content: center;
+}
+
+.w20261229-02-rod-btn {
+  width: 100%;
+  max-width: 380px;
+  padding: 1.25rem 1.25rem 1.1rem;
+  background-color: rgba(14, 38, 46, 0.72);
+  border: 1px solid rgba(128, 192, 206, 0.32);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.8rem;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.w20261229-02-rod-btn:hover {
+  border-color: rgba(208, 83, 68, 0.7);
+  background-color: rgba(18, 48, 58, 0.85);
+}
+
+.w20261229-02-rod-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.w20261229-02-rod-arc {
+  transition: d 0.25s ease;
+}
+
+.w20261229-02-rod-cue {
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  letter-spacing: 0.1em;
+  color: #b4dce6;
+}
+
+.w20261229-02-abyss.is-taut .w20261229-02-rod-cue {
+  color: #f3a197;
+}
+
+.w20261229-02-strike-line {
+  margin-bottom: 3rem;
+  padding: 1.75rem 0;
+  border-top: 1px solid rgba(208, 83, 68, 0.55);
+  border-bottom: 1px solid rgba(208, 83, 68, 0.55);
+  text-align: center;
+}
+
+.w20261229-02-strike-line p {
+  margin: 0;
+  font-size: clamp(1.35rem, 3vw, 2rem);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #f6fbfd;
+  line-height: 1.45;
+}
+
+.w20261229-02-abyss-prose,
+.w20261229-02-abyss-prose p {
+  color: #eaf3f7;
+}
+
+/* --- CLOSING: CLEAN WHITE ICE --- */
+.w20261229-02-closing {
+  padding: 5.5rem 1.25rem 6rem;
+  background: linear-gradient(180deg, #f4f8fb 0%, #fbfdff 100%);
+}
+
+.w20261229-02-closing-inner {
+  max-width: 31rem;
+  margin: 0 auto;
+}
+
+.w20261229-02-closing-rule {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 2rem;
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  letter-spacing: 0.16em;
+  color: #496370;
+}
+
+.w20261229-02-red-buoy {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #b03a2e;
+  flex-shrink: 0;
+}
+
+.w20261229-02-closing-prose,
+.w20261229-02-closing-prose p {
+  color: #0e1e26;
+}
+
+.w20261229-02-footnotes {
+  padding: 2.5rem 1.25rem 3.5rem;
+  background-color: #edf3f7;
+  border-top: 1px solid #c6d7e2;
+}
+
+.w20261229-02-footnotes-inner {
+  max-width: 31rem;
+  margin: 0 auto;
+  font-size: 0.85rem;
+  line-height: 1.85;
+  color: #364e5b;
+}
+
+.w20261229-02 .kit-armed.w20261229-02-reveal {
+  opacity: 0.92;
+  transform: translateY(10px);
+  transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.w20261229-02 .kit-armed.w20261229-02-reveal.kit-in {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .w20261229-02-submerged-echo p,
+  .w20261229-02-undercurrent-streaks,
+  .w20261229-02-abyss-currents,
+  .w20261229-02-current-bar,
+  .w20261229-02-nylon-sinker {
+    transform: none !important;
+    transition: none !important;
+  }
+}

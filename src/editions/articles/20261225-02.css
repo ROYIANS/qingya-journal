@@ -1,0 +1,403 @@
+/* 20261225-02 · 《关于今年圣诞广告集体声明“绝无AI参与”的几件小事》
+   村上春树随笔 · 清爽蓝白黑胶唱片封套 × 滚动旋转唱盘与 A/B 面分章 */
+
+.w20261225-02 {
+  --sleeve-white: #f7f9fc;
+  --sleeve-tint: #edf3fa;
+  --blue-jazz: #194b8c;
+  --blue-soft: rgba(25, 75, 140, 0.1);
+  --vinyl-black: #161a21;
+  --ink: #17202e;
+  --ink-muted: #506077;
+  --rule: #d0dceb;
+  --coffee: #8c5a2b;
+
+  background-color: var(--sleeve-white);
+  color: var(--ink);
+  font-family: var(--font-serif);
+  position: relative;
+  overflow-x: clip;
+}
+
+.w20261225-02 .kit-armed.w20261225-02-lift {
+  opacity: 0.88;
+  transform: translateY(10px);
+  transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.w20261225-02 .kit-armed.w20261225-02-lift.kit-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- HERO: 蓝白唱片封套与半抽黑胶 ---------- */
+.w20261225-02-hero {
+  background: var(--sleeve-white);
+  border-bottom: 2px solid var(--blue-jazz);
+  padding: 5.75rem 1.25rem 3.25rem;
+}
+
+.w20261225-02-hero-inner {
+  max-width: 76rem;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.25rem;
+  align-items: center;
+}
+
+@media (min-width: 960px) {
+  .w20261225-02-hero {
+    padding: 6.5rem 2.75rem 4.25rem;
+  }
+
+  .w20261225-02-hero-inner {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: 3.5rem;
+  }
+}
+
+.w20261225-02-catalog {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 0.8rem;
+  padding: 0.28rem 0.68rem;
+  background: var(--blue-jazz);
+  color: #f4f8ff;
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  margin-bottom: 1.35rem;
+}
+
+.w20261225-02-title {
+  margin: 0 0 1.05rem;
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: clamp(1.82rem, 3.15vw, 2.85rem);
+  line-height: 1.3;
+  letter-spacing: 0.015em;
+  color: var(--ink);
+}
+
+.w20261225-02-subtitle {
+  margin: 0 0 1.65rem;
+  font-size: clamp(0.98rem, 1.28vw, 1.12rem);
+  line-height: 1.75;
+  color: var(--ink-muted);
+}
+
+.w20261225-02-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  padding-top: 1.05rem;
+  border-top: 1px solid var(--rule);
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+}
+
+/* LP 封套图框 + 露出右侧半弧黑胶 */
+.w20261225-02-sleeve-wrap {
+  margin: 0;
+  position: relative;
+}
+
+.w20261225-02-sleeve-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.w20261225-02-sleeve {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  background: #ffffff;
+  border: 1px solid var(--rule);
+  padding: 0.65rem;
+  box-shadow: 0 16px 38px rgba(25, 75, 140, 0.1);
+}
+
+@media (min-width: 720px) {
+  .w20261225-02-sleeve {
+    width: 84%;
+  }
+}
+
+.w20261225-02-sleeve-img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+}
+
+/* 封套右侧探出的黑胶唱片剪影（仅宽屏展示，保证 390px 零溢出） */
+.w20261225-02-peek-disc {
+  display: none;
+}
+
+@media (min-width: 720px) {
+  .w20261225-02-peek-disc {
+    display: block;
+    position: absolute;
+    right: 0;
+    width: 44%;
+    aspect-ratio: 1 / 1;
+    border-radius: 999px;
+    background:
+      radial-gradient(circle, #194b8c 0%, #194b8c 24%, #ffffff 24.5%, #ffffff 26%, #171b22 26.5%, #171b22 100%);
+    box-shadow: 0 12px 28px rgba(16, 22, 32, 0.24);
+    z-index: 1;
+  }
+}
+
+.w20261225-02-plate-cap {
+  margin-top: 0.75rem;
+  font-size: 0.83rem;
+  line-height: 1.6;
+  color: var(--ink-muted);
+}
+
+/* ---------- 正文与左侧粘性旋转唱盘 ---------- */
+.w20261225-02-stage {
+  max-width: 76rem;
+  margin: 0 auto;
+  padding: 3.25rem 1.25rem 5.5rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+  align-items: start;
+}
+
+@media (min-width: 1040px) {
+  .w20261225-02-stage {
+    padding: 4.5rem 2.75rem 6.5rem;
+    grid-template-columns: 17.5rem minmax(0, 1fr);
+    gap: 4rem;
+  }
+}
+
+.w20261225-02-turntable-rail {
+  display: none;
+}
+
+@media (min-width: 1040px) {
+  .w20261225-02-turntable-rail {
+    display: block;
+    position: sticky;
+    top: 5.75rem;
+  }
+}
+
+.w20261225-02-plinth {
+  background: #ffffff;
+  border: 1px solid var(--rule);
+  border-top: 3px solid var(--blue-jazz);
+  padding: 1.35rem 1.15rem 1.2rem;
+  box-shadow: 0 10px 30px rgba(25, 75, 140, 0.07);
+}
+
+.w20261225-02-turntable-svg {
+  width: 210px;
+  height: 200px;
+  margin: 0 auto 0.8rem;
+  display: block;
+}
+
+.w20261225-02-rpm-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.55rem 0;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  color: var(--blue-jazz);
+  font-variant-numeric: tabular-nums;
+}
+
+.w20261225-02-side-nav {
+  margin-top: 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.w20261225-02-side-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.15rem;
+  width: 100%;
+  padding: 0.5rem 0.65rem;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  text-align: left;
+  color: var(--ink-muted);
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.w20261225-02-side-btn:hover {
+  color: var(--ink);
+  background: var(--sleeve-tint);
+}
+
+.w20261225-02-side-btn--active {
+  color: var(--blue-jazz);
+  background: var(--blue-soft);
+  border-color: rgba(25, 75, 140, 0.35);
+}
+
+.w20261225-02-side-code {
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+}
+
+.w20261225-02-side-desc {
+  font-size: 0.82rem;
+}
+
+/* ---------- A / B 面正文流 ---------- */
+.w20261225-02-stream {
+  max-width: 42rem;
+  width: 100%;
+  min-width: 0;
+}
+
+.w20261225-02-side-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.85rem 1.15rem;
+  margin-bottom: 1.9rem;
+  background: var(--sleeve-tint);
+  border-left: 4px solid var(--blue-jazz);
+}
+
+.w20261225-02-side-banner--b {
+  margin-top: 2.75rem;
+  background: #172438;
+  color: #f3f7fc;
+  border-left: 4px solid #7ab2f0;
+}
+
+.w20261225-02-side-title {
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+}
+
+.w20261225-02-side-sub {
+  font-family: var(--font-serif);
+  font-size: 0.88rem;
+  opacity: 0.86;
+}
+
+.w20261225-02-prose {
+  color: var(--ink);
+}
+
+.w20261225-02-prose p {
+  color: var(--ink);
+  margin: 0 0 1.55em;
+  text-indent: 2em;
+  text-align: justify;
+}
+
+.w20261225-02-prose p.w20261225-02-lead {
+  text-indent: 0;
+}
+
+.w20261225-02-prose p.w20261225-02-lead::first-letter {
+  float: left;
+  font-size: 3em;
+  line-height: 0.94;
+  font-weight: 600;
+  color: var(--blue-jazz);
+  padding: 0.06em 0.16em 0 0;
+}
+
+/* 唱片店机器人自嘲段：淡蓝唱片内衬摘录框 */
+.w20261225-02-liner-quote {
+  margin: 2rem 0 2.15rem;
+  padding: 1.35rem 1.5rem;
+  background: var(--sleeve-tint);
+  border-top: 1px solid var(--blue-jazz);
+  border-bottom: 1px solid var(--blue-jazz);
+}
+
+.w20261225-02-liner-tag {
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  color: var(--blue-jazz);
+  margin-bottom: 0.65rem;
+}
+
+.w20261225-02-liner-quote p {
+  margin: 0;
+  text-indent: 0;
+}
+
+/* 内圈“沙、沙”收尾带 */
+.w20261225-02-runout {
+  margin-top: 2.25rem;
+  padding: 0.9rem 1.15rem;
+  border: 1px dashed var(--blue-jazz);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  letter-spacing: 0.12em;
+  color: var(--blue-jazz);
+}
+
+/* 移动端底部微型黑胶条 */
+.w20261225-02-mobile-vinyl {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  position: sticky;
+  bottom: 0;
+  z-index: 25;
+  padding: 0.52rem 1rem;
+  background: rgba(22, 26, 33, 0.95);
+  color: #edf4fc;
+  border-top: 2px solid #4a89d6;
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  letter-spacing: 0.1em;
+}
+
+@media (min-width: 1040px) {
+  .w20261225-02-mobile-vinyl {
+    display: none;
+  }
+}
+
+.w20261225-02-mini-disc {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+.w20261225-02-mobile-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+}

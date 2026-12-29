@@ -1,0 +1,590 @@
+/* =========================================================
+   20261223-05 · 佩雷克《十二月二十三日，自动贩卖机前的四十七分钟》
+   红白旧式自动贩卖机橱窗货格 × 四十七分钟时钟 × 掉罐取物口
+   ========================================================= */
+
+.w20261223-05 {
+  --dusk-bg: #eef1f5;
+  --dusk-slate: #1c2735;
+  --crimson: #c2392b;
+  --crimson-deep: #9c291e;
+  --enamel-white: #faf8f4;
+  --vitrine-bg: #f6f4ee;
+  --warm-lamp: #e6a33e;
+  --cold-blue: #276484;
+  --ink: #1a2028;
+  --ink-soft: #4c5663;
+  --ink-muted: #6c7785;
+  --rule: rgba(26, 32, 40, 0.13);
+
+  position: relative;
+  width: 100%;
+  background:
+    linear-gradient(180deg, #e5ebf2 0%, var(--dusk-bg) 32%, #e8ecf1 100%);
+  color: var(--ink);
+  font-family: var(--font-serif);
+}
+
+/* ── Street Corner Observation Header ── */
+.w20261223-05-hero {
+  max-width: 74rem;
+  margin: 0 auto;
+  padding: 5.75rem 1.25rem 3rem;
+}
+
+@media (min-width: 768px) {
+  .w20261223-05-hero {
+    padding: 6.75rem 2.5rem 3.75rem;
+  }
+}
+
+.w20261223-05-hero-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.25rem;
+  align-items: start;
+}
+
+@media (min-width: 960px) {
+  .w20261223-05-hero-grid {
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 3.25rem;
+  }
+}
+
+.w20261223-05-kicker {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  color: var(--crimson);
+  margin-bottom: 1.1rem;
+  font-weight: 500;
+}
+
+.w20261223-05-kicker-badge {
+  background-color: var(--crimson);
+  color: #fff;
+  padding: 0.16rem 0.5rem;
+  border-radius: 2px;
+  letter-spacing: 0.14em;
+}
+
+.w20261223-05-title {
+  margin: 0 0 0.85rem;
+  font-size: clamp(1.85rem, 4.4vw, 2.95rem);
+  font-weight: 600;
+  line-height: 1.22;
+  letter-spacing: 0.03em;
+  color: var(--ink);
+}
+
+.w20261223-05-subtitle {
+  margin: 0 0 1.75rem;
+  font-size: 0.98rem;
+  line-height: 1.7;
+  color: var(--ink-soft);
+}
+
+/* Opening 4 Observation Spec Cards (日期 / 时段 / 天气 / 观测点) */
+.w20261223-05-specs {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.65rem;
+}
+
+@media (min-width: 640px) {
+  .w20261223-05-specs {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.w20261223-05-spec-card {
+  background-color: rgba(250, 248, 244, 0.88);
+  border: 1px solid var(--rule);
+  border-top: 2px solid var(--dusk-slate);
+  padding: 0.85rem 1rem;
+}
+
+.w20261223-05-spec-card.is-wide {
+  grid-column: 1 / -1;
+}
+
+.w20261223-05-spec-code {
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  color: var(--ink-muted);
+  margin-bottom: 0.35rem;
+}
+
+.w20261223-05-spec-card.book-prose p {
+  text-indent: 0;
+  text-align: left;
+  margin-bottom: 0;
+  font-size: 0.92em;
+  line-height: 1.75;
+  color: var(--ink);
+}
+
+/* Dusk Corner Painting */
+.w20261223-05-plate {
+  margin: 0;
+}
+
+.w20261223-05-plate-frame {
+  position: relative;
+  background-color: var(--dusk-slate);
+  padding: 0.6rem;
+  border: 1px solid rgba(28, 39, 53, 0.25);
+  box-shadow: 0 18px 38px rgba(20, 30, 42, 0.16);
+}
+
+.w20261223-05-plate-img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.w20261223-05-plate-cap {
+  margin-top: 0.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.4rem 1rem;
+  font-size: 0.76rem;
+  color: var(--ink-soft);
+  letter-spacing: 0.06em;
+}
+
+/* ── Red & White Vending Machine Cabinet ── */
+.w20261223-05-machine-wrap {
+  max-width: 74rem;
+  margin: 0 auto;
+  padding: 0.75rem 1rem 5rem;
+}
+
+@media (min-width: 768px) {
+  .w20261223-05-machine-wrap {
+    padding: 1rem 2.5rem 6rem;
+  }
+}
+
+.w20261223-05-cabinet {
+  background-color: var(--enamel-white);
+  border: 3px solid var(--crimson);
+  border-radius: 6px;
+  box-shadow:
+    0 24px 54px rgba(24, 34, 46, 0.16),
+    inset 0 0 0 1px rgba(194, 57, 43, 0.18);
+  overflow: hidden;
+}
+
+/* Crimson Fascia & Live 47-Min Telemetry Header */
+.w20261223-05-fascia {
+  background: linear-gradient(135deg, var(--crimson) 0%, var(--crimson-deep) 100%);
+  color: #fffaf4;
+  padding: 1.25rem 1.25rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  align-items: center;
+}
+
+@media (min-width: 820px) {
+  .w20261223-05-fascia {
+    padding: 1.45rem 2rem;
+    grid-template-columns: auto 1fr auto;
+    gap: 1.75rem;
+  }
+}
+
+.w20261223-05-clock-panel {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.55rem 0.95rem;
+  background-color: #141b24;
+  border: 1px solid rgba(255, 250, 244, 0.24);
+  border-radius: 3px;
+}
+
+.w20261223-05-clock-digits {
+  font-family: var(--font-sans);
+  font-size: 1.45rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: #ffd37d;
+  line-height: 1;
+}
+
+.w20261223-05-clock-sub {
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  color: #aebac8;
+  line-height: 1.45;
+}
+
+.w20261223-05-telemetry {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1.25rem;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+}
+
+.w20261223-05-lamp-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.28rem 0.65rem;
+  border-radius: 999px;
+  background-color: rgba(20, 27, 36, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.w20261223-05-led {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background-color: #93a3b5;
+}
+
+.w20261223-05-led.is-on {
+  background-color: #ffd37d;
+  box-shadow: 0 0 8px #ffd37d;
+}
+
+.w20261223-05-led.is-soldout {
+  background-color: #ff5b4d;
+  box-shadow: 0 0 8px #ff5b4d;
+}
+
+/* Stone Bollard + Grey Wool Glove Micro Diagram inside Fascia */
+.w20261223-05-bollard-box {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.45rem 0.75rem;
+  background-color: rgba(20, 27, 36, 0.3);
+  border: 1px solid rgba(255, 250, 244, 0.2);
+  border-radius: 3px;
+}
+
+.w20261223-05-glove-svg {
+  flex-shrink: 0;
+}
+
+.w20261223-05-glove-group {
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.w20261223-05-bollard-text {
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  line-height: 1.45;
+  color: #f4ebe0;
+}
+
+/* ── Illuminated Vitrine Shelves (3 Time Bands) ── */
+.w20261223-05-vitrine {
+  background:
+    linear-gradient(180deg, #fffdf8 0%, var(--vitrine-bg) 100%);
+  padding: 1.5rem 1rem 2rem;
+}
+
+@media (min-width: 768px) {
+  .w20261223-05-vitrine {
+    padding: 2rem 2rem 2.5rem;
+  }
+}
+
+.w20261223-05-shelf {
+  margin-bottom: 2.25rem;
+}
+
+.w20261223-05-shelf:last-child {
+  margin-bottom: 0;
+}
+
+.w20261223-05-shelf-rail {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding: 0.55rem 0.9rem;
+  margin-bottom: 1rem;
+  background-color: var(--dusk-slate);
+  color: #f5f2eb;
+  border-radius: 2px;
+}
+
+.w20261223-05-shelf-title {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 0.86rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+}
+
+.w20261223-05-shelf-meta {
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  color: #b7c4d3;
+}
+
+.w20261223-05-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+@media (min-width: 820px) {
+  .w20261223-05-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.15rem;
+  }
+
+  .w20261223-05-slot.is-closing-slot {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Individual Backlit Vending Slot Card */
+.w20261223-05-slot {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background-color: #ffffff;
+  border: 1px solid rgba(28, 39, 53, 0.14);
+  border-radius: 3px;
+  box-shadow:
+    inset 0 12px 24px -18px rgba(230, 163, 62, 0.35),
+    0 2px 6px rgba(24, 34, 46, 0.04);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+  overflow: hidden;
+}
+
+.w20261223-05-slot.is-selected {
+  border-color: var(--crimson);
+  box-shadow:
+    0 0 0 1px var(--crimson),
+    0 8px 20px rgba(194, 57, 43, 0.12);
+}
+
+.w20261223-05-slot-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.55rem 0.95rem;
+  background-color: #f7f5f0;
+  border-bottom: 1px solid rgba(28, 39, 53, 0.08);
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+}
+
+.w20261223-05-slot-code {
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--dusk-slate);
+}
+
+.w20261223-05-slot-tag {
+  padding: 0.1rem 0.45rem;
+  border-radius: 2px;
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+}
+
+.w20261223-05-tag-hot {
+  background-color: rgba(194, 57, 43, 0.12);
+  color: var(--crimson-deep);
+}
+
+.w20261223-05-tag-soldout {
+  background-color: var(--crimson);
+  color: #fff;
+}
+
+.w20261223-05-tag-cold {
+  background-color: rgba(39, 100, 132, 0.11);
+  color: var(--cold-blue);
+}
+
+.w20261223-05-slot-body {
+  padding: 1rem 1.05rem 1.15rem;
+  flex: 1;
+}
+
+.w20261223-05-slot-body.book-prose {
+  color: var(--ink);
+}
+
+.w20261223-05-slot-body.book-prose p {
+  text-indent: 0;
+  text-align: left;
+  margin-bottom: 0;
+  color: var(--ink);
+}
+
+/* Tactile Vending Machine Push-Button Bar under each slot */
+.w20261223-05-push-btn {
+  width: 100%;
+  padding: 0.52rem 0.95rem;
+  border-top: 1px solid rgba(28, 39, 53, 0.1);
+  background: linear-gradient(180deg, #f3f1ec 0%, #e9e5dc 100%);
+  color: var(--dusk-slate);
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.w20261223-05-push-btn:hover {
+  background: linear-gradient(180deg, #ebe6dc 0%, #e1dacf 100%);
+  color: var(--crimson-deep);
+}
+
+.w20261223-05-push-btn[aria-pressed='true'] {
+  background: var(--crimson);
+  color: #fffaf4;
+}
+
+.w20261223-05-push-pill {
+  width: 18px;
+  height: 7px;
+  border-radius: 999px;
+  background-color: rgba(28, 39, 53, 0.22);
+}
+
+.w20261223-05-push-btn[aria-pressed='true'] .w20261223-05-push-pill {
+  background-color: #ffd37d;
+  box-shadow: 0 0 6px #ffd37d;
+}
+
+/* ── Dispenser Chute (取物口 · 掉罐动效) ── */
+.w20261223-05-chute {
+  background: linear-gradient(180deg, #1b232e 0%, #111720 100%);
+  color: #ecf0f5;
+  padding: 1.5rem 1.25rem;
+  border-top: 4px solid var(--crimson);
+}
+
+@media (min-width: 768px) {
+  .w20261223-05-chute {
+    padding: 1.75rem 2rem;
+  }
+}
+
+.w20261223-05-chute-inner {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+  align-items: center;
+}
+
+@media (min-width: 768px) {
+  .w20261223-05-chute-inner {
+    grid-template-columns: 11rem minmax(0, 1fr);
+    gap: 2rem;
+  }
+}
+
+.w20261223-05-tray {
+  position: relative;
+  height: 82px;
+  background: linear-gradient(180deg, #090d12 0%, #18212c 100%);
+  border: 2px solid #3c4959;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  box-shadow: inset 0 10px 18px rgba(0, 0, 0, 0.7);
+}
+
+@keyframes w20261223-05-can-drop {
+  0% {
+    transform: translateY(-64px) rotate(-14deg);
+    opacity: 0;
+  }
+  58% {
+    transform: translateY(6px) rotate(4deg);
+    opacity: 1;
+  }
+  78% {
+    transform: translateY(-4px) rotate(-2deg);
+  }
+  100% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+.w20261223-05-can {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #d8493b 0%, #a92e22 100%);
+  border: 1.5px solid #f4cbb8;
+  color: #fffaf4;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.5);
+  animation: w20261223-05-can-drop 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.w20261223-05-chute-label {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  color: #ffd37d;
+  margin-bottom: 0.4rem;
+}
+
+.w20261223-05-chute-readout {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.75;
+  color: #dce3ec;
+}
+
+.w20261223-05-chute-reset {
+  margin-top: 0.65rem;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  color: #9cb0c7;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.w20261223-05-chute-reset:hover {
+  color: #ffffff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .w20261223-05-can {
+    animation: none !important;
+  }
+  .w20261223-05-glove-group,
+  .w20261223-05-slot {
+    transition: none !important;
+  }
+}

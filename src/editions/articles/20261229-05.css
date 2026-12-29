@@ -1,0 +1,518 @@
+/* =========================================================
+   20261229-05 · 布罗茨基《水、钟摆与岁末的干冷语法（五首）》
+   Venetian Marble Colonnade × 600g ±24° Bronze Pendulum × Lead-Grey Canal Water
+   ========================================================= */
+
+.w20261229-05 {
+  width: 100%;
+  min-height: 100vh;
+  overflow-x: clip;
+  background-color: #eef0f1;
+  color: #151b20;
+  --ink-primary: #151b20;
+  --ink-secondary: #434d55;
+  --ink-muted: #6f7a82;
+  --accent: #7d6a4a;
+  font-family: var(--font-serif);
+}
+
+/* --- HERO: SYMMETRICAL MARBLE COLONNADE & WATER REFLECTION --- */
+.w20261229-05-hero {
+  background-color: #e4e8eb;
+  border-bottom: 1px solid #c7cfd4;
+}
+
+.w20261229-05-hero-arch {
+  position: relative;
+  min-height: 78vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6rem 1.25rem 3.5rem;
+  overflow: hidden;
+  background-color: #cfd6db;
+}
+
+.w20261229-05-hero-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 45%;
+}
+
+.w20261229-05-hero-veil {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at 50% 42%,
+    rgba(242, 245, 247, 0.86) 0%,
+    rgba(234, 239, 242, 0.56) 46%,
+    rgba(27, 34, 39, 0.25) 100%
+  );
+}
+
+.w20261229-05-hero-plaque {
+  position: relative;
+  z-index: 2;
+  max-width: 44rem;
+  width: 100%;
+  padding: 2.35rem 1.65rem;
+  background-color: rgba(246, 248, 249, 0.9);
+  border: 1px solid rgba(98, 108, 117, 0.35);
+  box-shadow: 0 20px 50px rgba(18, 24, 29, 0.14);
+  backdrop-filter: blur(8px);
+  text-align: center;
+}
+
+@media (min-width: 760px) {
+  .w20261229-05-hero-plaque {
+    padding: 3rem 3.2rem;
+  }
+}
+
+.w20261229-05-kicker {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  color: #5a656e;
+  margin-bottom: 1.25rem;
+}
+
+.w20261229-05-title {
+  margin: 0;
+  font-size: clamp(1.75rem, 3.6vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.24;
+  letter-spacing: 0.04em;
+  color: #11171c;
+  text-wrap: balance;
+}
+
+.w20261229-05-subtitle {
+  margin: 1.1rem auto 0;
+  max-width: 34rem;
+  font-size: clamp(0.95rem, 1.45vw, 1.08rem);
+  line-height: 1.72;
+  color: #3f4a53;
+}
+
+.w20261229-05-byline {
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid #cbd2d7;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+  color: #546069;
+}
+
+/* Inverted Canal Waterline Strip */
+.w20261229-05-hero-reflection {
+  position: relative;
+  height: 110px;
+  overflow: hidden;
+  background-color: #20282e;
+  border-top: 2px solid #7d6a4a;
+}
+
+.w20261229-05-ref-img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  object-position: center bottom;
+  transform: scaleY(-1);
+  opacity: 0.42;
+  filter: blur(1.8px) contrast(1.1);
+}
+
+.w20261229-05-ref-ripples {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.08) 0px,
+    rgba(255, 255, 255, 0.08) 1px,
+    rgba(16, 22, 27, 0.24) 2px,
+    transparent 6px
+  );
+}
+
+.w20261229-05-figcaption {
+  margin: 0 auto;
+  max-width: 48rem;
+  padding: 1rem 1.25rem 1.35rem;
+  text-align: center;
+  font-size: 0.8rem;
+  line-height: 1.65;
+  color: #505b64;
+}
+
+/* --- EPIGRAPH --- */
+.w20261229-05-epigraph {
+  padding: 3.25rem 1.25rem;
+  background-color: #f4f6f7;
+  border-bottom: 1px solid #d3dade;
+}
+
+.w20261229-05-epigraph-inner {
+  max-width: 34rem;
+  margin: 0 auto;
+  padding-left: 1.35rem;
+  border-left: 2px solid #7d6a4a;
+}
+
+.w20261229-05-excerpt {
+  margin: 0;
+  white-space: pre-line;
+  font-size: 0.96rem;
+  line-height: 2.05;
+  color: #2c353c;
+}
+
+/* --- PENDULUM GALLERY --- */
+.w20261229-05-gallery {
+  position: relative;
+  overflow: clip;
+  padding: 2.5rem 1.25rem 6rem;
+  background:
+    linear-gradient(90deg, rgba(196, 204, 210, 0.2) 1px, transparent 1px),
+    linear-gradient(180deg, #edf0f2 0%, #e4e9ec 100%);
+  background-size: 120px 100%, 100% 100%;
+  background-position: center top;
+}
+
+@media (min-width: 960px) {
+  .w20261229-05-gallery {
+    padding: 3.5rem 2.5rem 10.5rem;
+  }
+}
+
+/* Sticky Pendulum Chamber */
+.w20261229-05-pendulum-sticky {
+  position: sticky;
+  top: 4.5rem;
+  z-index: 1;
+  max-width: 68rem;
+  margin: 0 auto -3.5rem;
+  pointer-events: none;
+}
+
+@media (min-width: 960px) {
+  .w20261229-05-pendulum-sticky {
+    margin: 0 auto -18rem;
+  }
+}
+
+.w20261229-05-pendulum-frame {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.w20261229-05-pendulum-svg {
+  width: 280px;
+  max-width: 100%;
+  height: auto;
+  display: block;
+  opacity: 0.5;
+}
+
+@media (min-width: 960px) {
+  .w20261229-05-pendulum-svg {
+    width: 540px;
+    opacity: 0.42;
+  }
+}
+
+.w20261229-05-pendulum-arm {
+  transform-origin: 300px 24px;
+  transform: rotate(var(--swing-deg, -12deg));
+  transition: transform 0.14s linear;
+}
+
+.w20261229-05-dial-readout {
+  margin-top: -1rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.3rem 0.95rem;
+  background-color: rgba(246, 248, 249, 0.88);
+  border: 1px solid #c3cbd1;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  color: #4b565f;
+  backdrop-filter: blur(6px);
+}
+
+/* Five Alternating Poems Grid */
+.w20261229-05-poems-grid {
+  position: relative;
+  z-index: 2;
+  max-width: 70rem;
+  margin: 5rem auto 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4.25rem;
+}
+
+@media (min-width: 960px) {
+  .w20261229-05-poems-grid {
+    margin-top: 7.5rem;
+    gap: 6rem;
+  }
+}
+
+.w20261229-05-plumb-axis {
+  display: none;
+}
+
+@media (min-width: 960px) {
+  .w20261229-05-plumb-axis {
+    display: block;
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 1px;
+    background: linear-gradient(
+      180deg,
+      rgba(125, 106, 74, 0.45) 0%,
+      rgba(145, 155, 164, 0.5) 50%,
+      rgba(34, 43, 49, 0.55) 100%
+    );
+    transform: translateX(-50%);
+    pointer-events: none;
+  }
+}
+
+.w20261229-05-station {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+@media (min-width: 960px) {
+  .w20261229-05-station {
+    grid-template-columns: 1fr 1fr;
+    gap: 4.5rem;
+  }
+  .w20261229-05-station.is-right .w20261229-05-poem-slab {
+    order: 2;
+  }
+  .w20261229-05-station.is-right .w20261229-05-water-mirror {
+    order: 1;
+    text-align: right;
+    align-items: flex-end;
+  }
+}
+
+/* Marble Poem Slab */
+.w20261229-05-poem-slab {
+  background-color: rgba(251, 252, 253, 0.94);
+  border: 1px solid #cbd3d8;
+  border-top: 3px solid #6c7780;
+  padding: 2rem 1.45rem 2.25rem;
+  box-shadow: 0 14px 36px rgba(20, 28, 34, 0.06);
+  transition: border-top-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+@media (min-width: 640px) {
+  .w20261229-05-poem-slab {
+    padding: 2.5rem 2.6rem 2.75rem;
+  }
+}
+
+.w20261229-05-station.is-active .w20261229-05-poem-slab {
+  border-top-color: #7d6a4a;
+  box-shadow: 0 20px 48px rgba(20, 28, 34, 0.11);
+}
+
+.w20261229-05-slab-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.1rem;
+  padding-bottom: 0.7rem;
+  border-bottom: 1px solid #e0e5e8;
+}
+
+.w20261229-05-swing-tag {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  color: #626e77;
+}
+
+.w20261229-05-roman-badge {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #7d6a4a;
+}
+
+.w20261229-05-poem-heading {
+  margin: 0 0 1.6rem;
+  font-size: clamp(1.18rem, 2vw, 1.4rem);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: #13191e;
+}
+
+.w20261229-05-stanzas {
+  color: #182026;
+}
+
+.w20261229-05-stanza {
+  text-indent: 0 !important;
+  text-align: left !important;
+  white-space: pre-line;
+  margin: 0 0 1.65em !important;
+  line-height: 2.15;
+  color: #182026;
+}
+
+.w20261229-05-stanza:last-child {
+  margin-bottom: 0 !important;
+}
+
+/* Opposing Wing Water-Surface Reflection (Desktop) */
+.w20261229-05-water-mirror {
+  display: none;
+}
+
+@media (min-width: 960px) {
+  .w20261229-05-water-mirror {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.65rem;
+    padding: 1.5rem;
+    opacity: 0.42;
+    user-select: none;
+    pointer-events: none;
+    transition: opacity 0.35s ease;
+  }
+  .w20261229-05-station.is-active .w20261229-05-water-mirror {
+    opacity: 0.75;
+  }
+}
+
+.w20261229-05-mirror-numeral {
+  font-size: 4.5rem;
+  line-height: 1;
+  font-weight: 300;
+  color: #7c8992;
+  transform: scaleY(-0.78) translateX(var(--ripple-x, 0px));
+  filter: blur(1.2px);
+  transition: transform 0.25s linear;
+}
+
+.w20261229-05-mirror-line {
+  font-size: 0.92rem;
+  letter-spacing: 0.14em;
+  color: #5f6c75;
+  transform: scaleY(-0.9);
+  filter: blur(1.4px);
+}
+
+.w20261229-05-mirror-ripples {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  width: 140px;
+}
+
+.w20261229-05-mirror-ripples span {
+  display: block;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #8b98a1, transparent);
+}
+
+.w20261229-05-loose {
+  max-width: 38rem;
+  margin: 0 auto;
+}
+
+/* --- CLOSING WATERLINE MONOLITH --- */
+.w20261229-05-waterline-close {
+  padding: 4.5rem 1.25rem 5rem;
+  background:
+    repeating-linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.03) 0px,
+      rgba(255, 255, 255, 0.03) 1px,
+      transparent 1px,
+      transparent 14px
+    ),
+    linear-gradient(180deg, #1d242a 0%, #141a1f 100%);
+  color: #e6ebee;
+  border-top: 3px solid #7d6a4a;
+}
+
+.w20261229-05-close-inner {
+  max-width: 42rem;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.w20261229-05-close-inscription {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.w20261229-05-close-date {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  letter-spacing: 0.24em;
+  color: #b7a685;
+}
+
+.w20261229-05-close-inscription p {
+  margin: 0;
+  font-size: clamp(1.15rem, 2.2vw, 1.5rem);
+  letter-spacing: 0.1em;
+  color: #edf1f4;
+}
+
+.w20261229-05-footnotes {
+  padding: 2.5rem 1.25rem 3.5rem;
+  background-color: #e5e9ec;
+  border-top: 1px solid #c7cfd4;
+}
+
+.w20261229-05-footnotes-inner {
+  max-width: 42rem;
+  margin: 0 auto;
+  font-size: 0.85rem;
+  line-height: 1.85;
+  color: #3f4a53;
+}
+
+.w20261229-05 .kit-armed.w20261229-05-reveal {
+  opacity: 0.92;
+  transform: translateY(10px);
+  transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.w20261229-05 .kit-armed.w20261229-05-reveal.kit-in {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .w20261229-05-pendulum-arm,
+  .w20261229-05-mirror-numeral {
+    transform: none !important;
+    transition: none !important;
+  }
+}

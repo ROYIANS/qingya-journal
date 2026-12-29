@@ -1,0 +1,561 @@
+/* 20261225-03 · 《第七街的二手表带与那张没用上的电影票》
+   欧·亨利圣诞短篇 · 雪夜暖灯他/她双线分屏，结尾中线合拢揭晓反转 */
+
+.w20261225-03 {
+  --night-slate: #161822;
+  --hearth: #201c20;
+  --card-dark: #1d1e29;
+  --ivory: #f2ebe0;
+  --ivory-soft: #c9bfb1;
+  --ivory-muted: #988f83;
+  --chestnut: #d98648;
+  --chestnut-soft: rgba(217, 134, 72, 0.14);
+  --ticket-green: #69b592;
+  --ticket-soft: rgba(105, 181, 146, 0.13);
+  --brass: #e4bc72;
+  --seam: rgba(228, 188, 114, 0.25);
+
+  background: linear-gradient(180deg, #141722 0%, #1a1922 58%, #1e1819 100%);
+  color: var(--ivory);
+  font-family: var(--font-serif);
+  position: relative;
+  overflow-x: clip;
+}
+
+.w20261225-03 .kit-armed.w20261225-03-lift {
+  opacity: 0.88;
+  transform: translateY(10px);
+  transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.w20261225-03 .kit-armed.w20261225-03-lift.kit-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* 细雪微尘静态 SVG 层 */
+.w20261225-03-snow {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 44rem;
+  width: 100%;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.45;
+}
+
+/* ---------- HERO: 第七街雪夜窗台与牛皮纸礼物 ---------- */
+.w20261225-03-hero {
+  position: relative;
+  z-index: 2;
+  padding: 5.75rem 1.25rem 3.25rem;
+  border-bottom: 1px solid var(--seam);
+}
+
+.w20261225-03-hero-inner {
+  max-width: 76rem;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.25rem;
+  align-items: center;
+}
+
+@media (min-width: 960px) {
+  .w20261225-03-hero {
+    padding: 6.5rem 2.75rem 4rem;
+  }
+
+  .w20261225-03-hero-inner {
+    grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+    gap: 3.5rem;
+  }
+}
+
+.w20261225-03-kicker {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.7rem;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  color: var(--brass);
+  margin-bottom: 1.2rem;
+}
+
+.w20261225-03-title {
+  margin: 0 0 1rem;
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: clamp(1.85rem, 3.2vw, 2.85rem);
+  line-height: 1.3;
+  letter-spacing: 0.02em;
+  color: #faf4ea;
+}
+
+.w20261225-03-subtitle {
+  margin: 0 0 1.65rem;
+  font-size: clamp(0.98rem, 1.28vw, 1.12rem);
+  line-height: 1.75;
+  color: var(--ivory-soft);
+}
+
+/* 欧·亨利双账对照铭牌 */
+.w20261225-03-ledger-pair {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+  margin-bottom: 1.4rem;
+}
+
+@media (min-width: 600px) {
+  .w20261225-03-ledger-pair {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.w20261225-03-ledger-chip {
+  padding: 0.75rem 0.9rem;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-left: 3px solid var(--chestnut);
+}
+
+.w20261225-03-ledger-chip--she {
+  border-left-color: var(--ticket-green);
+}
+
+.w20261225-03-ledger-who {
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  color: var(--chestnut);
+  margin-bottom: 0.25rem;
+}
+
+.w20261225-03-ledger-chip--she .w20261225-03-ledger-who {
+  color: var(--ticket-green);
+}
+
+.w20261225-03-ledger-item {
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: var(--ivory);
+}
+
+.w20261225-03-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  color: var(--ivory-muted);
+}
+
+/* 窗台雪夜插图 */
+.w20261225-03-plate {
+  margin: 0;
+  padding: 0.65rem;
+  background: rgba(34, 28, 26, 0.88);
+  border: 1px solid rgba(228, 188, 114, 0.28);
+  box-shadow: 0 24px 56px rgba(6, 7, 12, 0.55);
+}
+
+.w20261225-03-plate-img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+}
+
+.w20261225-03-plate-cap {
+  margin-top: 0.65rem;
+  font-size: 0.83rem;
+  line-height: 1.6;
+  color: var(--ivory-soft);
+}
+
+/* ---------- 双线分屏与中线合拢舞台 ---------- */
+.w20261225-03-stage {
+  position: relative;
+  z-index: 2;
+  max-width: 76rem;
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem 6rem;
+}
+
+@media (min-width: 960px) {
+  .w20261225-03-stage {
+    padding: 3.5rem 2.75rem 7rem;
+  }
+}
+
+/* 合拢进度标尺（非表单，纯视觉轨道 + 幕间快捷跳签） */
+.w20261225-03-convergence-bar {
+  max-width: 58rem;
+  margin: 0 auto 3rem;
+  padding: 0.85rem 1.15rem;
+  background: rgba(28, 28, 39, 0.78);
+  border: 1px solid var(--seam);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.25rem;
+}
+
+.w20261225-03-conv-tracks {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+}
+
+.w20261225-03-dot-he {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--chestnut);
+}
+
+.w20261225-03-dot-she {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--ticket-green);
+}
+
+.w20261225-03-conv-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.w20261225-03-act-btn {
+  padding: 0.28rem 0.65rem;
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  color: var(--ivory-soft);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 2px;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.w20261225-03-act-btn:hover,
+.w20261225-03-act-btn--active {
+  background: rgba(228, 188, 114, 0.16);
+  border-color: var(--brass);
+  color: var(--brass);
+}
+
+/* ---------- 幕一：林川左线 × 苏晴平行默片右注 ---------- */
+.w20261225-03-split-act {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  margin-bottom: 3.75rem;
+}
+
+@media (min-width: 960px) {
+  .w20261225-03-split-act {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.72fr);
+    gap: 3.5rem;
+    align-items: start;
+  }
+
+  /* 垂直中线 */
+  .w20261225-03-split-act::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 58.5%;
+    border-left: 1px dashed var(--seam);
+    pointer-events: none;
+  }
+}
+
+.w20261225-03-lane-head {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid rgba(217, 134, 72, 0.35);
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  letter-spacing: 0.16em;
+  color: var(--chestnut);
+}
+
+.w20261225-03-lane-head--she {
+  border-bottom-color: rgba(105, 181, 146, 0.35);
+  color: var(--ticket-green);
+}
+
+.w20261225-03-prose {
+  color: var(--ivory);
+}
+
+.w20261225-03-prose p {
+  color: var(--ivory);
+  margin: 0 0 1.5em;
+  text-indent: 2em;
+  text-align: justify;
+}
+
+.w20261225-03-prose p.w20261225-03-lead {
+  text-indent: 0;
+}
+
+.w20261225-03-prose p.w20261225-03-lead::first-letter {
+  float: left;
+  font-size: 3em;
+  line-height: 0.94;
+  font-weight: 600;
+  color: var(--chestnut);
+  padding: 0.06em 0.16em 0 0;
+}
+
+/* 幕一右侧：平行的另一条线时间标（暗示苏晴此刻同步在做决定） */
+.w20261225-03-parallel-rail {
+  padding: 1.45rem 1.35rem;
+  background: rgba(105, 181, 146, 0.06);
+  border: 1px dashed rgba(105, 181, 146, 0.32);
+  border-top: 3px solid var(--ticket-green);
+}
+
+@media (min-width: 960px) {
+  .w20261225-03-parallel-rail {
+    position: sticky;
+    top: 5.75rem;
+  }
+}
+
+.w20261225-03-parallel-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.05rem;
+  margin-top: 0.9rem;
+}
+
+.w20261225-03-parallel-item {
+  padding-left: 0.85rem;
+  border-left: 2px solid rgba(105, 181, 146, 0.4);
+}
+
+.w20261225-03-parallel-time {
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  color: var(--ticket-green);
+  font-variant-numeric: tabular-nums;
+}
+
+.w20261225-03-parallel-note {
+  margin-top: 0.25rem;
+  font-size: 0.86rem;
+  line-height: 1.65;
+  color: var(--ivory-soft);
+}
+
+/* ---------- 幕二：下午五点十分 · 左右双栏交替贴近中线 ---------- */
+.w20261225-03-duet-act {
+  position: relative;
+  margin-bottom: 3.75rem;
+}
+
+.w20261225-03-duet-banner {
+  text-align: center;
+  margin: 0 auto 2.5rem;
+  max-width: 34rem;
+  padding: 0.85rem 1.25rem;
+  background: rgba(228, 188, 114, 0.09);
+  border-top: 1px solid var(--brass);
+  border-bottom: 1px solid var(--brass);
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  letter-spacing: 0.18em;
+  color: var(--brass);
+}
+
+.w20261225-03-duet-list {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+@media (min-width: 960px) {
+  .w20261225-03-duet-list::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    border-left: 1px solid var(--seam);
+    pointer-events: none;
+  }
+}
+
+.w20261225-03-duet-row {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 960px) {
+  .w20261225-03-duet-row {
+    grid-template-columns: 1fr 1fr;
+    gap: 2.75rem;
+  }
+}
+
+.w20261225-03-duet-card {
+  padding: 1.35rem 1.4rem;
+  background: rgba(30, 31, 43, 0.84);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.w20261225-03-duet-card--he {
+  border-left: 3px solid var(--chestnut);
+}
+
+.w20261225-03-duet-card--she {
+  border-right: 3px solid var(--ticket-green);
+}
+
+@media (min-width: 960px) {
+  .w20261225-03-duet-card--he {
+    grid-column: 1;
+    border-left: 1px solid rgba(255, 255, 255, 0.1);
+    border-right: 3px solid var(--chestnut);
+  }
+
+  .w20261225-03-duet-card--she {
+    grid-column: 2;
+    border-right: 1px solid rgba(255, 255, 255, 0.1);
+    border-left: 3px solid var(--ticket-green);
+  }
+}
+
+.w20261225-03-duet-who {
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  margin-bottom: 0.6rem;
+}
+
+.w20261225-03-duet-card--he .w20261225-03-duet-who {
+  color: var(--chestnut);
+}
+
+.w20261225-03-duet-card--she .w20261225-03-duet-who {
+  color: var(--ticket-green);
+}
+
+.w20261225-03-duet-card p {
+  margin: 0;
+  text-indent: 0;
+}
+
+/* ---------- 幕三：中线合拢 · 满屋笑声与番茄牛腩 ---------- */
+.w20261225-03-converged {
+  position: relative;
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 2.35rem 1.45rem 2.45rem;
+  background:
+    radial-gradient(
+      ellipse 80% 50% at 50% 0%,
+      rgba(228, 188, 114, 0.14) 0%,
+      rgba(34, 26, 24, 0) 70%
+    ),
+    rgba(35, 27, 26, 0.92);
+  border: 1px solid rgba(228, 188, 114, 0.45);
+  box-shadow:
+    0 24px 60px rgba(6, 7, 12, 0.55),
+    inset 0 0 0 5px rgba(228, 188, 114, 0.06);
+}
+
+@media (min-width: 720px) {
+  .w20261225-03-converged {
+    padding: 3rem 3.25rem 2.9rem;
+  }
+}
+
+.w20261225-03-converged-knot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.5rem;
+  padding-bottom: 1.5rem;
+  margin-bottom: 1.85rem;
+  border-bottom: 1px solid rgba(228, 188, 114, 0.25);
+}
+
+.w20261225-03-knot-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.w20261225-03-knot-title {
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  letter-spacing: 0.2em;
+  color: var(--brass);
+}
+
+.w20261225-03-knot-sub {
+  font-size: 0.88rem;
+  color: var(--ivory-soft);
+}
+
+/* 移动端底部双线合拢进度条 */
+.w20261225-03-mobile-merge {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  position: sticky;
+  bottom: 0;
+  z-index: 25;
+  padding: 0.55rem 1rem;
+  background: rgba(20, 22, 32, 0.95);
+  border-top: 1px solid var(--seam);
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  color: var(--ivory);
+}
+
+@media (min-width: 960px) {
+  .w20261225-03-mobile-merge {
+    display: none;
+  }
+}
+
+.w20261225-03-merge-gauge {
+  flex: 1;
+  max-width: 8rem;
+  height: 6px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.w20261225-03-merge-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: rgba(228, 188, 114, 0.35);
+}

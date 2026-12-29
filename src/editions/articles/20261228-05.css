@@ -1,0 +1,493 @@
+/* =========================================================
+   20261228-05 · 辛波斯卡《在十二月二十八日的早晨，万物暂不发表结论》
+   Frosted Monday Morning Paper × Meeting Minutes Ledger × Persistent "暂缓" Column
+   ========================================================= */
+
+.w20261228-05 {
+  width: 100%;
+  min-height: 100vh;
+  overflow-x: clip;
+  background-color: #f4f7f9;
+  color: #1e272e;
+  --ink-primary: #1e272e;
+  --ink-secondary: #4e5d68;
+  --ink-muted: #788894;
+  --accent: #c23f36;
+  font-family: var(--font-serif);
+}
+
+/* --- HERO: MORNING MINUTES MASTHEAD --- */
+.w20261228-05-hero {
+  padding: 5.75rem 1.25rem 3.5rem;
+  background:
+    radial-gradient(ellipse at 78% 24%, rgba(196, 218, 232, 0.34), transparent 52%),
+    linear-gradient(180deg, #fafcfd 0%, #f1f5f8 100%);
+  border-bottom: 1px solid #cbd7df;
+}
+
+@media (min-width: 960px) {
+  .w20261228-05-hero {
+    padding: 6.5rem 3rem 4.25rem;
+  }
+}
+
+.w20261228-05-hero-inner {
+  max-width: 74rem;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2.25rem;
+}
+
+.w20261228-05-minutes-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.7rem 1rem;
+  background-color: #ffffff;
+  border: 1px solid #c5d2db;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  color: #4f606c;
+}
+
+.w20261228-05-status-chip {
+  padding: 0.18rem 0.65rem;
+  border: 1px solid rgba(194, 63, 54, 0.45);
+  background-color: rgba(194, 63, 54, 0.07);
+  color: #b4362d;
+  font-weight: 500;
+}
+
+.w20261228-05-hero-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.25rem;
+  align-items: center;
+}
+
+@media (min-width: 960px) {
+  .w20261228-05-hero-grid {
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 3.5rem;
+  }
+}
+
+.w20261228-05-hero-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 1.05rem;
+}
+
+.w20261228-05-genre-row {
+  display: inline-flex;
+  gap: 0.5rem;
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  letter-spacing: 0.16em;
+  color: #637481;
+}
+
+.w20261228-05-title {
+  margin: 0;
+  max-width: 12em;
+  font-size: clamp(1.68rem, 3.1vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.26;
+  letter-spacing: 0.03em;
+  color: #161f26;
+  text-wrap: balance;
+}
+
+.w20261228-05-subtitle {
+  margin: 0;
+  font-size: clamp(0.95rem, 1.45vw, 1.08rem);
+  line-height: 1.72;
+  color: #4c5c68;
+}
+
+.w20261228-05-excerpt {
+  margin: 0.25rem 0 0;
+  padding: 0.95rem 1.2rem;
+  background-color: rgba(255, 255, 255, 0.85);
+  border-left: 2.5px solid #c23f36;
+  border-top: 1px solid #d5e0e7;
+  border-right: 1px solid #d5e0e7;
+  border-bottom: 1px solid #d5e0e7;
+}
+
+.w20261228-05-excerpt p {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.9;
+  color: #2f3d47;
+}
+
+.w20261228-05-byline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+  color: #637481;
+}
+
+.w20261228-05-plate {
+  margin: 0;
+}
+
+.w20261228-05-photo-card {
+  padding: 0.65rem;
+  background-color: #ffffff;
+  border: 1px solid #cad6df;
+  box-shadow: 0 18px 42px rgba(28, 42, 54, 0.08);
+}
+
+.w20261228-05-hero-img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  display: block;
+}
+
+.w20261228-05-figcaption {
+  margin-top: 0.85rem;
+  font-size: 0.8rem;
+  line-height: 1.66;
+  color: #566673;
+  padding-left: 0.75rem;
+  border-left: 2px solid #9ab0be;
+}
+
+/* --- MEETING MINUTES LEDGER --- */
+.w20261228-05-ledger-wrap {
+  padding: 4rem 1.25rem 5.5rem;
+  background-color: #eef3f6;
+}
+
+@media (min-width: 960px) {
+  .w20261228-05-ledger-wrap {
+    padding: 5rem 2.5rem 6rem;
+  }
+}
+
+.w20261228-05-ledger {
+  max-width: 66rem;
+  margin: 0 auto;
+  background-color: #ffffff;
+  border: 1px solid #bdcbd5;
+  box-shadow: 0 16px 40px rgba(26, 39, 49, 0.06);
+}
+
+.w20261228-05-ledger-head {
+  display: grid;
+  grid-template-columns: 1fr;
+  background-color: #e6eef3;
+  border-bottom: 1.5px solid #9db0be;
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  letter-spacing: 0.14em;
+  color: #364754;
+}
+
+@media (min-width: 820px) {
+  .w20261228-05-ledger-head {
+    grid-template-columns: minmax(0, 1fr) 232px;
+  }
+}
+
+.w20261228-05-lh-left {
+  padding: 0.9rem 1.35rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 500;
+}
+
+@media (min-width: 820px) {
+  .w20261228-05-lh-left {
+    padding: 0.95rem 2.25rem;
+  }
+}
+
+.w20261228-05-lh-sub {
+  font-weight: 400;
+  color: #667885;
+  letter-spacing: 0.06em;
+}
+
+.w20261228-05-lh-right {
+  display: none;
+}
+
+@media (min-width: 820px) {
+  .w20261228-05-lh-right {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-left: 1px solid #b4c4cf;
+    font-weight: 600;
+    color: #b4362d;
+  }
+}
+
+/* Agenda Row */
+.w20261228-05-agenda-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  border-bottom: 1px solid #cfdbe3;
+  transition: background-color 0.25s ease;
+}
+
+@media (min-width: 820px) {
+  .w20261228-05-agenda-row {
+    grid-template-columns: minmax(0, 1fr) 232px;
+  }
+}
+
+.w20261228-05-agenda-row.is-current {
+  background-color: #fbfdfe;
+}
+
+.w20261228-05-minute-col {
+  padding: 2rem 1.35rem 2.15rem;
+}
+
+@media (min-width: 820px) {
+  .w20261228-05-minute-col {
+    padding: 2.5rem 2.5rem 2.65rem;
+  }
+}
+
+.w20261228-05-agenda-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.w20261228-05-agenda-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+}
+
+.w20261228-05-agenda-code {
+  padding: 0.14rem 0.52rem;
+  background-color: #e8f0f5;
+  border: 1px solid #bfd0dc;
+  color: #2f4250;
+  font-weight: 500;
+}
+
+.w20261228-05-attendee {
+  color: #657785;
+}
+
+.w20261228-05-glyph {
+  width: 34px;
+  height: 34px;
+  color: #5b6e7c;
+  flex-shrink: 0;
+}
+
+.w20261228-05-poem-title {
+  margin: 0 0 1.45rem;
+  font-size: clamp(1.16rem, 2vw, 1.38rem);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #182128;
+}
+
+/* Numbered Minute Lines */
+.w20261228-05-lines {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  color: #1e272e;
+}
+
+.w20261228-05-line-item {
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr);
+  align-items: baseline;
+  gap: 0.6rem;
+  padding: 0.36rem 0;
+  border-bottom: 1px dotted #dbe4ea;
+}
+
+.w20261228-05-line-item:last-child {
+  border-bottom: none;
+}
+
+.w20261228-05-line-no {
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  color: #8b9ca8;
+  letter-spacing: 0.06em;
+  user-select: none;
+}
+
+.w20261228-05-line-text {
+  margin: 0 !important;
+  text-indent: 0 !important;
+  text-align: left !important;
+  color: #1e272e;
+  line-height: 1.92;
+}
+
+/* Right Conclusion Column — Eternally "暂缓" */
+.w20261228-05-verdict-col {
+  border-top: 1px dashed #cfdbe3;
+  background-color: #f8fbfc;
+  padding: 1.15rem 1.35rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (min-width: 820px) {
+  .w20261228-05-verdict-col {
+    border-top: none;
+    border-left: 1px solid #cfdbe3;
+    padding: 1.75rem 1.25rem;
+  }
+}
+
+.w20261228-05-verdict-btn {
+  width: 100%;
+  padding: 1rem 0.85rem;
+  border: 1px dashed #c8b6b4;
+  background-color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+  text-align: center;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.w20261228-05-verdict-btn:hover {
+  border-color: #c23f36;
+  background-color: #fffafa;
+}
+
+.w20261228-05-verdict-label {
+  font-family: var(--font-sans);
+  font-size: 0.66rem;
+  letter-spacing: 0.18em;
+  color: #8494a0;
+}
+
+.w20261228-05-verdict-word {
+  font-size: 1.48rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  padding-left: 0.22em;
+  color: #c23f36;
+  animation: w20261228-05-gentle-nod 0.35s ease;
+}
+
+@keyframes w20261228-05-gentle-nod {
+  0% {
+    transform: rotate(0deg);
+  }
+  30% {
+    transform: rotate(-4deg);
+  }
+  65% {
+    transform: rotate(3deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+.w20261228-05-verdict-note {
+  font-size: 0.78rem;
+  line-height: 1.55;
+  color: #546470;
+}
+
+.w20261228-05-verdict-action {
+  margin-top: 0.3rem;
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  color: #7c8d9a;
+  padding-top: 0.4rem;
+  border-top: 1px solid #e7eef2;
+  width: 100%;
+}
+
+.w20261228-05-loose {
+  padding: 2rem;
+}
+
+.w20261228-05-adjourn {
+  padding: 1.25rem 1.5rem;
+  background-color: #e6eef3;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 0.84rem;
+  color: #3d4d59;
+}
+
+@media (min-width: 820px) {
+  .w20261228-05-adjourn {
+    padding: 1.35rem 2.25rem;
+  }
+}
+
+.w20261228-05-adjourn-seal {
+  padding: 0.22rem 0.75rem;
+  border: 1.5px solid #c23f36;
+  color: #c23f36;
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+}
+
+.w20261228-05-footnotes {
+  padding: 2.5rem 1.25rem 3.5rem;
+  background-color: #eaf0f4;
+  border-top: 1px solid #cad6df;
+}
+
+.w20261228-05-footnotes-inner {
+  max-width: 66rem;
+  margin: 0 auto;
+  font-size: 0.85rem;
+  line-height: 1.85;
+  color: #4c5c68;
+}
+
+.w20261228-05 .kit-armed.w20261228-05-reveal {
+  opacity: 0.92;
+  transform: translateY(8px);
+  transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.w20261228-05 .kit-armed.w20261228-05-reveal.kit-in {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .w20261228-05-verdict-word {
+    animation: none !important;
+  }
+}

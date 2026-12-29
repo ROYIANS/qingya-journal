@@ -1,0 +1,541 @@
+/* =========================================================
+   20261224-08 · 安东·契诃夫《十二月二十四日晚十一点的便利店》
+   Hopper Midnight Street & 24H Cold-Fluorescent Window Box
+   ========================================================= */
+
+.w20261224-08 {
+  --night-bg: #0d151d;
+  --night-deep: #091016;
+  --night-ink: #e5edf3;
+  --night-muted: #93a7b8;
+  --store-bg: #eef2ee;
+  --store-panel: #f6f9f6;
+  --store-ink: #192228;
+  --store-ink-soft: #43525b;
+  --store-muted: #657680;
+  --tube-glow: #d6f1e6;
+  --stripe-green: #2c7a5c;
+  --stripe-amber: #d48c44;
+  --stripe-red: #b2483b;
+  --counter-wood: #9d7a56;
+  --mist-x: 50%;
+  --mist-y: 50%;
+
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  overflow-x: clip;
+  background-color: var(--night-bg);
+  background-image:
+    radial-gradient(ellipse 65% 40% at 82% 8%, rgba(164, 198, 224, 0.08), transparent 65%),
+    linear-gradient(180deg, #0a1118 0%, #0d151d 40%, #091016 100%);
+  color: var(--night-ink);
+  font-family: var(--font-serif);
+}
+
+/* ==================== HERO: 24H STOREFRONT & PLATE-GLASS WINDOW ==================== */
+.w20261224-08 .w08-hero {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: clamp(5rem, 8.2vh, 6.2rem) clamp(1rem, 3.8vw, 3rem) clamp(2rem, 4vw, 3.25rem);
+}
+
+/* Glowing 24-hour fascia beam */
+.w20261224-08 .w08-fascia {
+  border: 1px solid rgba(159, 214, 194, 0.25);
+  background: linear-gradient(180deg, #16222c 0%, #101922 100%);
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+}
+
+.w20261224-08 .w08-stripes {
+  display: grid;
+  grid-template-rows: 5px 3px 4px;
+}
+
+.w20261224-08 .w08-stripe-g {
+  background-color: var(--stripe-green);
+}
+
+.w20261224-08 .w08-stripe-a {
+  background-color: var(--stripe-amber);
+}
+
+.w20261224-08 .w08-stripe-r {
+  background-color: var(--stripe-red);
+}
+
+.w20261224-08 .w08-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 0;
+  align-items: stretch;
+}
+
+.w20261224-08 .w08-hero-copy {
+  padding: clamp(1.75rem, 4vw, 3rem) clamp(1.35rem, 3.5vw, 2.75rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-right: 1px solid rgba(159, 214, 194, 0.16);
+}
+
+.w20261224-08 .w08-sign-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.w20261224-08 .w08-open-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  color: var(--tube-glow);
+}
+
+.w20261224-08 .w08-open-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: #8ce3be;
+  box-shadow: 0 0 10px rgba(140, 227, 190, 0.85);
+}
+
+.w20261224-08 .w08-hero-clock {
+  font-family: var(--font-sans);
+  font-size: 0.96rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  font-variant-numeric: tabular-nums;
+  color: #dff5eb;
+  padding: 0.28rem 0.65rem;
+  border: 1px solid rgba(159, 214, 194, 0.35);
+  background: rgba(10, 20, 26, 0.75);
+}
+
+.w20261224-08 .w08-title {
+  margin: 0;
+  font-size: clamp(1.85rem, 3.4vw, 2.85rem);
+  line-height: 1.26;
+  font-weight: 700;
+  color: #f3f8fb;
+  letter-spacing: 0.02em;
+}
+
+.w20261224-08 .w08-subtitle {
+  margin: 1rem 0 0;
+  font-size: clamp(0.95rem, 1.3vw, 1.08rem);
+  line-height: 1.7;
+  color: #b7c8d6;
+}
+
+.w20261224-08 .w08-byline {
+  margin-top: 1.75rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(159, 214, 194, 0.16);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 1.4rem;
+  font-size: 0.82rem;
+  color: var(--night-muted);
+}
+
+/* Plate-glass window framing the convenience store illustration */
+.w20261224-08 .w08-hero-window {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  background-color: #0b1218;
+}
+
+.w20261224-08 .w08-glass-frame {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(159, 214, 194, 0.14);
+}
+
+.w20261224-08 .w08-glass-img {
+  width: 100%;
+  height: 100%;
+  min-height: 280px;
+  object-fit: cover;
+  display: block;
+}
+
+/* Subtle condensation around glass perimeter */
+.w20261224-08 .w08-glass-frost {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  box-shadow: inset 0 0 38px rgba(205, 224, 238, 0.22);
+}
+
+.w20261224-08 .w08-glass-caption {
+  padding: 0.72rem 1.15rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.78rem;
+  color: var(--night-muted);
+}
+
+/* ==================== PRELUDE: OUTSIDE OFFICE TOWER B (DARK STREET) ==================== */
+.w20261224-08 .w08-street-prelude {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: clamp(1.5rem, 3.5vw, 2.75rem) clamp(1.2rem, 3.8vw, 2.5rem) clamp(2rem, 4vw, 3rem);
+}
+
+.w20261224-08 .w08-street-tag {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.15rem;
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  color: #8ec1b0;
+}
+
+.w20261224-08 .w08-street-rule {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(142, 193, 176, 0.4), transparent);
+}
+
+.w20261224-08 .w08-night-prose {
+  color: var(--night-ink);
+}
+
+.w20261224-08 .w08-night-prose p {
+  color: var(--night-ink);
+  text-indent: 0;
+  margin-bottom: 0;
+}
+
+/* ==================== STORE INTERIOR: FLUORESCENT LIT BOX ==================== */
+.w20261224-08 .w08-store-shell {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 clamp(0.65rem, 3vw, 2rem);
+}
+
+.w20261224-08 .w08-store-box {
+  position: relative;
+  background-color: var(--store-bg);
+  color: var(--store-ink);
+  border: 2px solid #263541;
+  box-shadow:
+    0 0 80px rgba(214, 241, 230, 0.12),
+    0 24px 60px rgba(0, 0, 0, 0.55);
+}
+
+/* Sticky Fluorescent Overhead Tube + Digital Wall Clock */
+.w20261224-08 .w08-tube-bar {
+  position: sticky;
+  top: 0;
+  z-index: 15;
+  background: linear-gradient(180deg, #fafcfa 0%, #eaf0ec 100%);
+  border-bottom: 1px solid rgba(25, 34, 40, 0.14);
+  padding: 0.72rem clamp(1rem, 3.5vw, 2.25rem);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.25rem;
+  box-shadow: 0 8px 26px rgba(180, 224, 206, 0.32);
+}
+
+.w20261224-08 .w08-tube-strip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--stripe-green) 0%, #c6eee0 50%, var(--stripe-amber) 100%);
+}
+
+.w20261224-08 .w08-tube-left {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  color: var(--store-ink-soft);
+}
+
+.w20261224-08 .w08-tube-lamp {
+  width: 34px;
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #c6efe1, #ffffff, #c6efe1);
+  border: 1px solid rgba(44, 122, 92, 0.35);
+  box-shadow: 0 0 12px rgba(159, 214, 194, 0.9);
+  animation: w20261224-08-hum 5.5s ease-in-out infinite;
+}
+
+@keyframes w20261224-08-hum {
+  0%,
+  92%,
+  100% {
+    opacity: 1;
+  }
+  94% {
+    opacity: 0.72;
+  }
+  96% {
+    opacity: 0.98;
+  }
+  97% {
+    opacity: 0.78;
+  }
+}
+
+.w20261224-08 .w08-wall-clock {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+}
+
+.w20261224-08 .w08-clock-digits {
+  padding: 0.2rem 0.62rem;
+  background-color: #162127;
+  color: #a9f0d2;
+  font-size: 0.94rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  border-radius: 2px;
+  box-shadow: inset 0 0 8px rgba(169, 240, 210, 0.2);
+}
+
+.w20261224-08 .w08-clock-scene {
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: var(--store-muted);
+}
+
+/* Interior Prose Column & Dual-Stool Counter Choreography */
+.w20261224-08 .w08-counter-body {
+  padding: clamp(2rem, 4.5vw, 3.5rem) clamp(1.15rem, 5vw, 4.25rem) clamp(2.5rem, 5vw, 4rem);
+}
+
+.w20261224-08 .w08-chime {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+  margin-bottom: 2.2rem;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  color: var(--stripe-green);
+}
+
+.w20261224-08 .w08-chime-line {
+  width: 48px;
+  height: 1px;
+  background-color: rgba(44, 122, 92, 0.35);
+}
+
+.w20261224-08 .w08-store-prose {
+  max-width: 44rem;
+  margin: 0 auto;
+  color: var(--store-ink);
+}
+
+.w20261224-08 .w08-block {
+  margin-bottom: 1.55em;
+}
+
+.w20261224-08 .w08-block:last-child {
+  margin-bottom: 0;
+}
+
+.w20261224-08 .w08-block p {
+  margin: 0;
+  color: var(--store-ink);
+}
+
+/* Left stool: Chen Mo's lines */
+.w20261224-08 .w08-stool-chen {
+  max-width: 37rem;
+  margin-right: auto;
+  padding: 0.65rem 0 0.65rem 1.15rem;
+  border-left: 2.5px solid #485d6c;
+  background: linear-gradient(90deg, rgba(72, 93, 108, 0.06), transparent 85%);
+}
+
+.w20261224-08 .w08-stool-chen p {
+  text-indent: 0;
+}
+
+/* Right stool: Zhou Lan's lines */
+.w20261224-08 .w08-stool-zhou {
+  max-width: 37rem;
+  margin-left: auto;
+  padding: 0.65rem 1.15rem 0.65rem 0;
+  border-right: 2.5px solid var(--stripe-green);
+  background: linear-gradient(270deg, rgba(44, 122, 92, 0.07), transparent 85%);
+}
+
+.w20261224-08 .w08-stool-zhou p {
+  text-indent: 0;
+}
+
+.w20261224-08 .w08-speaker-tag {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-family: var(--font-sans);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: var(--store-muted);
+}
+
+.w20261224-08 .w08-stool-zhou .w08-speaker-tag {
+  text-align: right;
+  color: var(--stripe-green);
+}
+
+/* Quiet Chekhovian pauses (window snow & compressor hum) */
+.w20261224-08 .w08-pause-block {
+  margin: 2.2rem 0;
+  padding: 1.3rem 1.45rem;
+  background-color: #e4ebe7;
+  border-top: 1px solid rgba(25, 34, 40, 0.14);
+  border-bottom: 1px solid rgba(25, 34, 40, 0.14);
+}
+
+.w20261224-08 .w08-pause-block p {
+  text-indent: 0;
+  color: #223038;
+}
+
+.w20261224-08 .w08-pause-label {
+  display: block;
+  margin-bottom: 0.45rem;
+  font-family: var(--font-sans);
+  font-size: 0.66rem;
+  letter-spacing: 0.2em;
+  color: var(--counter-wood);
+}
+
+/* ==================== FROSTED GLASS EXIT THRESHOLD & COLD STREET EPILOGUE ==================== */
+.w20261224-08 .w08-frost-door {
+  position: relative;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 clamp(0.65rem, 3vw, 2rem);
+}
+
+.w20261224-08 .w08-frost-pane {
+  position: relative;
+  overflow: hidden;
+  padding: 1.35rem clamp(1.2rem, 4vw, 2.5rem);
+  border: 1px solid rgba(159, 214, 194, 0.22);
+  border-top: 0;
+  background:
+    radial-gradient(
+      circle 120px at var(--mist-x) var(--mist-y),
+      rgba(216, 166, 102, 0.2) 0%,
+      rgba(154, 188, 206, 0.08) 55%,
+      rgba(13, 21, 29, 0.92) 100%
+    );
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.6rem 1.5rem;
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  letter-spacing: 0.16em;
+  color: #b7cad6;
+}
+
+.w20261224-08 .w08-epilogue {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: clamp(2.25rem, 5vw, 3.75rem) clamp(1.2rem, 3.8vw, 2.5rem) clamp(3.5rem, 6vw, 5rem);
+}
+
+.w20261224-08 .w08-end-readout {
+  margin-top: 2.25rem;
+  padding-top: 1.15rem;
+  border-top: 1px solid rgba(159, 214, 194, 0.18);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem 1.25rem;
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  letter-spacing: 0.14em;
+  color: var(--night-muted);
+}
+
+/* ==================== RESPONSIVE (MOBILE <= 820px) ==================== */
+@media (max-width: 820px) {
+  .w20261224-08 .w08-hero-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .w20261224-08 .w08-hero-copy {
+    border-right: 0;
+    border-bottom: 1px solid rgba(159, 214, 194, 0.16);
+  }
+
+  .w20261224-08 .w08-tube-bar {
+    padding: 0.65rem 0.9rem;
+    justify-content: flex-end;
+  }
+
+  .w20261224-08 .w08-tube-left {
+    display: none;
+  }
+
+  .w20261224-08 .w08-clock-scene {
+    display: none;
+  }
+
+  .w20261224-08 .w08-stool-chen {
+    padding-left: 0.85rem;
+    margin-right: 0.75rem;
+  }
+
+  .w20261224-08 .w08-stool-zhou {
+    padding-right: 0.85rem;
+    margin-left: 0.75rem;
+  }
+
+  .w20261224-08 .w08-pause-block {
+    padding: 1.1rem 1rem;
+  }
+}
+
+.w20261224-08 .kit-armed.w08-cue {
+  opacity: 0.92;
+  transform: translateY(10px);
+  transition: opacity 0.55s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.w20261224-08 .kit-armed.w08-cue.kit-in {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .w20261224-08 .w08-tube-lamp {
+    animation: none !important;
+  }
+}

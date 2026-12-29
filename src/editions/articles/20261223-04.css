@@ -1,0 +1,422 @@
+/* =========================================================
+   20261223-04 · 贝克特《三号站台的维修公告（独幕剧）》
+   黑匣子剧场舞台 × 路灯追光随台词摆动 × 停走的表与空白铁皮牌
+   ========================================================= */
+
+.w20261223-04 {
+  --stage-bg: #101211;
+  --stage-panel: #171a18;
+  --stage-elev: #1d211f;
+  --fog: #a8b2a6;
+  --lamp: #e2e6db;
+  --ink: #eceee9;
+  --ink-dim: #b4bcb2;
+  --rust: #a36744;
+  --rule: rgba(226, 230, 219, 0.14);
+
+  position: relative;
+  width: 100%;
+  background-color: var(--stage-bg);
+  color: var(--ink);
+  font-family: var(--font-serif);
+}
+
+/* ── Proscenium Hero ── */
+.w20261223-04-hero {
+  position: relative;
+  padding: 5.75rem 1.25rem 3.25rem;
+  background:
+    radial-gradient(ellipse 60% 42% at 50% 0%, rgba(226, 230, 219, 0.1), transparent 70%),
+    linear-gradient(180deg, #161917 0%, var(--stage-bg) 100%);
+  border-bottom: 1px solid var(--rule);
+}
+
+@media (min-width: 768px) {
+  .w20261223-04-hero {
+    padding: 6.75rem 2.5rem 4rem;
+  }
+}
+
+.w20261223-04-hero-inner {
+  max-width: 68rem;
+  margin: 0 auto;
+}
+
+.w20261223-04-playbill-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.15rem;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  color: var(--fog);
+  margin-bottom: 1.25rem;
+}
+
+.w20261223-04-title {
+  margin: 0 0 0.85rem;
+  font-size: clamp(1.95rem, 4.8vw, 3.25rem);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0.08em;
+  color: var(--ink);
+}
+
+.w20261223-04-subtitle {
+  margin: 0 0 2.25rem;
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--ink-dim);
+  letter-spacing: 0.1em;
+}
+
+.w20261223-04-proscenium {
+  margin: 0;
+}
+
+.w20261223-04-aperture {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(226, 230, 219, 0.2);
+  background-color: #191d1b;
+}
+
+.w20261223-04-aperture-img {
+  width: 100%;
+  max-height: 35rem;
+  object-fit: cover;
+  object-position: center 28%;
+  display: block;
+  transform: scale(1.07);
+  filter: contrast(1.05) brightness(0.92);
+}
+
+.w20261223-04-mist-veil {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(16, 18, 17, 0.24) 0%, transparent 28%, rgba(16, 18, 17, 0.72) 100%);
+}
+
+.w20261223-04-aperture-cap {
+  margin-top: 0.85rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.45rem 1rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  color: var(--fog);
+}
+
+/* ── Mobile Compact Stage Monitor (non-overlapping top of script) ── */
+.w20261223-04-mobile-cue {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 2rem;
+  padding: 1rem 1.1rem;
+  background-color: var(--stage-panel);
+  border: 1px solid var(--rule);
+}
+
+@media (min-width: 1024px) {
+  .w20261223-04-mobile-cue {
+    display: none;
+  }
+}
+
+.w20261223-04-mobile-cue-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+  color: var(--fog);
+}
+
+/* ── Main Two-Column Theater Stage + Script Layout ── */
+.w20261223-04-theater {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 3rem 1.25rem 5rem;
+}
+
+@media (min-width: 1024px) {
+  .w20261223-04-theater {
+    display: grid;
+    grid-template-columns: 20.5rem minmax(0, 1fr);
+    gap: 4rem;
+    padding: 4.25rem 2.5rem 6rem;
+    align-items: start;
+  }
+}
+
+/* Left Sticky Proscenium Monitor (Desktop) */
+.w20261223-04-stage-rail {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .w20261223-04-stage-rail {
+    display: block;
+    position: sticky;
+    top: 5.5rem;
+  }
+}
+
+.w20261223-04-monitor {
+  background-color: var(--stage-panel);
+  border: 1px solid var(--rule);
+  padding: 1.25rem;
+}
+
+.w20261223-04-monitor-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.9rem;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  color: var(--fog);
+}
+
+.w20261223-04-beam-badge {
+  color: var(--lamp);
+  font-weight: 500;
+}
+
+.w20261223-04-stage-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  background: linear-gradient(180deg, #121514 0%, #0b0d0c 100%);
+  border: 1px solid rgba(226, 230, 219, 0.1);
+}
+
+.w20261223-04-spotlight-cone {
+  transform-box: fill-box;
+  transform-origin: 50% 0%;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
+}
+
+@keyframes w20261223-04-lamp-flicker {
+  0%,
+  100% {
+    opacity: 0.85;
+  }
+  44% {
+    opacity: 0.85;
+  }
+  47% {
+    opacity: 0.25;
+  }
+  51% {
+    opacity: 0.95;
+  }
+  55% {
+    opacity: 0.45;
+  }
+  58% {
+    opacity: 0.85;
+  }
+}
+
+.w20261223-04-flicker {
+  animation: w20261223-04-lamp-flicker 3.6s linear infinite;
+}
+
+@keyframes w20261223-04-knock-ring {
+  0% {
+    transform: scale(0.5);
+    opacity: 0.85;
+  }
+  100% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+}
+
+.w20261223-04-knock-wave {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: w20261223-04-knock-ring 0.8s ease-out forwards;
+}
+
+/* Props row: Stopped Watch 06:50 & Ticket 07:15 */
+.w20261223-04-props {
+  margin-top: 1rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.65rem;
+}
+
+.w20261223-04-prop-card {
+  padding: 0.65rem 0.7rem;
+  background-color: var(--stage-elev);
+  border: 1px solid rgba(226, 230, 219, 0.1);
+}
+
+.w20261223-04-prop-label {
+  font-family: var(--font-sans);
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  color: var(--fog);
+  margin-bottom: 0.22rem;
+}
+
+.w20261223-04-prop-val {
+  font-family: var(--font-sans);
+  font-size: 1.02rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: var(--lamp);
+}
+
+.w20261223-04-prop-sub {
+  font-size: 0.68rem;
+  color: #8c968b;
+  margin-top: 0.15rem;
+}
+
+/* Interactive Blank Signboard Control */
+.w20261223-04-board-btn {
+  margin-top: 0.85rem;
+  width: 100%;
+  padding: 0.62rem 0.85rem;
+  border: 1px solid rgba(226, 230, 219, 0.28);
+  background-color: rgba(226, 230, 219, 0.05);
+  color: var(--lamp);
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+  letter-spacing: 0.1em;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  border-radius: 2px;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.w20261223-04-board-btn:hover {
+  background-color: rgba(226, 230, 219, 0.12);
+  border-color: rgba(226, 230, 219, 0.48);
+}
+
+.w20261223-04-board-btn[aria-pressed='true'] {
+  border-color: rgba(163, 103, 68, 0.75);
+  background-color: rgba(163, 103, 68, 0.14);
+  color: #e6c6b0;
+}
+
+/* ── Play Script Column ── */
+.w20261223-04-script {
+  max-width: 40rem;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.w20261223-04-entry {
+  position: relative;
+  padding: 0.7rem 0.9rem;
+  margin-bottom: 0.65rem;
+  border-left: 2px solid transparent;
+  transition:
+    background-color 0.35s ease,
+    border-color 0.35s ease,
+    opacity 0.35s ease;
+}
+
+@media (min-width: 640px) {
+  .w20261223-04-entry {
+    padding: 0.8rem 1.2rem;
+  }
+}
+
+.w20261223-04-entry.is-lit {
+  background: linear-gradient(90deg, rgba(226, 230, 219, 0.085) 0%, rgba(226, 230, 219, 0.015) 100%);
+  border-left-color: var(--lamp);
+}
+
+/* Stage directions: bracketed mist-sage marginal notes */
+.w20261223-04-stage-dir {
+  margin: 1.25rem 0;
+  padding: 0.85rem 1.1rem;
+  border-left: 1px dashed rgba(168, 178, 166, 0.45);
+  background-color: rgba(255, 255, 255, 0.025);
+}
+
+.w20261223-04-stage-dir.is-lit {
+  border-left-style: solid;
+  border-left-color: var(--fog);
+  background-color: rgba(226, 230, 219, 0.06);
+}
+
+.w20261223-04-stage-dir.book-prose p {
+  text-indent: 0;
+  margin-bottom: 0;
+  font-size: 0.9em;
+  line-height: 1.9;
+  color: var(--fog);
+  letter-spacing: 0.04em;
+}
+
+/* Dialogue rows: crisp speaker cue + utterance */
+.w20261223-04-dialogue.book-prose p {
+  text-indent: 0;
+  text-align: left;
+  margin-bottom: 0;
+  color: var(--ink);
+  display: grid;
+  grid-template-columns: 2.6rem minmax(0, 1fr);
+  gap: 0.55rem;
+  align-items: baseline;
+}
+
+.w20261223-04-speaker {
+  font-family: var(--font-sans);
+  font-size: 0.82em;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  color: var(--fog);
+}
+
+.w20261223-04-entry.is-lit .w20261223-04-speaker {
+  color: #ffffff;
+}
+
+.w20261223-04-speaker-jia {
+  color: #c5cec2;
+}
+
+.w20261223-04-speaker-yi {
+  color: #d6c8b6;
+}
+
+.w20261223-04-curtain {
+  margin-top: 2.25rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--rule);
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  letter-spacing: 0.24em;
+  color: var(--fog);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .w20261223-04-spotlight-cone,
+  .w20261223-04-entry {
+    transition: none !important;
+  }
+  .w20261223-04-flicker,
+  .w20261223-04-knock-wave {
+    animation: none !important;
+  }
+}

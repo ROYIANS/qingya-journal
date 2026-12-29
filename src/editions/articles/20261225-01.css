@@ -1,0 +1,448 @@
+/* 20261225-01 · 《十二月二十五日，清点一只旧铁盒》
+   杨绛散文 · 褪色玫瑰旧饼干铁盒 × 冬晨木桌清点单 */
+
+.w20261225-01 {
+  --morning: #f6efe3;
+  --table: #ede2d0;
+  --paper: #fbf7ef;
+  --walnut: #271d16;
+  --walnut-soft: #5f4c3f;
+  --rose-tin: #b4635c;
+  --rose-soft: rgba(180, 99, 92, 0.14);
+  --celadon: #3f6d67;
+  --celadon-soft: rgba(63, 109, 103, 0.14);
+  --brass-edge: #c7b497;
+  --lid-open: 0;
+
+  background-color: var(--morning);
+  color: var(--walnut);
+  font-family: var(--font-serif);
+  position: relative;
+}
+
+.w20261225-01 .kit-armed.w20261225-01-lift {
+  opacity: 0.88;
+  transform: translateY(10px);
+  transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.w20261225-01 .kit-armed.w20261225-01-lift.kit-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- HERO: 冬晨斜阳木桌与可掀开的玫瑰铁盒 ---------- */
+.w20261225-01-hero {
+  background:
+    radial-gradient(
+      ellipse 70% 60% at 88% 12%,
+      rgba(255, 241, 206, 0.72) 0%,
+      rgba(246, 239, 227, 0) 70%
+    ),
+    var(--table);
+  border-bottom: 1px solid var(--brass-edge);
+  padding: 5.75rem 1.25rem 3.25rem;
+}
+
+.w20261225-01-hero-inner {
+  max-width: 76rem;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.25rem;
+  align-items: center;
+}
+
+@media (min-width: 960px) {
+  .w20261225-01-hero {
+    padding: 6.5rem 2.75rem 4.25rem;
+  }
+
+  .w20261225-01-hero-inner {
+    grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+    gap: 3.5rem;
+  }
+}
+
+.w20261225-01-kicker {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 0.75rem;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  color: var(--rose-tin);
+  margin-bottom: 1.2rem;
+}
+
+.w20261225-01-title {
+  margin: 0 0 1rem;
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: clamp(1.88rem, 3.3vw, 2.95rem);
+  line-height: 1.28;
+  letter-spacing: 0.03em;
+  color: var(--walnut);
+}
+
+.w20261225-01-subtitle {
+  margin: 0 0 1.65rem;
+  font-size: clamp(0.98rem, 1.28vw, 1.14rem);
+  line-height: 1.75;
+  color: var(--walnut-soft);
+}
+
+.w20261225-01-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  padding-top: 1.1rem;
+  border-top: 1px dashed var(--brass-edge);
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+  letter-spacing: 0.06em;
+  color: var(--walnut-soft);
+}
+
+/* 铁盒配图容器（顶部带微动铁盒铰链盖饰条） */
+.w20261225-01-tin-plate {
+  margin: 0;
+  position: relative;
+  background: var(--paper);
+  border: 2px solid #c29b8a;
+  padding: 0.65rem;
+  box-shadow:
+    0 18px 40px rgba(74, 48, 30, 0.12),
+    inset 0 0 0 3px #f4e8dc;
+}
+
+.w20261225-01-tin-lip {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.2rem 0.75rem;
+  padding: 0.35rem 0.45rem 0.55rem;
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  color: var(--rose-tin);
+  border-bottom: 1px solid #e4d4c3;
+  margin-bottom: 0.55rem;
+}
+
+.w20261225-01-plate-img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+}
+
+.w20261225-01-plate-cap {
+  margin-top: 0.7rem;
+  font-size: 0.84rem;
+  line-height: 1.6;
+  color: var(--walnut-soft);
+}
+
+/* ---------- 正文桌面与右侧清点清单 ---------- */
+.w20261225-01-stage {
+  max-width: 76rem;
+  margin: 0 auto;
+  padding: 3.25rem 1.25rem 5.5rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+  align-items: start;
+}
+
+@media (min-width: 1040px) {
+  .w20261225-01-stage {
+    padding: 4.5rem 2.75rem 6.5rem;
+    grid-template-columns: minmax(0, 1fr) 17.5rem;
+    gap: 3.75rem;
+  }
+}
+
+.w20261225-01-stream {
+  max-width: 42rem;
+  width: 100%;
+  min-width: 0;
+}
+
+.w20261225-01-prose {
+  color: var(--walnut);
+}
+
+.w20261225-01-prose p {
+  color: var(--walnut);
+  margin: 0 0 1.55em;
+  text-indent: 2em;
+  text-align: justify;
+}
+
+.w20261225-01-prose p.w20261225-01-lead {
+  text-indent: 0;
+}
+
+.w20261225-01-prose p.w20261225-01-lead::first-letter {
+  float: left;
+  font-size: 3em;
+  line-height: 0.94;
+  font-weight: 600;
+  color: var(--rose-tin);
+  padding: 0.06em 0.16em 0 0;
+}
+
+/* 桌面取出旧物的实体卡片框（煤气单、玻璃扣、明信片） */
+.w20261225-01-keepsake {
+  margin: 2rem 0 2.2rem;
+  padding: 1.35rem 1.35rem 1.3rem;
+  background: var(--paper);
+  border: 1px solid var(--brass-edge);
+  box-shadow: 0 8px 24px rgba(74, 48, 30, 0.06);
+  position: relative;
+}
+
+@media (min-width: 720px) {
+  .w20261225-01-keepsake {
+    padding: 1.65rem 1.9rem 1.55rem;
+  }
+}
+
+.w20261225-01-keepsake--receipt {
+  border-left: 3px solid #7d6852;
+}
+
+.w20261225-01-keepsake--buttons {
+  border-left: 3px solid var(--celadon);
+}
+
+.w20261225-01-keepsake--postcard {
+  border-left: 3px solid var(--rose-tin);
+}
+
+.w20261225-01-keepsake-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.95rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px dashed var(--brass-edge);
+}
+
+.w20261225-01-keepsake-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  color: var(--walnut-soft);
+}
+
+.w20261225-01-keepsake-verdict {
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  padding: 0.15rem 0.5rem;
+  border-radius: 2px;
+  border: 1px solid currentColor;
+}
+
+.w20261225-01-keepsake-verdict--keep {
+  color: var(--celadon);
+  background: var(--celadon-soft);
+}
+
+.w20261225-01-keepsake-verdict--discard {
+  color: #7d6852;
+  background: rgba(125, 104, 82, 0.1);
+}
+
+.w20261225-01-keepsake p {
+  margin: 0;
+}
+
+/* ---------- 右侧粘性：铁盒盖动效与清点清单 ---------- */
+.w20261225-01-rail {
+  display: none;
+}
+
+@media (min-width: 1040px) {
+  .w20261225-01-rail {
+    display: block;
+    position: sticky;
+    top: 5.75rem;
+  }
+}
+
+.w20261225-01-ledger {
+  background: var(--paper);
+  border: 1px solid var(--brass-edge);
+  border-top: 3px solid var(--rose-tin);
+  padding: 1.25rem 1.15rem 1.2rem;
+  box-shadow: 0 10px 28px rgba(74, 48, 30, 0.07);
+}
+
+.w20261225-01-tin-svg-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-bottom: 1rem;
+  margin-bottom: 1rem;
+  border-bottom: 1px dashed var(--brass-edge);
+}
+
+.w20261225-01-tin-svg {
+  width: 150px;
+  height: 92px;
+  display: block;
+}
+
+.w20261225-01-tin-state {
+  margin-top: 0.35rem;
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  color: var(--rose-tin);
+}
+
+.w20261225-01-checklist-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 0.7rem;
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  color: var(--walnut-soft);
+}
+
+.w20261225-01-checklist {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.w20261225-01-check-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  width: 100%;
+  text-align: left;
+  padding: 0.5rem 0.55rem;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  color: var(--walnut-soft);
+  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+
+.w20261225-01-check-item:hover {
+  background: rgba(180, 99, 92, 0.07);
+  color: var(--walnut);
+}
+
+.w20261225-01-check-item--done {
+  color: var(--walnut);
+  background: rgba(246, 239, 227, 0.7);
+  border-color: #dfd0bc;
+}
+
+.w20261225-01-check-box {
+  width: 16px;
+  height: 16px;
+  margin-top: 0.12rem;
+  border: 1.4px solid var(--brass-edge);
+  border-radius: 2px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: transparent;
+  transition: background-color 0.35s ease, border-color 0.35s ease, color 0.35s ease;
+}
+
+.w20261225-01-check-item--done .w20261225-01-check-box {
+  background: var(--celadon);
+  border-color: var(--celadon);
+  color: #fffdf8;
+}
+
+.w20261225-01-check-item--discard.w20261225-01-check-item--done .w20261225-01-check-box {
+  background: #87715a;
+  border-color: #87715a;
+}
+
+.w20261225-01-check-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.14rem;
+  min-width: 0;
+}
+
+.w20261225-01-check-name {
+  font-size: 0.84rem;
+  line-height: 1.4;
+}
+
+.w20261225-01-check-sub {
+  font-family: var(--font-sans);
+  font-size: 0.66rem;
+  letter-spacing: 0.08em;
+  color: var(--walnut-soft);
+}
+
+/* 移动端底部清点条 */
+.w20261225-01-mobile-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  position: sticky;
+  bottom: 0;
+  z-index: 25;
+  padding: 0.55rem 0.95rem;
+  background: rgba(39, 29, 22, 0.94);
+  color: #f6efe3;
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+}
+
+@media (min-width: 1040px) {
+  .w20261225-01-mobile-bar {
+    display: none;
+  }
+}
+
+.w20261225-01-mobile-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.w20261225-01-mobile-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(246, 239, 227, 0.45);
+}
+
+.w20261225-01-mobile-dot--done {
+  background: #8cc4bc;
+  border-color: #8cc4bc;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .w20261225-01-check-box,
+  .w20261225-01-check-item {
+    transition: none;
+  }
+}

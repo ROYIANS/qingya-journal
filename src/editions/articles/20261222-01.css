@@ -1,0 +1,421 @@
+/* =========================================================
+   20261222-01 · 汪曾祺《冬至前后的灰萝卜》
+   灶间水墨淡彩 × 青瓷食单笺 × 砂锅微汽 × 修表铺拉绳熄灯
+   ========================================================= */
+
+.w20261222-01 {
+  --xuan: #f6f3ec;
+  --xuan-card: #fbf9f4;
+  --celadon: #5e7e6f;
+  --celadon-pale: #e8efe9;
+  --terracotta: #9d513b;
+  --terracotta-pale: #f5ebe6;
+  --ink: #24231f;
+  --ink-soft: #565249;
+  --ink-muted: #847e72;
+  --rule: rgba(36, 35, 31, 0.13);
+
+  position: relative;
+  width: 100%;
+  background:
+    radial-gradient(ellipse 75% 45% at 75% 8%, rgba(94, 126, 111, 0.08), transparent 62%),
+    var(--xuan);
+  color: var(--ink);
+  font-family: var(--font-serif);
+}
+
+/* ── Watercolor Scroll Hero (seamless Xuan-paper blend) ── */
+.w20261222-01-hero {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 5.75rem 1.25rem 3rem;
+}
+
+@media (min-width: 768px) {
+  .w20261222-01-hero {
+    padding: 6.75rem 2.5rem 4rem;
+  }
+}
+
+.w20261222-01-hero-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.25rem;
+  align-items: center;
+}
+
+@media (min-width: 900px) {
+  .w20261222-01-hero-grid {
+    grid-template-columns: 1.02fr 0.98fr;
+    gap: 3.25rem;
+  }
+}
+
+.w20261222-01-plate {
+  margin: 0;
+}
+
+.w20261222-01-plate-box {
+  position: relative;
+  padding: 0.65rem;
+  background-color: #f3efe4;
+  border: 1px solid rgba(94, 126, 111, 0.25);
+}
+
+.w20261222-01-plate-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  mix-blend-mode: multiply;
+}
+
+.w20261222-01-plate-cap {
+  margin-top: 0.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.4rem 1rem;
+  font-size: 0.76rem;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+}
+
+.w20261222-01-masthead {
+  position: relative;
+}
+
+.w20261222-01-kicker-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 1.25rem;
+}
+
+.w20261222-01-seal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border: 1.5px solid var(--celadon);
+  color: var(--celadon);
+  font-size: 0.92rem;
+  font-weight: 600;
+  border-radius: 2px;
+  background-color: rgba(94, 126, 111, 0.06);
+}
+
+.w20261222-01-kicker {
+  font-size: 0.78rem;
+  letter-spacing: 0.2em;
+  color: var(--celadon);
+}
+
+.w20261222-01-title {
+  margin: 0 0 0.9rem;
+  font-size: clamp(2rem, 3.65vw, 2.75rem);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0.06em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.w20261222-01-subtitle {
+  margin: 0 0 1.85rem;
+  font-size: 1rem;
+  line-height: 1.8;
+  color: var(--ink-soft);
+  letter-spacing: 0.05em;
+}
+
+.w20261222-01-meta {
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--rule);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 1.25rem;
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+  letter-spacing: 0.06em;
+}
+
+/* ── Three Culinary Recipe Slips (食单三笺) ── */
+.w20261222-01-slips {
+  max-width: 56rem;
+  margin: 0 auto;
+  padding: 1rem 1.25rem 5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2.75rem;
+}
+
+@media (min-width: 768px) {
+  .w20261222-01-slips {
+    padding: 1.5rem 2.5rem 6rem;
+    gap: 3.5rem;
+  }
+}
+
+.w20261222-01-slip {
+  position: relative;
+  background-color: var(--xuan-card);
+  border: 1px solid var(--rule);
+  padding: 2rem 1.35rem 2.25rem;
+  box-shadow: 0 10px 28px rgba(36, 35, 31, 0.045);
+}
+
+@media (min-width: 768px) {
+  .w20261222-01-slip {
+    padding: 2.75rem 3.25rem 3rem;
+  }
+}
+
+.w20261222-01-slip-salt {
+  border-top: 3px solid var(--celadon);
+}
+
+.w20261222-01-slip-pot {
+  border-top: 3px solid var(--terracotta);
+  background: linear-gradient(180deg, #fcf9f5 0%, #f8f2ea 100%);
+}
+
+.w20261222-01-slip-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.25rem;
+  margin-bottom: 1.75rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px dashed var(--rule);
+}
+
+.w20261222-01-slip-index {
+  font-size: 0.76rem;
+  letter-spacing: 0.24em;
+  color: var(--celadon);
+  font-weight: 600;
+}
+
+.w20261222-01-slip-pot .w20261222-01-slip-index {
+  color: var(--terracotta);
+}
+
+.w20261222-01-slip-ingredients {
+  font-size: 0.76rem;
+  letter-spacing: 0.12em;
+  color: var(--ink-muted);
+}
+
+.w20261222-01-prose {
+  max-width: 39rem;
+  margin: 0 auto;
+}
+
+.w20261222-01-prose.book-prose {
+  color: var(--ink);
+}
+
+.w20261222-01-prose.book-prose p:last-child {
+  margin-bottom: 0;
+}
+
+/* Interactive Crisp Slice Motif (生切蘸粗盐 · 落刀「嚓」) */
+.w20261222-01-knife-bar {
+  margin-top: 1.75rem;
+  padding-top: 1.15rem;
+  border-top: 1px solid rgba(94, 126, 111, 0.18);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.w20261222-01-slice-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.48rem 1rem;
+  border: 1px solid var(--celadon);
+  color: var(--celadon);
+  background-color: var(--celadon-pale);
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  border-radius: 2px;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.w20261222-01-slice-btn:hover {
+  background-color: var(--celadon);
+  color: #faf9f4;
+}
+
+.w20261222-01-slice-svg {
+  height: 44px;
+  width: auto;
+  display: block;
+}
+
+.w20261222-01-slice-half {
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Claypot Simmer Steam Strip (砂锅盖留一缝 · 热气慢悠悠往外顶) */
+.w20261222-01-pot-strip {
+  margin-top: 1.75rem;
+  padding: 0.9rem 1.15rem;
+  background-color: rgba(157, 81, 59, 0.055);
+  border: 1px solid rgba(157, 81, 59, 0.18);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.25rem;
+  font-size: 0.78rem;
+  color: var(--terracotta);
+  letter-spacing: 0.1em;
+}
+
+@keyframes w20261222-01-steam {
+  0% {
+    transform: translateY(6px);
+    opacity: 0;
+  }
+  40% {
+    opacity: 0.75;
+  }
+  100% {
+    transform: translateY(-10px);
+    opacity: 0;
+  }
+}
+
+.w20261222-01-steam-curl {
+  animation: w20261222-01-steam 3.6s ease-in-out infinite;
+}
+
+.w20261222-01-steam-curl-2 {
+  animation: w20261222-01-steam 3.6s ease-in-out 1.2s infinite;
+}
+
+/* ── Watchmaker Lao Zhou's Shop & Interactive Pull-Cord Switch (南街口修表铺 · 拉下电灯拉绳) ── */
+.w20261222-01-watchshop {
+  position: relative;
+  border: 1px solid var(--rule);
+  border-top: 3px solid #3c434a;
+  background-color: var(--xuan-card);
+  color: var(--ink);
+  padding: 2.25rem 1.35rem 2.5rem;
+  overflow: hidden;
+  transition: background-color 0.65s ease, color 0.65s ease, border-color 0.65s ease;
+}
+
+@media (min-width: 768px) {
+  .w20261222-01-watchshop {
+    padding: 3rem 3.25rem 3.25rem;
+  }
+}
+
+/* Dimmed streetlamp slant light when pull-cord is pulled */
+.w20261222-01-watchshop.is-lights-off {
+  background:
+    linear-gradient(125deg, rgba(232, 191, 118, 0.14) 0%, rgba(232, 191, 118, 0.03) 34%, transparent 56%),
+    #1c2126;
+  border-color: rgba(232, 224, 208, 0.18);
+  color: #ede9e0;
+}
+
+.w20261222-01-watchshop.is-lights-off .w20261222-01-prose.book-prose,
+.w20261222-01-watchshop.is-lights-off .w20261222-01-prose.book-prose p {
+  color: #ede9e0;
+}
+
+.w20261222-01-watchshop.is-lights-off .w20261222-01-slip-head {
+  border-bottom-color: rgba(237, 233, 224, 0.16);
+}
+
+.w20261222-01-watchshop.is-lights-off .w20261222-01-slip-index {
+  color: #e4be7a;
+}
+
+.w20261222-01-watchshop.is-lights-off .w20261222-01-slip-ingredients {
+  color: #b5b0a4;
+}
+
+.w20261222-01-watch-head-right {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+@keyframes w20261222-01-tick {
+  0%,
+  100% {
+    transform: rotate(-10deg);
+  }
+  50% {
+    transform: rotate(10deg);
+  }
+}
+
+.w20261222-01-escapement {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: w20261222-01-tick 1.8s steps(2, end) infinite;
+}
+
+.w20261222-01-cord-footer {
+  margin-top: 2.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px dashed rgba(128, 124, 114, 0.35);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.w20261222-01-cord-status {
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  color: var(--ink-muted);
+}
+
+.w20261222-01-watchshop.is-lights-off .w20261222-01-cord-status {
+  color: #cbb996;
+}
+
+.w20261222-01-cord-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.55rem 1.1rem;
+  border: 1px solid currentColor;
+  border-radius: 2px;
+  font-size: 0.8rem;
+  letter-spacing: 0.14em;
+  transition: background-color 0.25s ease, transform 0.2s ease;
+}
+
+.w20261222-01-cord-btn:hover {
+  background-color: rgba(128, 124, 114, 0.12);
+}
+
+.w20261222-01-cord-btn:active {
+  transform: translateY(2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .w20261222-01-steam-curl,
+  .w20261222-01-steam-curl-2,
+  .w20261222-01-escapement {
+    animation: none !important;
+  }
+  .w20261222-01-slice-half,
+  .w20261222-01-watchshop {
+    transition: none !important;
+  }
+}

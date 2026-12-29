@@ -1,0 +1,532 @@
+/* =========================================================
+   20261229-03 · 纳博科夫《棱镜下的旧呢大衣与霜化石》
+   Harris Tweed Moss & Walnut Study × 42° Optical Prism × Entomology Specimen Drawers
+   ========================================================= */
+
+.w20261229-03 {
+  width: 100%;
+  min-height: 100vh;
+  overflow-x: clip;
+  background-color: #141a15;
+  color: #efe9dc;
+  --ink-primary: #efe9dc;
+  --ink-secondary: #c9bfa9;
+  --ink-muted: #938973;
+  --accent: #c9a45c;
+  font-family: var(--font-serif);
+}
+
+.w20261229-03-stage {
+  position: relative;
+  /* Subtle Harris tweed herringbone weave background */
+  background-image:
+    repeating-linear-gradient(
+      45deg,
+      rgba(201, 164, 92, 0.028) 0px,
+      rgba(201, 164, 92, 0.028) 1px,
+      transparent 1px,
+      transparent 9px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(92, 225, 230, 0.018) 0px,
+      rgba(92, 225, 230, 0.018) 1px,
+      transparent 1px,
+      transparent 9px
+    ),
+    radial-gradient(circle at var(--lx, 42%) var(--ly, 35%), rgba(245, 195, 92, 0.12), transparent 48%),
+    linear-gradient(180deg, #161e18 0%, #191511 45%, #121713 100%);
+}
+
+/* 42-degree afternoon prism caustic band */
+.w20261229-03-prism-beam {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 520px;
+  pointer-events: none;
+  opacity: 0.24;
+  background: linear-gradient(
+    132deg,
+    transparent 34%,
+    rgba(92, 225, 230, 0.28) 44%,
+    rgba(245, 185, 66, 0.34) 49%,
+    rgba(232, 84, 120, 0.28) 54%,
+    transparent 64%
+  );
+  transform: translateX(var(--beam-shift, 0px));
+  transition: transform 0.22s ease-out;
+}
+
+/* Chromatic RGB dispersion typography */
+.w20261229-03-chromatic {
+  text-shadow:
+    var(--disp-x, 2px) var(--disp-y, 1px) 0 rgba(92, 225, 230, 0.5),
+    var(--neg-disp-x, -2px) var(--neg-disp-y, -1px) 0 rgba(232, 84, 120, 0.48),
+    0 0 24px rgba(245, 185, 66, 0.16);
+}
+
+/* --- HERO --- */
+.w20261229-03-hero {
+  position: relative;
+  z-index: 2;
+  padding: 5.75rem 1.25rem 3.75rem;
+}
+
+@media (min-width: 960px) {
+  .w20261229-03-hero {
+    padding: 6.75rem 3rem 4.75rem;
+  }
+}
+
+.w20261229-03-hero-inner {
+  max-width: 78rem;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+@media (min-width: 960px) {
+  .w20261229-03-hero-inner {
+    grid-template-columns: 0.94fr 1.06fr;
+    gap: 3.75rem;
+  }
+}
+
+.w20261229-03-hero-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.w20261229-03-catalog-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding-bottom: 0.7rem;
+  border-bottom: 1px solid rgba(201, 164, 92, 0.32);
+}
+
+.w20261229-03-catalog-badge {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  color: #d9b672;
+}
+
+.w20261229-03-angle-readout {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  color: #9edde2;
+}
+
+.w20261229-03-title {
+  margin: 0;
+  font-size: clamp(2rem, 4.4vw, 3.45rem);
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: 0.03em;
+  color: #faf5ea;
+}
+
+.w20261229-03-subtitle {
+  margin: 0;
+  font-size: clamp(0.98rem, 1.5vw, 1.14rem);
+  line-height: 1.72;
+  color: #d5c7ab;
+}
+
+.w20261229-03-spectrum-bar {
+  height: 2px;
+  width: 100%;
+  background: linear-gradient(
+    90deg,
+    #5ce1e6 0%,
+    #f5b942 36%,
+    #e85478 68%,
+    rgba(201, 164, 92, 0.15) 100%
+  );
+}
+
+.w20261229-03-excerpt {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.9;
+  color: #e6dfd0;
+}
+
+.w20261229-03-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+  color: #b4a78f;
+  padding-top: 0.55rem;
+  border-top: 1px solid rgba(201, 164, 92, 0.2);
+}
+
+/* Beveled Glass Vitrine */
+.w20261229-03-hero-vitrine {
+  margin: 0;
+}
+
+.w20261229-03-glass-case {
+  position: relative;
+  padding: 0.75rem;
+  background: linear-gradient(145deg, #2d2318 0%, #19140f 100%);
+  border: 1px solid rgba(201, 164, 92, 0.45);
+  box-shadow:
+    0 24px 56px rgba(0, 0, 0, 0.58),
+    inset 0 0 0 1px rgba(255, 245, 224, 0.08);
+  overflow: hidden;
+}
+
+.w20261229-03-hero-img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  display: block;
+}
+
+/* Brass 10x Loupe Reticle */
+.w20261229-03-loupe-ring {
+  position: absolute;
+  left: var(--lx, 55%);
+  top: var(--ly, 52%);
+  width: 96px;
+  height: 96px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 1.5px solid rgba(226, 189, 114, 0.78);
+  box-shadow:
+    0 0 0 1px rgba(92, 225, 230, 0.35),
+    0 0 22px rgba(245, 185, 66, 0.22),
+    inset 0 0 18px rgba(255, 248, 225, 0.14);
+  pointer-events: none;
+  transition: left 0.18s ease-out, top 0.18s ease-out;
+}
+
+.w20261229-03-loupe-cross {
+  position: absolute;
+  inset: 16px;
+  border-radius: 50%;
+  border: 1px dashed rgba(245, 220, 166, 0.42);
+}
+
+.w20261229-03-dust-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.w20261229-03-mote {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.52;
+  filter: blur(0.4px);
+}
+
+.w20261229-03-figcaption {
+  margin-top: 0.9rem;
+  font-size: 0.82rem;
+  line-height: 1.68;
+  color: #bfb39b;
+  padding-left: 0.75rem;
+  border-left: 2px solid #c9a45c;
+}
+
+/* --- REFRACTION BAND --- */
+.w20261229-03-refraction-band {
+  position: relative;
+  z-index: 2;
+  padding: 2.5rem 1.25rem;
+  background-color: rgba(16, 22, 18, 0.86);
+  border-top: 1px solid rgba(201, 164, 92, 0.25);
+  border-bottom: 1px solid rgba(201, 164, 92, 0.25);
+}
+
+.w20261229-03-refraction-inner {
+  max-width: 52rem;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.w20261229-03-refracted-quote {
+  margin: 0;
+  font-size: clamp(1.15rem, 2.3vw, 1.55rem);
+  line-height: 1.72;
+  color: #fbf6eb;
+  font-weight: 500;
+}
+
+.w20261229-03-refraction-hint {
+  display: inline-block;
+  margin-top: 0.9rem;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  color: #a9b8ad;
+}
+
+/* --- SPECIMEN DRAWER CABINET --- */
+.w20261229-03-cabinet {
+  position: relative;
+  z-index: 2;
+  padding: 4rem 1.25rem 5.5rem;
+}
+
+@media (min-width: 960px) {
+  .w20261229-03-cabinet {
+    padding: 5rem 2.5rem 6rem;
+  }
+}
+
+.w20261229-03-cabinet-inner {
+  max-width: 62rem;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2.75rem;
+}
+
+/* Individual Walnut Specimen Tray */
+.w20261229-03-specimen-box {
+  background: linear-gradient(180deg, #271e16 0%, #1e1711 100%);
+  border: 1px solid rgba(201, 164, 92, 0.34);
+  padding: 0.9rem;
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.42);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+@media (min-width: 760px) {
+  .w20261229-03-specimen-box {
+    padding: 1.2rem;
+  }
+}
+
+.w20261229-03-specimen-box.is-focused {
+  border-color: #e6be6c;
+  box-shadow:
+    0 22px 52px rgba(0, 0, 0, 0.52),
+    0 0 0 1px rgba(92, 225, 230, 0.38),
+    0 0 32px rgba(245, 185, 66, 0.18);
+}
+
+.w20261229-03-tray-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.2rem 0.4rem 0.85rem;
+}
+
+.w20261229-03-tray-id {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  letter-spacing: 0.14em;
+}
+
+.w20261229-03-sp-code {
+  padding: 0.15rem 0.5rem;
+  background-color: rgba(201, 164, 92, 0.16);
+  border: 1px solid rgba(201, 164, 92, 0.45);
+  color: #edd08c;
+  font-weight: 500;
+}
+
+.w20261229-03-sp-year {
+  color: #c5b89e;
+}
+
+.w20261229-03-pin-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.32rem 0.78rem;
+  border: 1px solid rgba(201, 164, 92, 0.42);
+  background-color: rgba(20, 26, 21, 0.75);
+  color: #e9d4a6;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.w20261229-03-pin-btn:hover {
+  background-color: rgba(201, 164, 92, 0.18);
+  border-color: #e6be6c;
+}
+
+.w20261229-03-brass-pin {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #fff2c6 0%, #c9a45c 65%, #755825 100%);
+  flex-shrink: 0;
+}
+
+/* Archival Ivory Specimen Mat inside the Walnut Box */
+.w20261229-03-specimen-mat {
+  position: relative;
+  background-color: #f4eee1;
+  color: #1c1a16;
+  border: 1px solid #d7cbb4;
+  padding: 1.65rem 1.35rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+@media (min-width: 820px) {
+  .w20261229-03-specimen-mat {
+    padding: 2.35rem 2.5rem;
+    grid-template-columns: 176px minmax(0, 1fr);
+    gap: 2.5rem;
+  }
+}
+
+.w20261229-03-specimen-box.is-focused .w20261229-03-specimen-mat {
+  background:
+    linear-gradient(
+      132deg,
+      rgba(92, 225, 230, 0.08) 0%,
+      rgba(245, 185, 66, 0.09) 50%,
+      rgba(232, 84, 120, 0.07) 100%
+    ),
+    #f7f2e7;
+}
+
+.w20261229-03-plate-cell {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px dashed #c8bca4;
+  color: #2f3b33;
+}
+
+@media (min-width: 820px) {
+  .w20261229-03-plate-cell {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding-bottom: 0;
+    padding-right: 1.5rem;
+    border-bottom: none;
+    border-right: 1px dashed #c8bca4;
+  }
+}
+
+.w20261229-03-wing-svg {
+  width: 96px;
+  height: auto;
+  flex-shrink: 0;
+  color: #2b382f;
+}
+
+@media (min-width: 820px) {
+  .w20261229-03-wing-svg {
+    width: 122px;
+  }
+}
+
+.w20261229-03-plate-label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.w20261229-03-plate-name {
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: #3d382f;
+  letter-spacing: 0.04em;
+}
+
+.w20261229-03-scale-rule {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-sans);
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  color: #6b6254;
+}
+
+.w20261229-03-scale-rule::before {
+  content: '';
+  display: inline-block;
+  width: 28px;
+  height: 4px;
+  border-bottom: 1px solid #6b6254;
+  border-left: 1px solid #6b6254;
+  border-right: 1px solid #6b6254;
+}
+
+.w20261229-03-prose {
+  color: #1c1a16;
+  max-width: 40rem;
+}
+
+.w20261229-03-prose p {
+  margin: 0;
+  color: #1c1a16;
+}
+
+.w20261229-03-dropcap {
+  text-indent: 0 !important;
+}
+
+.w20261229-03-dropcap::first-letter {
+  float: left;
+  font-size: 3.1em;
+  line-height: 0.92;
+  padding: 0.06em 0.16em 0 0;
+  color: #1f4033;
+  font-weight: 700;
+}
+
+.w20261229-03-footnotes {
+  padding: 2.5rem 1.25rem 3.5rem;
+  background-color: #121713;
+  border-top: 1px solid rgba(201, 164, 92, 0.2);
+}
+
+.w20261229-03-footnotes-inner {
+  max-width: 58rem;
+  margin: 0 auto;
+  font-size: 0.85rem;
+  line-height: 1.85;
+  color: #c2b69f;
+}
+
+.w20261229-03 .kit-armed.w20261229-03-reveal {
+  opacity: 0.92;
+  transform: translateY(12px);
+  transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.w20261229-03 .kit-armed.w20261229-03-reveal.kit-in {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .w20261229-03-prism-beam,
+  .w20261229-03-loupe-ring,
+  .w20261229-03-specimen-box {
+    transition: none !important;
+  }
+}

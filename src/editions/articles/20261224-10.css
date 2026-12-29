@@ -1,0 +1,414 @@
+/* =========================================================
+   20261224-10 · 维斯拉瓦·辛波丝卡《关于十二月二十四日的一颗洋葱与两张发票》
+   Sunlit Kitchen Countertop · Concentric Peeling Onion & Two Thermal Receipts
+   ========================================================= */
+
+.w20261224-10 {
+  --kit-paper: #faf7f0;
+  --kit-stone: #ece8de;
+  --kit-ink: #22201d;
+  --kit-ink-soft: #57524a;
+  --kit-muted: #7c766c;
+  --onion-copper: #b95e2b;
+  --onion-amber: #db9a58;
+  --onion-cream: #f4e6cf;
+  --greens: #356743;
+  --receipt-fresh: #fcfcfa;
+  --receipt-old: #f1efea;
+  --peel: 0;
+  --fade-thermal: 0;
+
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  overflow-x: clip;
+  background-color: var(--kit-paper);
+  color: var(--kit-ink);
+  font-family: var(--font-serif);
+}
+
+/* ==================== HERO: AIRY WATERCOLOR STILL-LIFE SPREAD ==================== */
+.w20261224-10 .w10-hero {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: clamp(5.3rem, 8.5vh, 6.6rem) clamp(1.2rem, 4vw, 3.25rem) clamp(2.5rem, 5vw, 4rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+  gap: clamp(1.75rem, 4.5vw, 4.25rem);
+  align-items: center;
+}
+
+.w20261224-10 .w10-hero-copy {
+  padding-left: clamp(0.85rem, 2vw, 1.5rem);
+  border-left: 2px solid var(--onion-copper);
+}
+
+.w20261224-10 .w10-kicker {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  color: var(--onion-copper);
+  margin-bottom: 1.25rem;
+}
+
+.w20261224-10 .w10-title {
+  margin: 0;
+  font-size: clamp(1.72rem, 3.05vw, 2.58rem);
+  line-height: 1.32;
+  font-weight: 600;
+  color: var(--kit-ink);
+  letter-spacing: 0.02em;
+  text-wrap: balance;
+}
+
+.w20261224-10 .w10-subtitle {
+  margin: 1.1rem 0 0;
+  font-size: clamp(0.98rem, 1.3vw, 1.12rem);
+  line-height: 1.75;
+  color: var(--kit-ink-soft);
+}
+
+.w20261224-10 .w10-meta {
+  margin-top: 1.65rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(185, 94, 43, 0.22);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 1.4rem;
+  font-size: 0.84rem;
+  color: var(--kit-muted);
+}
+
+.w20261224-10 .w10-still-life {
+  margin: 0;
+}
+
+.w20261224-10 .w10-plate-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 2px;
+  box-shadow: 0 18px 42px rgba(96, 62, 34, 0.09);
+}
+
+.w20261224-10 .w10-plate-cap {
+  margin-top: 0.85rem;
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.8rem;
+  color: var(--kit-muted);
+}
+
+/* ==================== ACT I: CONCENTRIC PEELING ONION & STANZA 1 ==================== */
+.w20261224-10 .w10-onion-stage {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: clamp(2rem, 4.5vw, 3.75rem) clamp(1.2rem, 4vw, 3.25rem) clamp(3rem, 6vw, 4.75rem);
+  border-top: 1px solid rgba(34, 32, 29, 0.1);
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: center;
+}
+
+.w20261224-10 .w10-onion-widget {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.w20261224-10 .w10-onion-btn {
+  display: block;
+  width: 100%;
+  max-width: 340px;
+  padding: 0.5rem;
+  border-radius: 50%;
+  transition: transform 0.25s ease;
+}
+
+.w20261224-10 .w10-onion-btn:hover {
+  transform: scale(1.02);
+}
+
+.w20261224-10 .w10-onion-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+
+.w20261224-10 .w10-ring {
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
+  transform-origin: 150px 150px;
+}
+
+.w20261224-10 .w10-onion-caption {
+  margin-top: 0.9rem;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  color: var(--onion-copper);
+  text-align: center;
+}
+
+/* Poem typography override (flush left, breathing line spacing) */
+.w20261224-10 .w10-poem {
+  color: var(--kit-ink);
+}
+
+.w20261224-10 .w10-poem p {
+  text-indent: 0;
+  text-align: left;
+  margin: 0 0 0.52em;
+  color: var(--kit-ink);
+  line-height: 2.02;
+}
+
+.w20261224-10 .w10-poem p.w10-stanza-end {
+  margin-bottom: 0;
+}
+
+.w20261224-10 .w10-stanza-label {
+  display: block;
+  margin-bottom: 1rem;
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  color: var(--onion-copper);
+}
+
+/* ==================== ACT II: KITCHEN COUNTERTOP & TWO THERMAL RECEIPTS ==================== */
+.w20261224-10 .w10-countertop {
+  position: relative;
+  padding: clamp(3rem, 6vw, 5rem) clamp(1.1rem, 4vw, 3.25rem);
+  background-color: var(--kit-stone);
+  background-image:
+    radial-gradient(rgba(34, 32, 29, 0.05) 1px, transparent 0),
+    radial-gradient(rgba(185, 94, 43, 0.04) 1px, transparent 0);
+  background-size: 24px 24px, 37px 37px;
+  background-position: 0 0, 11px 14px;
+  border-top: 1px solid rgba(34, 32, 29, 0.1);
+  border-bottom: 1px solid rgba(34, 32, 29, 0.1);
+}
+
+.w20261224-10 .w10-receipts-wrap {
+  max-width: 1060px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.75rem, 4.5vw, 4rem);
+  align-items: start;
+}
+
+/* Serrated thermal paper receipt card */
+.w20261224-10 .w10-receipt {
+  position: relative;
+  padding: 2rem clamp(1.3rem, 3vw, 2.2rem) 2.2rem;
+  box-shadow:
+    0 18px 36px rgba(34, 32, 29, 0.1),
+    0 2px 6px rgba(34, 32, 29, 0.06);
+}
+
+.w20261224-10 .w10-receipt::before,
+.w20261224-10 .w10-receipt::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 8px;
+  pointer-events: none;
+}
+
+.w20261224-10 .w10-receipt-faded {
+  background-color: var(--receipt-old);
+  transform: rotate(-0.8deg);
+}
+
+.w20261224-10 .w10-receipt-faded::before {
+  top: -8px;
+  background:
+    linear-gradient(135deg, transparent 50%, var(--receipt-old) 50%) 0 0 / 14px 8px repeat-x,
+    linear-gradient(225deg, transparent 50%, var(--receipt-old) 50%) 0 0 / 14px 8px repeat-x;
+}
+
+.w20261224-10 .w10-receipt-faded::after {
+  bottom: -8px;
+  background:
+    linear-gradient(45deg, transparent 50%, var(--receipt-old) 50%) 0 0 / 14px 8px repeat-x,
+    linear-gradient(315deg, transparent 50%, var(--receipt-old) 50%) 0 0 / 14px 8px repeat-x;
+}
+
+.w20261224-10 .w10-receipt-fresh {
+  background-color: var(--receipt-fresh);
+  margin-top: clamp(0rem, 3.5vw, 3rem);
+  transform: rotate(0.9deg);
+}
+
+.w20261224-10 .w10-receipt-fresh::before {
+  top: -8px;
+  background:
+    linear-gradient(135deg, transparent 50%, var(--receipt-fresh) 50%) 0 0 / 14px 8px repeat-x,
+    linear-gradient(225deg, transparent 50%, var(--receipt-fresh) 50%) 0 0 / 14px 8px repeat-x;
+}
+
+.w20261224-10 .w10-receipt-fresh::after {
+  bottom: -8px;
+  background:
+    linear-gradient(45deg, transparent 50%, var(--receipt-fresh) 50%) 0 0 / 14px 8px repeat-x,
+    linear-gradient(315deg, transparent 50%, var(--receipt-fresh) 50%) 0 0 / 14px 8px repeat-x;
+}
+
+.w20261224-10 .w10-receipt-head {
+  padding-bottom: 0.9rem;
+  margin-bottom: 1.35rem;
+  border-bottom: 1.5px dashed rgba(34, 32, 29, 0.25);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.72rem;
+  line-height: 1.6;
+  color: var(--kit-ink-soft);
+}
+
+.w20261224-10 .w10-receipt-faded .w10-receipt-head {
+  opacity: calc(0.85 - var(--fade-thermal) * 0.45);
+}
+
+.w20261224-10 .w10-receipt-title {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--kit-ink);
+}
+
+.w20261224-10 .w10-decimal-ghost {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 1.45rem;
+  padding-top: 0.9rem;
+  border-top: 1.5px dashed rgba(34, 32, 29, 0.2);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.72rem;
+  color: var(--kit-muted);
+}
+
+.w20261224-10 .w10-decimal-dot {
+  font-size: 2.2rem;
+  line-height: 0.6;
+  color: rgba(34, 32, 29, 0.45);
+  filter: blur(0.6px);
+}
+
+/* Itemized thermal receipt rows for Receipt 2 */
+.w20261224-10 .w10-receipt-items {
+  margin-top: 0.65rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.w20261224-10 .w10-receipt-row {
+  display: flex;
+  justify-content: space-between;
+}
+
+.w20261224-10 .w10-receipt-total {
+  margin-top: 1.45rem;
+  padding-top: 0.85rem;
+  border-top: 1.5px dashed rgba(34, 32, 29, 0.35);
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-weight: 700;
+  color: var(--kit-ink);
+}
+
+.w20261224-10 .w10-receipt-sum {
+  font-size: 1.15rem;
+  color: var(--greens);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==================== ACT III: FINAL STANZA & EXHALE ==================== */
+.w20261224-10 .w10-finale {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: clamp(3.5rem, 7vw, 5.5rem) clamp(1.25rem, 4vw, 2.5rem) clamp(4rem, 7vw, 6rem);
+}
+
+.w20261224-10 .w10-finale-frame {
+  position: relative;
+  padding-left: clamp(1rem, 3vw, 2.25rem);
+  border-left: 2px solid var(--greens);
+}
+
+.w20261224-10 .w10-teardrops {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-bottom: 1.35rem;
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  color: var(--greens);
+}
+
+.w20261224-10 .w10-drop-svg {
+  width: 28px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.w20261224-10 .w10-end-note {
+  margin-top: 2.5rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid rgba(53, 103, 67, 0.25);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 1.25rem;
+  font-size: 0.82rem;
+  color: var(--kit-muted);
+}
+
+/* ==================== RESPONSIVE (MOBILE <= 820px) ==================== */
+@media (max-width: 820px) {
+  .w20261224-10 .w10-hero,
+  .w20261224-10 .w10-onion-stage,
+  .w20261224-10 .w10-receipts-wrap {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .w20261224-10 .w10-onion-btn {
+    max-width: 250px;
+  }
+
+  .w20261224-10 .w10-receipt-faded,
+  .w20261224-10 .w10-receipt-fresh {
+    transform: none;
+    margin-top: 0;
+  }
+}
+
+.w20261224-10 .kit-armed.w10-cue {
+  opacity: 0.92;
+  transform: translateY(10px);
+  transition: opacity 0.55s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.w20261224-10 .kit-armed.w10-cue.kit-in {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .w20261224-10 .w10-ring,
+  .w20261224-10 .w10-onion-btn {
+    transition: none !important;
+  }
+}

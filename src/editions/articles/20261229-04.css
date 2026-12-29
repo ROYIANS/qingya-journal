@@ -1,0 +1,630 @@
+/* =========================================================
+   20261229-04 · 迟子建《零下三十五度，冻梨、红松烟与年根的铁皮炉》
+   -35°C Glacial Indigo Frost × Red-Pine Iron Stove Hearth
+   ========================================================= */
+
+.w20261229-04 {
+  width: 100%;
+  min-height: 100vh;
+  overflow-x: clip;
+  background-color: #0b1623;
+  color: #edf4f9;
+  --ink-primary: #edf4f9;
+  --ink-secondary: #b9cde0;
+  --ink-muted: #849fb8;
+  --accent: #e06d38;
+  font-family: var(--font-serif);
+}
+
+/* --- HERO: FROSTED WOODEN CABIN WINDOW --- */
+.w20261229-04-hero {
+  position: relative;
+  padding: 5.75rem 1.25rem 3.75rem;
+  background:
+    radial-gradient(ellipse at 78% 68%, rgba(224, 109, 56, 0.16), transparent 46%),
+    radial-gradient(ellipse at 22% 20%, rgba(145, 196, 236, 0.16), transparent 52%),
+    linear-gradient(180deg, #132233 0%, #0d1927 100%);
+  border-bottom: 1px solid rgba(169, 211, 240, 0.2);
+}
+
+@media (min-width: 960px) {
+  .w20261229-04-hero {
+    padding: 6.5rem 3rem 4.75rem;
+  }
+}
+
+.w20261229-04-hero-inner {
+  max-width: 72rem;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+.w20261229-04-hero-head {
+  max-width: 52rem;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.w20261229-04-kicker {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+  letter-spacing: 0.14em;
+  color: #b7d3e9;
+  margin-bottom: 1.25rem;
+}
+
+.w20261229-04-temp-pill {
+  padding: 0.2rem 0.65rem;
+  background-color: rgba(168, 216, 248, 0.16);
+  border: 1px solid rgba(186, 226, 252, 0.45);
+  color: #e4f4ff;
+  font-weight: 500;
+}
+
+.w20261229-04-title {
+  margin: 0 auto;
+  max-width: 44rem;
+  font-size: clamp(1.85rem, 4vw, 3.05rem);
+  font-weight: 700;
+  line-height: 1.22;
+  letter-spacing: 0.03em;
+  color: #f6fbff;
+  text-wrap: balance;
+}
+
+.w20261229-04-subtitle {
+  margin: 1.1rem auto 0;
+  max-width: 40rem;
+  font-size: clamp(0.96rem, 1.5vw, 1.12rem);
+  line-height: 1.72;
+  color: #c2d7e8;
+}
+
+.w20261229-04-byline {
+  margin-top: 1.35rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.55rem;
+  font-size: 0.82rem;
+  color: #96b3ca;
+}
+
+/* Four-pane Timber Window Frame */
+.w20261229-04-window-frame {
+  margin: 0;
+  background: linear-gradient(180deg, #3a2719 0%, #271a11 100%);
+  padding: 0.85rem;
+  border: 1px solid rgba(201, 148, 100, 0.34);
+  box-shadow:
+    0 28px 60px rgba(0, 0, 0, 0.55),
+    inset 0 0 0 2px rgba(21, 13, 8, 0.7);
+}
+
+@media (min-width: 760px) {
+  .w20261229-04-window-frame {
+    padding: 1.15rem;
+  }
+}
+
+.w20261229-04-window-sash {
+  position: relative;
+  overflow: hidden;
+  border: 4px solid #2b1c12;
+  background-color: #132233;
+}
+
+.w20261229-04-window-img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
+}
+
+.w20261229-04-mullion-v,
+.w20261229-04-mullion-h {
+  position: absolute;
+  pointer-events: none;
+  z-index: 3;
+  background-color: rgba(46, 30, 19, 0.78);
+  box-shadow: 0 0 8px rgba(0, 0, 0, 0.45);
+}
+
+.w20261229-04-mullion-v {
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 8px;
+  transform: translateX(-50%);
+}
+
+.w20261229-04-mullion-h {
+  left: 0;
+  right: 0;
+  top: 48%;
+  height: 8px;
+  transform: translateY(-50%);
+}
+
+.w20261229-04-frost-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.w20261229-04-sill-bar {
+  margin-top: 0.85rem;
+  padding: 0.55rem 0.25rem 0.1rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.w20261229-04-wipe-hint {
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+  letter-spacing: 0.08em;
+  color: #dfcaa9;
+}
+
+.w20261229-04-sill-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.w20261229-04-sill-btn {
+  padding: 0.34rem 0.9rem;
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  letter-spacing: 0.12em;
+  color: #fff3e4;
+  background-color: rgba(224, 109, 56, 0.25);
+  border: 1px solid rgba(224, 109, 56, 0.62);
+  transition: background-color 0.2s ease;
+}
+
+.w20261229-04-sill-btn:hover {
+  background-color: rgba(224, 109, 56, 0.42);
+}
+
+.w20261229-04-figcaption {
+  margin-top: 0.75rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid rgba(223, 202, 169, 0.16);
+  font-size: 0.8rem;
+  line-height: 1.65;
+  color: #c8b8a2;
+}
+
+/* --- BODY & FREEZING PROGRESSION --- */
+.w20261229-04-body-wrap {
+  position: relative;
+  padding: 4.5rem 1.25rem 5.5rem;
+  background:
+    radial-gradient(
+      ellipse at 50% 0%,
+      rgba(164, 214, 248, calc(0.06 + var(--chill, 0) * 0.16)),
+      transparent 58%
+    ),
+    linear-gradient(180deg, #0d1a28 0%, #09131f 55%, #0e141b 100%);
+}
+
+@media (min-width: 960px) {
+  .w20261229-04-body-wrap {
+    padding: 5.5rem 2.5rem 6rem;
+  }
+}
+
+/* Creeping outer margin frost ferns (desktop wide only, never obscuring prose) */
+.w20261229-04-edge-frost {
+  display: none;
+}
+
+@media (min-width: 1200px) {
+  .w20261229-04-edge-frost {
+    display: block;
+    position: fixed;
+    bottom: 0;
+    width: 136px;
+    color: rgba(196, 232, 255, calc(0.16 + var(--chill, 0) * 0.48));
+    pointer-events: none;
+    z-index: 2;
+    opacity: var(--frost-creep, 0.3);
+    transition: opacity 0.2s ease;
+  }
+  .w20261229-04-edge-frost.is-left {
+    left: 0;
+  }
+  .w20261229-04-edge-frost.is-right {
+    right: 0;
+  }
+}
+
+.w20261229-04-fern-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.w20261229-04-fern-svg.is-right {
+  transform: scaleX(-1);
+}
+
+.w20261229-04-layout {
+  position: relative;
+  z-index: 3;
+  max-width: 60rem;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+}
+
+@media (min-width: 960px) {
+  .w20261229-04-layout {
+    grid-template-columns: 112px minmax(0, 1fr);
+    gap: 3.5rem;
+  }
+}
+
+/* Sticky Thermometer Rail (Desktop) */
+.w20261229-04-thermo-rail {
+  display: none;
+}
+
+@media (min-width: 960px) {
+  .w20261229-04-thermo-rail {
+    display: block;
+  }
+}
+
+.w20261229-04-thermo-sticky {
+  position: sticky;
+  top: 6rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1.25rem 0.65rem;
+  background-color: rgba(12, 26, 40, 0.85);
+  border: 1px solid rgba(173, 216, 245, 0.28);
+}
+
+.w20261229-04-thermo-readout {
+  font-family: var(--font-sans);
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: #e4f4ff;
+  margin-bottom: 1rem;
+}
+
+.w20261229-04-thermo-tube {
+  display: flex;
+  align-items: stretch;
+  gap: 0.45rem;
+  height: 220px;
+}
+
+.w20261229-04-thermo-ticks {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  color: #93b5cf;
+  text-align: right;
+}
+
+.w20261229-04-thermo-glass {
+  position: relative;
+  width: 14px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(198, 230, 252, 0.55);
+  background-color: rgba(8, 17, 28, 0.88);
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+}
+
+.w20261229-04-thermo-liquid {
+  width: 100%;
+  background: linear-gradient(180deg, #7ec6f2 0%, #cf5236 100%);
+  transition: height 0.14s linear;
+}
+
+.w20261229-04-thermo-bulb {
+  width: 24px;
+  height: 24px;
+  margin-top: -4px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #f59469 0%, #c84528 70%, #7d2514 100%);
+  border: 1.5px solid rgba(214, 238, 255, 0.5);
+}
+
+.w20261229-04-thermo-status {
+  margin-top: 0.9rem;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  color: #a9cbe4;
+}
+
+/* Mobile Thermal Bar */
+.w20261229-04-mobile-thermo {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 2rem;
+  padding: 0.65rem 0.9rem;
+  background-color: rgba(15, 31, 48, 0.85);
+  border: 1px solid rgba(173, 216, 245, 0.25);
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  color: #cbe3f5;
+}
+
+@media (min-width: 960px) {
+  .w20261229-04-mobile-thermo {
+    display: none;
+  }
+}
+
+.w20261229-04-mobile-label {
+  letter-spacing: 0.1em;
+  white-space: nowrap;
+}
+
+.w20261229-04-mobile-bar {
+  flex: 1;
+  height: 6px;
+  background-color: rgba(255, 255, 255, 0.1);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.w20261229-04-mobile-fill {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #e06d38, #8ccdf7);
+}
+
+.w20261229-04-mobile-val {
+  color: #e6f5ff;
+  font-weight: 500;
+}
+
+/* Main Column */
+.w20261229-04-column {
+  max-width: 41rem;
+}
+
+.w20261229-04-excerpt-card {
+  margin-bottom: 2.8rem;
+  padding: 1.5rem 1.55rem;
+  background-color: rgba(24, 38, 53, 0.72);
+  border-left: 3px solid #e06d38;
+  border-top: 1px solid rgba(173, 216, 245, 0.18);
+  border-right: 1px solid rgba(173, 216, 245, 0.18);
+  border-bottom: 1px solid rgba(173, 216, 245, 0.18);
+}
+
+.w20261229-04-excerpt-card p {
+  margin: 0;
+  font-size: 0.96rem;
+  line-height: 1.92;
+  color: #e5eff7;
+}
+
+.w20261229-04-prose,
+.w20261229-04-prose p {
+  color: #eef5fa;
+}
+
+.w20261229-04-dropcap {
+  text-indent: 0 !important;
+}
+
+.w20261229-04-dropcap::first-letter {
+  float: left;
+  font-size: 3.2em;
+  line-height: 0.92;
+  padding: 0.08em 0.16em 0 0;
+  color: #8ccdf7;
+  font-weight: 700;
+}
+
+/* Frozen Oil-Paper Logging Tally (P3) */
+.w20261229-04-tally-sheet {
+  margin: 2.85rem 0;
+  padding: 1.75rem 1.45rem;
+  background-color: #ebe2cf;
+  color: #1f1b16;
+  border: 1px solid #cbbda3;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.38);
+}
+
+@media (min-width: 640px) {
+  .w20261229-04-tally-sheet {
+    padding: 2.2rem 2.35rem;
+  }
+}
+
+.w20261229-04-tally-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 1.4rem;
+  padding-bottom: 1rem;
+  border-bottom: 1.5px solid #96876f;
+}
+
+.w20261229-04-tally-tag {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  letter-spacing: 0.16em;
+  color: #5d513e;
+  margin-bottom: 0.45rem;
+}
+
+.w20261229-04-tally-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+  color: #2f281f;
+}
+
+.w20261229-04-blue-seal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.9rem;
+  height: 2.9rem;
+  border: 2px solid #20426b;
+  color: #20426b;
+  font-size: 0.76rem;
+  line-height: 1.25;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-align: center;
+  transform: rotate(-7deg);
+  flex-shrink: 0;
+}
+
+.w20261229-04-tally-prose,
+.w20261229-04-tally-prose p {
+  color: #1f1b16;
+  margin-bottom: 0;
+}
+
+/* Interactive Frozen Pear Ice-Shell Stage */
+.w20261229-04-pear-stage {
+  margin: 2.6rem 0;
+  padding: 1.65rem 1.25rem;
+  background: radial-gradient(ellipse at 50% 45%, rgba(145, 206, 245, 0.14), rgba(13, 25, 39, 0.85));
+  border: 1px solid rgba(169, 214, 244, 0.28);
+  display: flex;
+  justify-content: center;
+  transition: border-color 0.3s ease, background 0.3s ease;
+}
+
+.w20261229-04-pear-stage.is-cracked {
+  background: radial-gradient(ellipse at 50% 45%, rgba(232, 152, 68, 0.22), rgba(24, 21, 18, 0.9));
+  border-color: rgba(232, 152, 68, 0.55);
+}
+
+.w20261229-04-pear-btn {
+  width: 100%;
+  max-width: 340px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.5rem;
+}
+
+.w20261229-04-pear-svg {
+  width: 200px;
+  height: auto;
+  display: block;
+}
+
+.w20261229-04-pear-cue {
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  line-height: 1.6;
+  text-align: center;
+  color: #d6ecfc;
+}
+
+.w20261229-04-pear-stage.is-cracked .w20261229-04-pear-cue {
+  color: #fbd49e;
+}
+
+/* Hearth Closing Box (P7) */
+.w20261229-04-hearth-box {
+  margin-top: 3rem;
+  padding: 2rem 1.5rem;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(224, 109, 56, 0.24), transparent 62%),
+    linear-gradient(180deg, #211611 0%, #17100c 100%);
+  border: 1px solid rgba(224, 109, 56, 0.42);
+}
+
+@media (min-width: 640px) {
+  .w20261229-04-hearth-box {
+    padding: 2.4rem 2.5rem;
+  }
+}
+
+.w20261229-04-hearth-header {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 1.35rem;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  letter-spacing: 0.16em;
+  color: #f0a477;
+}
+
+.w20261229-04-hearth-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background-color: #e66a32;
+  box-shadow: 0 0 12px rgba(230, 106, 50, 0.85);
+}
+
+.w20261229-04-hearth-prose,
+.w20261229-04-hearth-prose p {
+  color: #f5ebe0;
+  margin-bottom: 0;
+}
+
+.w20261229-04-footnotes {
+  padding: 2.5rem 1.25rem 3.5rem;
+  background-color: #09131e;
+  border-top: 1px solid rgba(169, 211, 240, 0.16);
+}
+
+.w20261229-04-footnotes-inner {
+  max-width: 41rem;
+  margin: 0 auto;
+  font-size: 0.85rem;
+  line-height: 1.85;
+  color: #b7cde0;
+}
+
+.w20261229-04 .kit-armed.w20261229-04-reveal {
+  opacity: 0.92;
+  transform: translateY(10px);
+  transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.w20261229-04 .kit-armed.w20261229-04-reveal.kit-in {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .w20261229-04-thermo-liquid,
+  .w20261229-04-edge-frost {
+    transition: none !important;
+  }
+}

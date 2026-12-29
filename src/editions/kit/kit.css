@@ -1,0 +1,24 @@
+/* 共享显现动效：仅在客户端挂载后（kit-armed）才进入待显现态 */
+.kit-armed.kit-rise {
+  opacity: 0.14;
+  transform: translateY(20px);
+  transition: opacity 0.85s ease, transform 0.85s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.kit-armed.kit-fade {
+  opacity: 0.18;
+  transition: opacity 1.1s ease;
+}
+.kit-armed.kit-in {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kit-armed,
+  .kit-armed.kit-rise,
+  .kit-armed.kit-fade {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}

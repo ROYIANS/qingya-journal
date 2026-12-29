@@ -5,10 +5,8 @@ import { App } from './App';
 import './styles/tokens.css';
 import './styles/editorial.css';
 import './styles/editions.css';
-import './styles/editions-archive.css';
-import './styles/editions-interactive.css';
 import './styles/standalone-worlds.css';
-import './styles/standalone-archive.css';
+import './editions/kit/kit.css';
 
 const container = document.getElementById('root');
 

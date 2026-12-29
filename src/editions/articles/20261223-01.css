@@ -1,0 +1,654 @@
+/* =========================================================
+   20261223-01 · 纪晓岚《修桥木工夜见影》
+   清代刻本黄宣 × 寒溪夜影互动版
+   ========================================================= */
+
+.w20261223-01 {
+  --xuan: #f2ece0;
+  --xuan-frost: #f5f1e8;
+  --ink: #1e2124;
+  --ink-soft: #4e4b45;
+  --ink-faint: #847d72;
+  --creek-dark: #10161a;
+  --creek-deep: #0b1014;
+  --creek-ink: #efe8d8;
+  --creek-muted: #b7b0a0;
+  --vermilion: #9e3226;
+  --lantern: #e2a24a;
+  --rule: rgba(30, 33, 36, 0.16);
+  --rule-strong: rgba(30, 33, 36, 0.42);
+
+  position: relative;
+  width: 100%;
+  background-color: var(--xuan);
+  color: var(--ink);
+  font-family: var(--font-serif);
+}
+
+/* ── Hero: Woodblock Title Leaf ── */
+.w20261223-01-hero {
+  position: relative;
+  padding: 5.75rem 1.25rem 3.5rem;
+  background:
+    radial-gradient(ellipse at 18% 12%, rgba(226, 162, 74, 0.09), transparent 52%),
+    linear-gradient(180deg, #ede5d4 0%, var(--xuan) 100%);
+}
+
+@media (min-width: 768px) {
+  .w20261223-01-hero {
+    padding: 6.5rem 2.5rem 4.25rem;
+  }
+}
+
+.w20261223-01-frame {
+  max-width: 70rem;
+  margin: 0 auto;
+  border: 2px solid var(--rule-strong);
+  padding: 5px;
+  background-color: rgba(248, 244, 235, 0.55);
+}
+
+.w20261223-01-frame-inner {
+  border: 1px solid var(--rule);
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 900px) {
+  .w20261223-01-frame-inner {
+    grid-template-columns: 1.42fr 1fr;
+  }
+}
+
+.w20261223-01-plate-wrap {
+  position: relative;
+  padding: 1rem;
+  border-bottom: 1px solid var(--rule);
+  background-color: #e9e0ce;
+}
+
+@media (min-width: 900px) {
+  .w20261223-01-plate-wrap {
+    padding: 1.5rem;
+    border-bottom: 0;
+    border-right: 1px solid var(--rule);
+  }
+}
+
+.w20261223-01-plate-figure {
+  margin: 0;
+  position: relative;
+}
+
+.w20261223-01-plate-stage {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(30, 33, 36, 0.24);
+  background-color: #202528;
+}
+
+.w20261223-01-plate-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: contrast(1.03) saturate(0.92);
+}
+
+/* Interactive lantern & water shadow veil layered softly over the creek painting */
+.w20261223-01-plate-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  transition: opacity 0.4s ease;
+}
+
+.w20261223-01-plate-shadow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+}
+
+.w20261223-01-plate-cap {
+  margin-top: 0.8rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem 1rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  color: var(--ink-soft);
+}
+
+.w20261223-01-plate-hint {
+  font-size: 0.72rem;
+  color: var(--ink-faint);
+  letter-spacing: 0.06em;
+}
+
+/* Woodblock title leaf (short vertical columns on desktop, clean horizontal on mobile) */
+.w20261223-01-title-leaf {
+  position: relative;
+  padding: 2rem 1.5rem 1.85rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.5rem;
+  background-image: repeating-linear-gradient(
+    to left,
+    transparent,
+    transparent calc(100% - 1px),
+    rgba(30, 33, 36, 0.06) 100%
+  );
+}
+
+@media (min-width: 900px) {
+  .w20261223-01-title-leaf {
+    padding: 2.5rem 2.25rem;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+.w20261223-01-vertical-block {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+@media (min-width: 900px) {
+  .w20261223-01-vertical-block {
+    flex-direction: row-reverse;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 1.85rem;
+    min-height: 22rem;
+  }
+}
+
+.w20261223-01-col-title {
+  margin: 0;
+  font-size: clamp(2rem, 6vw, 2.75rem);
+  font-weight: 600;
+  line-height: 1.24;
+  letter-spacing: 0.14em;
+  color: var(--ink);
+}
+
+@media (min-width: 900px) {
+  .w20261223-01-col-title {
+    writing-mode: vertical-rl;
+    text-orientation: upright;
+    font-size: 2.55rem;
+    letter-spacing: 0.22em;
+    padding-left: 1.35rem;
+    border-left: 1px solid var(--rule);
+  }
+}
+
+.w20261223-01-col-sub {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.8;
+  letter-spacing: 0.12em;
+  color: var(--ink-soft);
+}
+
+@media (min-width: 900px) {
+  .w20261223-01-col-sub {
+    writing-mode: vertical-rl;
+    text-orientation: upright;
+    font-size: 0.98rem;
+    letter-spacing: 0.2em;
+    padding-top: 1.5rem;
+    padding-left: 1.15rem;
+    border-left: 1px solid var(--rule);
+  }
+}
+
+.w20261223-01-col-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1.1rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  color: var(--ink-faint);
+}
+
+@media (min-width: 900px) {
+  .w20261223-01-col-meta {
+    writing-mode: vertical-rl;
+    flex-wrap: nowrap;
+    align-items: flex-start;
+    gap: 0.9rem;
+    padding-top: 2.5rem;
+    font-size: 0.82rem;
+    letter-spacing: 0.18em;
+  }
+}
+
+.w20261223-01-seal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid var(--vermilion);
+  color: var(--vermilion);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  padding: 0.22rem 0.48rem;
+  line-height: 1.2;
+  background-color: rgba(158, 50, 38, 0.04);
+}
+
+@media (min-width: 900px) {
+  .w20261223-01-seal {
+    writing-mode: vertical-rl;
+    padding: 0.45rem 0.24rem;
+    letter-spacing: 0.2em;
+  }
+}
+
+.w20261223-01-leaf-footer {
+  width: 100%;
+  padding-top: 1rem;
+  border-top: 1px solid var(--rule);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.76rem;
+  letter-spacing: 0.12em;
+  color: var(--ink-soft);
+}
+
+/* ── Woodblock Reading Body + Plumb-line Spine (版心墨绳) ── */
+.w20261223-01-sheet {
+  position: relative;
+  max-width: 58rem;
+  margin: 0 auto;
+  padding: 3.25rem 1.25rem 4rem;
+}
+
+@media (min-width: 900px) {
+  .w20261223-01-sheet {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 5.5rem;
+    gap: 3rem;
+    padding: 4.25rem 2.5rem 4.75rem;
+  }
+}
+
+.w20261223-01-prose-col {
+  max-width: 39rem;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.w20261223-01-prose-col.book-prose {
+  color: var(--ink);
+}
+
+.w20261223-01-prose-col.book-prose p {
+  margin-bottom: 1.85em;
+}
+
+.w20261223-01-prose-col.book-prose p.w20261223-01-lead {
+  text-indent: 0;
+}
+
+.w20261223-01-dropcap {
+  float: left;
+  font-size: 2.95em;
+  line-height: 0.96;
+  padding: 0.1em 0.16em 0.08em;
+  margin: 0.08em 0.24em 0 0;
+  border: 1.5px solid var(--vermilion);
+  color: var(--vermilion);
+  background-color: rgba(158, 50, 38, 0.05);
+  font-weight: 600;
+}
+
+/* Woodblock right spine (版心 + 黑鱼尾 + 墨斗准绳) */
+.w20261223-01-spine {
+  display: none;
+}
+
+@media (min-width: 900px) {
+  .w20261223-01-spine {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border-left: 1px solid var(--rule);
+    border-right: 1px solid var(--rule);
+    padding: 0.75rem 0.4rem;
+    position: relative;
+  }
+}
+
+.w20261223-01-spine-sticky {
+  position: sticky;
+  top: 5.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.85rem;
+  width: 100%;
+}
+
+.w20261223-01-spine-title {
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  font-size: 0.76rem;
+  letter-spacing: 0.28em;
+  color: var(--ink-soft);
+}
+
+.w20261223-01-plumb-track {
+  position: relative;
+  width: 2px;
+  height: 11rem;
+  background-color: rgba(30, 33, 36, 0.14);
+}
+
+.w20261223-01-plumb-line {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 2px;
+  background-color: var(--ink);
+  transform-origin: top center;
+}
+
+.w20261223-01-plumb-bob {
+  position: absolute;
+  left: 50%;
+  width: 10px;
+  height: 14px;
+  margin-left: -5px;
+  transition: transform 0.12s linear;
+}
+
+.w20261223-01-spine-num {
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  color: var(--vermilion);
+}
+
+/* ── Full-Bleed Black Creek Night Band (东侧第二墩 · 夜见水影) ── */
+.w20261223-01-night-band {
+  position: relative;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(226, 162, 74, 0.08), transparent 55%),
+    linear-gradient(180deg, #131a1f 0%, var(--creek-dark) 35%, var(--creek-deep) 100%);
+  color: var(--creek-ink);
+  padding: 4.25rem 1.25rem 4.75rem;
+  border-top: 2px solid #2b3339;
+  border-bottom: 2px solid #2b3339;
+}
+
+@media (min-width: 768px) {
+  .w20261223-01-night-band {
+    padding: 5.25rem 2.5rem 5.5rem;
+  }
+}
+
+.w20261223-01-night-inner {
+  max-width: 58rem;
+  margin: 0 auto;
+}
+
+.w20261223-01-diorama-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid rgba(239, 232, 216, 0.14);
+}
+
+.w20261223-01-diorama-kicker {
+  font-size: 0.76rem;
+  letter-spacing: 0.24em;
+  color: var(--lantern);
+  margin-bottom: 0.3rem;
+}
+
+.w20261223-01-diorama-title {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  color: var(--creek-ink);
+}
+
+.w20261223-01-inspect-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.55rem 1.05rem;
+  border: 1px solid rgba(226, 162, 74, 0.55);
+  color: #f6dcb0;
+  background-color: rgba(226, 162, 74, 0.08);
+  font-size: 0.82rem;
+  letter-spacing: 0.12em;
+  border-radius: 2px;
+  transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
+}
+
+.w20261223-01-inspect-btn:hover {
+  background-color: rgba(226, 162, 74, 0.18);
+  border-color: var(--lantern);
+}
+
+.w20261223-01-inspect-btn[aria-pressed='true'] {
+  background-color: rgba(226, 162, 74, 0.22);
+  border-color: #f3c478;
+  color: #fff3da;
+}
+
+.w20261223-01-inspect-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background-color: var(--lantern);
+  box-shadow: 0 0 8px var(--lantern);
+}
+
+/* Interactive Pier & Ink-Line Shadow Stage */
+.w20261223-01-pier-stage {
+  position: relative;
+  width: 100%;
+  border: 1px solid rgba(239, 232, 216, 0.14);
+  background: linear-gradient(180deg, #162027 0%, #0e151b 52%, #080d11 100%);
+  overflow: hidden;
+  margin-bottom: 2.75rem;
+  cursor: crosshair;
+}
+
+.w20261223-01-pier-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-height: 230px;
+}
+
+.w20261223-01-pier-caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.25rem;
+  padding: 0.75rem 1rem;
+  background-color: rgba(8, 12, 16, 0.78);
+  border-top: 1px solid rgba(239, 232, 216, 0.1);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  color: var(--creek-muted);
+}
+
+.w20261223-01-pier-status {
+  color: #e9cfa0;
+}
+
+.w20261223-01-night-prose {
+  max-width: 39rem;
+  margin: 0 auto;
+}
+
+.w20261223-01-night-prose.book-prose {
+  color: var(--creek-ink);
+}
+
+.w20261223-01-night-prose.book-prose p {
+  margin-bottom: 0;
+  color: var(--creek-ink);
+}
+
+/* Animated ink-ooze drop & lantern spark */
+@keyframes w20261223-01-ooze {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.95;
+  }
+  85% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(58px);
+    opacity: 0;
+  }
+}
+
+@keyframes w20261223-01-ripple {
+  0% {
+    transform: scale(0.45);
+    opacity: 0.75;
+  }
+  100% {
+    transform: scale(1.7);
+    opacity: 0;
+  }
+}
+
+@keyframes w20261223-01-flicker {
+  0%,
+  100% {
+    opacity: 0.88;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.w20261223-01-ooze-drop {
+  animation: w20261223-01-ooze 3.2s cubic-bezier(0.55, 0.05, 0.65, 0.9) infinite;
+}
+
+.w20261223-01-ooze-ripple {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: w20261223-01-ripple 3.2s ease-out infinite;
+}
+
+.w20261223-01-lantern-flame {
+  animation: w20261223-01-flicker 2.8s ease-in-out infinite;
+}
+
+/* ── Frost Morning Resolution & Commentary Postscript (余闻之曰) ── */
+.w20261223-01-morning {
+  background: linear-gradient(180deg, #ede9df 0%, var(--xuan-frost) 100%);
+  padding: 4rem 1.25rem 5rem;
+}
+
+@media (min-width: 768px) {
+  .w20261223-01-morning {
+    padding: 4.75rem 2.5rem 5.5rem;
+  }
+}
+
+.w20261223-01-morning-inner {
+  max-width: 39rem;
+  margin: 0 auto;
+}
+
+.w20261223-01-morning-kicker {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin-bottom: 1.75rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.22em;
+  color: var(--ink-faint);
+}
+
+.w20261223-01-morning-kicker::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background-color: var(--rule);
+}
+
+.w20261223-01-postscript {
+  margin-top: 3rem;
+  padding: 1.85rem 1.5rem 1.75rem;
+  border-top: 2px solid var(--vermilion);
+  border-bottom: 1px solid rgba(158, 50, 38, 0.35);
+  background-color: rgba(158, 50, 38, 0.032);
+  position: relative;
+}
+
+@media (min-width: 640px) {
+  .w20261223-01-postscript {
+    padding: 2.15rem 2.15rem 2rem;
+  }
+}
+
+.w20261223-01-postscript-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.1rem;
+}
+
+.w20261223-01-postscript-label {
+  font-size: 0.76rem;
+  letter-spacing: 0.28em;
+  color: var(--vermilion);
+  font-weight: 600;
+}
+
+.w20261223-01-postscript-seal {
+  border: 1px solid var(--vermilion);
+  color: var(--vermilion);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  padding: 0.12rem 0.42rem;
+}
+
+.w20261223-01-postscript .book-prose p {
+  text-indent: 0;
+  margin-bottom: 0;
+  color: #291e1a;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .w20261223-01-ooze-drop,
+  .w20261223-01-ooze-ripple,
+  .w20261223-01-lantern-flame {
+    animation: none !important;
+  }
+  .w20261223-01-plumb-bob,
+  .w20261223-01-plate-glow {
+    transition: none !important;
+  }
+}

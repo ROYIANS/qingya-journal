@@ -1,0 +1,510 @@
+/* =========================================================
+   20261223-03 · 茨威格《寄往旧址的退信》
+   胡桃书案 × 牛皮退信封 × 紫色透墨邮戳 × 亚麻锁线展笺
+   ========================================================= */
+
+.w20261223-03 {
+  --desk: #271d16;
+  --desk-deep: #1a130e;
+  --kraft: #e2d0b4;
+  --kraft-shade: #d1ba97;
+  --paper: #f6f0e4;
+  --paper-edge: #e5dac6;
+  --ink: #241b15;
+  --ink-soft: #59493d;
+  --ink-muted: #847060;
+  --violet-stamp: #5f2f73;
+  --shutter-green: #3c5b4b;
+  --twine: #a38256;
+
+  position: relative;
+  width: 100%;
+  background:
+    linear-gradient(128deg, rgba(240, 205, 150, 0.08) 0%, transparent 38%, rgba(12, 8, 5, 0.35) 100%),
+    var(--desk);
+  color: #efe6d8;
+  font-family: var(--font-serif);
+}
+
+/* ── Desk Hero + Returned Kraft Envelope ── */
+.w20261223-03-desk-hero {
+  position: relative;
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 5.75rem 1.25rem 3.25rem;
+}
+
+@media (min-width: 768px) {
+  .w20261223-03-desk-hero {
+    padding: 6.75rem 2.5rem 4rem;
+  }
+}
+
+.w20261223-03-hero-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.25rem;
+  align-items: center;
+}
+
+@media (min-width: 920px) {
+  .w20261223-03-hero-layout {
+    grid-template-columns: 1.08fr 0.92fr;
+    gap: 3.25rem;
+  }
+}
+
+/* Kraft Envelope Card */
+.w20261223-03-envelope {
+  position: relative;
+  background:
+    radial-gradient(ellipse at 85% 18%, rgba(95, 47, 115, 0.08), transparent 46%),
+    linear-gradient(155deg, #eadbc2 0%, var(--kraft) 58%, var(--kraft-shade) 100%);
+  color: var(--ink);
+  padding: 2.25rem 1.5rem 2rem;
+  border: 1px solid rgba(56, 38, 24, 0.35);
+  box-shadow:
+    0 24px 48px rgba(8, 5, 3, 0.45),
+    inset 0 1px 0 rgba(255, 250, 240, 0.55);
+  overflow: hidden;
+}
+
+@media (min-width: 640px) {
+  .w20261223-03-envelope {
+    padding: 2.85rem 2.6rem 2.4rem;
+  }
+}
+
+/* Triangular kraft envelope flap reacting gently to scroll */
+.w20261223-03-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 44px;
+  pointer-events: none;
+  transform-origin: top center;
+  transition: transform 0.25s ease-out;
+}
+
+.w20261223-03-postal-top {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.75rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px dashed rgba(36, 27, 21, 0.25);
+}
+
+.w20261223-03-route {
+  font-size: 0.74rem;
+  letter-spacing: 0.2em;
+  color: var(--ink-soft);
+  line-height: 1.75;
+}
+
+.w20261223-03-route-addr {
+  color: var(--shutter-green);
+  font-weight: 600;
+}
+
+/* Interactive Purple Return Stamp ("查无此人") */
+.w20261223-03-stamp-btn {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0.48rem 0.9rem;
+  border: 2px solid var(--violet-stamp);
+  color: var(--violet-stamp);
+  background-color: rgba(95, 47, 115, 0.06);
+  transform: rotate(-7deg);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+  box-shadow: 0 0 0 1px rgba(95, 47, 115, 0.22);
+}
+
+.w20261223-03-stamp-btn:hover {
+  transform: rotate(-4deg) scale(1.03);
+  background-color: rgba(95, 47, 115, 0.12);
+}
+
+.w20261223-03-stamp-btn[aria-pressed='true'] {
+  box-shadow:
+    0 0 0 2px rgba(95, 47, 115, 0.3),
+    0 0 22px rgba(95, 47, 115, 0.28);
+  background-color: rgba(95, 47, 115, 0.14);
+}
+
+.w20261223-03-stamp-main {
+  font-size: 0.96rem;
+  font-weight: 700;
+  letter-spacing: 0.26em;
+  padding-left: 0.26em;
+  line-height: 1.25;
+}
+
+.w20261223-03-stamp-sub {
+  font-size: 0.64rem;
+  letter-spacing: 0.14em;
+  margin-top: 0.18rem;
+  opacity: 0.85;
+}
+
+.w20261223-03-title {
+  margin: 0 0 0.75rem;
+  font-size: clamp(2rem, 5.2vw, 3.05rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.06em;
+  color: var(--ink);
+}
+
+.w20261223-03-subtitle {
+  margin: 0 0 1.65rem;
+  font-size: 1rem;
+  line-height: 1.75;
+  color: var(--ink-soft);
+  letter-spacing: 0.06em;
+}
+
+.w20261223-03-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 1.25rem;
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+  letter-spacing: 0.08em;
+}
+
+/* Desk Illustration Plate */
+.w20261223-03-plate {
+  margin: 0;
+}
+
+.w20261223-03-plate-frame {
+  padding: 0.6rem;
+  background-color: #1c140f;
+  border: 1px solid rgba(226, 208, 180, 0.22);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.48);
+}
+
+.w20261223-03-plate-img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.w20261223-03-plate-cap {
+  margin-top: 0.85rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.4rem 1rem;
+  font-size: 0.76rem;
+  letter-spacing: 0.08em;
+  color: #c8b8a2;
+}
+
+/* ── Unfolded Linen-Stitched Cream Letter Sheet ── */
+.w20261223-03-letter-stage {
+  position: relative;
+  padding: 1rem 0.9rem 4.75rem;
+}
+
+@media (min-width: 768px) {
+  .w20261223-03-letter-stage {
+    padding: 1.5rem 2.5rem 5.5rem;
+  }
+}
+
+.w20261223-03-sheet {
+  position: relative;
+  max-width: 54rem;
+  margin: 0 auto;
+  background-color: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--paper-edge);
+  box-shadow:
+    0 28px 64px rgba(10, 6, 4, 0.5),
+    0 2px 0 rgba(255, 252, 245, 0.8) inset;
+  overflow: hidden;
+}
+
+/* Reverse-side violet stamp bleed-through watermark (upper-left of letter sheet) */
+.w20261223-03-bleed-mark {
+  position: absolute;
+  top: 1.35rem;
+  left: 1.5rem;
+  pointer-events: none;
+  color: var(--violet-stamp);
+  transform: scaleX(-1) rotate(7deg);
+  transition: opacity 0.45s ease, filter 0.45s ease;
+  user-select: none;
+}
+
+.w20261223-03-bleed-box {
+  border: 2px solid currentColor;
+  padding: 0.25rem 0.65rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+}
+
+.w20261223-03-sheet-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 768px) {
+  .w20261223-03-sheet-grid {
+    grid-template-columns: 4.5rem minmax(0, 1fr);
+  }
+}
+
+/* Bookbinder's hand-sewn unbleached linen thread spine (本白麻线锁线) */
+.w20261223-03-stitch-rail {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .w20261223-03-stitch-rail {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 3.75rem 0 3.5rem;
+    border-right: 1px solid rgba(36, 27, 21, 0.1);
+    background-color: rgba(214, 198, 172, 0.22);
+    position: relative;
+  }
+}
+
+.w20261223-03-stitch-sticky {
+  position: sticky;
+  top: 6rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.w20261223-03-stitch-label {
+  writing-mode: vertical-rl;
+  font-size: 0.7rem;
+  letter-spacing: 0.24em;
+  color: var(--ink-muted);
+}
+
+.w20261223-03-stitch-dots {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.15rem;
+  padding: 0.5rem 0;
+  position: relative;
+}
+
+.w20261223-03-stitch-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+  border-left: 1px dashed rgba(60, 91, 75, 0.35);
+}
+
+.w20261223-03-stitch-node {
+  position: relative;
+  z-index: 1;
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  border: 1.5px solid var(--twine);
+  background-color: var(--paper);
+  transition: background-color 0.3s ease, border-color 0.3s ease, transform 0.3s ease;
+}
+
+.w20261223-03-stitch-node.is-sewn {
+  background-color: var(--shutter-green);
+  border-color: var(--shutter-green);
+  transform: scale(1.15);
+}
+
+/* Cream Letter Body */
+.w20261223-03-letter-body {
+  position: relative;
+  padding: 3.4rem 1.4rem 3.25rem;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 2.11em,
+    rgba(36, 27, 21, 0.055) 2.11em,
+    rgba(36, 27, 21, 0.055) calc(2.11em + 1px)
+  );
+}
+
+@media (min-width: 640px) {
+  .w20261223-03-letter-body {
+    padding: 4.25rem 3.25rem 3.75rem;
+  }
+}
+
+.w20261223-03-salutation {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin-bottom: 2.25rem;
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid rgba(36, 27, 21, 0.14);
+  font-size: 0.8rem;
+  letter-spacing: 0.16em;
+  color: var(--ink-muted);
+}
+
+.w20261223-03-prose-stack {
+  max-width: 39rem;
+  margin: 0 auto;
+}
+
+.w20261223-03-para-wrap {
+  position: relative;
+  margin-bottom: 2rem;
+}
+
+.w20261223-03-para-wrap:last-child {
+  margin-bottom: 0;
+}
+
+.w20261223-03-para-wrap.book-prose {
+  color: var(--ink);
+}
+
+.w20261223-03-para-wrap.book-prose p {
+  margin-bottom: 0;
+  color: var(--ink);
+}
+
+/* Horizontal Paper Fold Creases that gently flatten as the reader scrolls through */
+.w20261223-03-crease {
+  position: relative;
+  height: 18px;
+  margin: 2.25rem -1.4rem;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+
+@media (min-width: 640px) {
+  .w20261223-03-crease {
+    margin: 2.5rem -3.25rem;
+  }
+}
+
+.w20261223-03-crease::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(62, 42, 24, 0) 0%,
+    rgba(62, 42, 24, 0.11) 48%,
+    rgba(255, 252, 245, 0.72) 52%,
+    rgba(62, 42, 24, 0) 100%
+  );
+}
+
+/* ── Bottom Drawer Specimen Plate (干枯冬蕨与麻绳扎束) ── */
+.w20261223-03-drawer {
+  position: relative;
+  background-color: var(--desk-deep);
+  border-top: 1px solid rgba(226, 208, 180, 0.16);
+  padding: 2.75rem 1.4rem 3.25rem;
+  color: #e6dac8;
+}
+
+@media (min-width: 640px) {
+  .w20261223-03-drawer {
+    padding: 3.25rem 3.25rem 3.5rem;
+  }
+}
+
+.w20261223-03-drawer-inner {
+  max-width: 44rem;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.75rem;
+  align-items: center;
+}
+
+@media (min-width: 720px) {
+  .w20261223-03-drawer-inner {
+    grid-template-columns: 1.25fr 0.75fr;
+  }
+}
+
+.w20261223-03-drawer-kicker {
+  font-size: 0.74rem;
+  letter-spacing: 0.24em;
+  color: #bfa581;
+  margin-bottom: 0.55rem;
+}
+
+.w20261223-03-drawer-note {
+  margin: 0 0 1.25rem;
+  font-size: 0.9rem;
+  line-height: 1.85;
+  color: #d6c8b4;
+}
+
+.w20261223-03-tie-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.55rem 1.1rem;
+  border: 1px solid rgba(191, 165, 129, 0.55);
+  color: #f2e5d2;
+  background-color: rgba(191, 165, 129, 0.1);
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  border-radius: 2px;
+  transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.w20261223-03-tie-btn:hover {
+  background-color: rgba(191, 165, 129, 0.22);
+  border-color: #d9c09d;
+}
+
+.w20261223-03-fern-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  border: 1px solid rgba(226, 208, 180, 0.18);
+  background: radial-gradient(circle at 50% 50%, rgba(163, 130, 86, 0.12), rgba(20, 14, 10, 0.4));
+  overflow: hidden;
+}
+
+.w20261223-03-fern-svg {
+  width: 100%;
+  max-width: 210px;
+  height: auto;
+  display: block;
+  transition: transform 0.25s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .w20261223-03-flap,
+  .w20261223-03-bleed-mark,
+  .w20261223-03-crease,
+  .w20261223-03-fern-svg,
+  .w20261223-03-stitch-node {
+    transition: none !important;
+  }
+}

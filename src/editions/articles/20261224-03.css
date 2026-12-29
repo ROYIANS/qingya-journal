@@ -1,0 +1,363 @@
+/* =========================================================
+   20261224-03 · 弗朗茨·卡夫卡《十二月手记：关于走廊尽头的低门》
+   1-Point Perspective Corridor · Shrinking 115cm Lintel & Pale-Blue Slip
+   ========================================================= */
+
+.w20261224-03 {
+  --corridor-paper: #e6dfd0;
+  --corridor-card: #f4efe4;
+  --corridor-wall: #2b2620;
+  --corridor-pine: #4a3524;
+  --corridor-ink: #1c1916;
+  --corridor-ink-soft: #4c453c;
+  --corridor-muted: #72695d;
+  --corridor-brass: #c2994a;
+  --slip-blue: #d6e4ee;
+  --slip-ink: #243b4e;
+
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  overflow-x: clip;
+  background-color: var(--corridor-paper);
+  background-image:
+    linear-gradient(90deg, rgba(28, 25, 22, 0.04) 1px, transparent 1px),
+    linear-gradient(180deg, rgba(28, 25, 22, 0.03) 1px, transparent 1px);
+  background-size: 44px 44px;
+  color: var(--corridor-ink);
+  font-family: var(--font-serif);
+}
+
+/* ==================== PERSPECTIVE ELEVATION HERO ==================== */
+.w20261224-03 .w03-hero {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: clamp(5.2rem, 8.2vh, 6.4rem) clamp(1.1rem, 3.8vw, 3rem) clamp(2.25rem, 4.5vw, 3.5rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+  gap: clamp(1.75rem, 4vw, 3.5rem);
+  align-items: center;
+}
+
+.w20261224-03 .w03-elevation-card {
+  position: relative;
+  background-color: var(--corridor-card);
+  border: 2px solid var(--corridor-wall);
+  padding: clamp(1.6rem, 3.5vw, 2.75rem);
+  box-shadow:
+    inset 0 0 0 5px var(--corridor-card),
+    inset 0 0 0 6px rgba(43, 38, 32, 0.35),
+    0 18px 42px rgba(28, 25, 22, 0.12);
+}
+
+.w20261224-03 .w03-office-stamp {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.4rem 1rem;
+  padding-bottom: 0.85rem;
+  margin-bottom: 1.35rem;
+  border-bottom: 1px solid rgba(43, 38, 32, 0.25);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  color: var(--corridor-pine);
+}
+
+.w20261224-03 .w03-title {
+  margin: 0;
+  font-size: clamp(1.8rem, 3.4vw, 2.85rem);
+  line-height: 1.28;
+  font-weight: 700;
+  color: var(--corridor-ink);
+  text-wrap: balance;
+}
+
+.w20261224-03 .w03-subtitle {
+  margin: 1rem 0 0;
+  font-size: clamp(0.95rem, 1.25vw, 1.08rem);
+  line-height: 1.7;
+  color: var(--corridor-ink-soft);
+}
+
+.w20261224-03 .w03-measure-bar {
+  margin-top: 1.4rem;
+  padding: 0.6rem 0.85rem;
+  background-color: #ebe4d6;
+  border-left: 3px solid var(--corridor-pine);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.4rem 1rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.72rem;
+  color: var(--corridor-ink-soft);
+}
+
+.w20261224-03 .w03-byline {
+  margin-top: 1.35rem;
+  padding-top: 0.9rem;
+  border-top: 1px dashed rgba(43, 38, 32, 0.28);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 1.35rem;
+  font-size: 0.82rem;
+  color: var(--corridor-muted);
+}
+
+/* Right: Recessed Perspective Etching Plate */
+.w20261224-03 .w03-plate-fig {
+  margin: 0;
+}
+
+.w20261224-03 .w03-recessed-frame {
+  padding: 0.65rem;
+  background-color: var(--corridor-wall);
+  box-shadow:
+    inset 0 0 0 1px rgba(194, 153, 74, 0.35),
+    0 22px 52px rgba(28, 25, 22, 0.24);
+}
+
+.w20261224-03 .w03-plate-img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.w20261224-03 .w03-plate-cap {
+  margin-top: 0.85rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  font-size: 0.8rem;
+  color: var(--corridor-ink-soft);
+}
+
+/* ==================== MAIN WORKSPACE: STICKY PERSPECTIVE CORRIDOR + 4 DIARY ENTRIES ==================== */
+.w20261224-03 .w03-workspace {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: clamp(1.5rem, 3.5vw, 3rem) clamp(1.1rem, 3.8vw, 3rem) clamp(4rem, 7vw, 6.5rem);
+  display: grid;
+  grid-template-columns: 310px minmax(0, 1fr);
+  gap: clamp(1.75rem, 4.5vw, 4.25rem);
+  align-items: start;
+}
+
+/* Sticky 1-Point Perspective Corridor Depth Monitor */
+.w20261224-03 .w03-corridor-rail {
+  position: sticky;
+  top: 5.2rem;
+  background-color: var(--corridor-wall);
+  color: #ede6d8;
+  border: 1.5px solid #151310;
+  padding: 1.15rem;
+  box-shadow: 0 18px 40px rgba(28, 25, 22, 0.22);
+}
+
+.w20261224-03 .w03-rail-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 0.8rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  color: var(--corridor-brass);
+}
+
+.w20261224-03 .w03-perspective-btn {
+  display: block;
+  width: 100%;
+  border: 1px solid rgba(194, 153, 74, 0.35);
+  background-color: #161411;
+  overflow: hidden;
+  transition: border-color 0.2s ease;
+}
+
+.w20261224-03 .w03-perspective-btn:hover {
+  border-color: var(--corridor-brass);
+}
+
+.w20261224-03 .w03-corridor-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.w20261224-03 .w03-depth-group {
+  transform-origin: 140px 104px;
+  transition: transform 0.2s ease-out;
+}
+
+.w20261224-03 .w03-low-door {
+  transform-origin: 112px 105px;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.w20261224-03 .w03-gauge-row {
+  margin-top: 0.9rem;
+  padding: 0.65rem 0.75rem;
+  background: rgba(255, 250, 240, 0.06);
+  border-left: 2px solid var(--corridor-brass);
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.72rem;
+}
+
+.w20261224-03 .w03-gauge-val {
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: #f4d695;
+  font-variant-numeric: tabular-nums;
+}
+
+.w20261224-03 .w03-rail-hint {
+  margin: 0.75rem 0 0;
+  font-size: 0.76rem;
+  line-height: 1.55;
+  color: #c2b9aa;
+}
+
+/* ==================== FOUR COMPRESSING DOORFRAME DIARY ENTRIES ==================== */
+.w20261224-03 .w03-diary-col {
+  min-width: 0;
+  max-width: 44rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2.25rem;
+}
+
+.w20261224-03 .w03-entry-frame {
+  background-color: var(--corridor-card);
+  border: 1.5px solid var(--corridor-wall);
+  box-shadow: 0 12px 28px rgba(28, 25, 22, 0.08);
+  overflow: hidden;
+}
+
+/* Overhead wooden lintel grows heavier & lower from Entry 1 to Entry 4 */
+.w20261224-03 .w03-lintel-beam {
+  background: linear-gradient(180deg, #3c2b1d 0%, #261b12 100%);
+  border-bottom: 2px solid rgba(194, 153, 74, 0.45);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-left: 1.4rem;
+  padding-right: 1.4rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.66rem;
+  letter-spacing: 0.16em;
+  color: #d9be82;
+}
+
+.w20261224-03 .w03-lintel-0 {
+  min-height: 26px;
+}
+
+.w20261224-03 .w03-lintel-1 {
+  min-height: 36px;
+}
+
+.w20261224-03 .w03-lintel-2 {
+  min-height: 48px;
+}
+
+.w20261224-03 .w03-lintel-3 {
+  min-height: 60px;
+}
+
+.w20261224-03 .w03-entry-body {
+  padding: clamp(1.5rem, 3.4vw, 2.5rem) clamp(1.35rem, 3.6vw, 2.75rem);
+}
+
+.w20261224-03 .w03-entry-date {
+  margin: 0 0 1.15rem;
+  font-size: 1.18rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--corridor-pine);
+  padding-bottom: 0.55rem;
+  border-bottom: 1px solid rgba(43, 38, 32, 0.2);
+}
+
+.w20261224-03 .w03-prose {
+  color: var(--corridor-ink);
+}
+
+.w20261224-03 .w03-prose p {
+  margin: 0;
+  color: var(--corridor-ink);
+}
+
+/* Unsigned Pale-Blue Memo Slip (Entry 3: Dec 22) */
+.w20261224-03 .w03-blue-slip {
+  margin-bottom: 1.35rem;
+  padding: 0.9rem 1.15rem;
+  background-color: var(--slip-blue);
+  border: 1px solid rgba(36, 59, 78, 0.35);
+  border-left: 4px solid var(--slip-ink);
+  color: var(--slip-ink);
+  font-size: 0.88rem;
+  line-height: 1.65;
+  box-shadow: 3px 4px 10px rgba(28, 25, 22, 0.08);
+}
+
+.w20261224-03 .w03-slip-meta {
+  display: flex;
+  justify-content: space-between;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  margin-bottom: 0.35rem;
+  opacity: 0.82;
+}
+
+/* Vanished Pale-Blue Slip Outline (Entry 4: Dec 24) */
+.w20261224-03 .w03-vanished-slip {
+  margin-top: 1.4rem;
+  padding: 0.72rem 1rem;
+  border: 1.5px dashed rgba(43, 38, 32, 0.32);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.4rem 1rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.72rem;
+  color: var(--corridor-muted);
+}
+
+/* Non-hiding reveal */
+.w20261224-03 .kit-armed.w03-cue {
+  opacity: 0.92;
+  transform: translateY(10px);
+  transition: opacity 0.55s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.w20261224-03 .kit-armed.w03-cue.kit-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* ==================== RESPONSIVE (MOBILE <= 900px) ==================== */
+@media (max-width: 900px) {
+  .w20261224-03 .w03-hero,
+  .w20261224-03 .w03-workspace {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+  }
+
+  .w20261224-03 .w03-corridor-rail {
+    position: static;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .w20261224-03 .w03-depth-group,
+  .w20261224-03 .w03-low-door {
+    transition: none !important;
+  }
+}

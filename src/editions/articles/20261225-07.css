@@ -1,0 +1,550 @@
+/* 20261225-07 · 《退房前最后一次去旧街》
+   爱丽丝·门罗式二十年时间折页 · 2026 冷雨青石 ⇄ 2006 旧照暖褐 */
+
+.w20261225-07 {
+  --ground: #eaeff0;
+  --sheet: #f5f7f6;
+  --fold-sheet: #f4ebd8;
+  --ink: #1a2427;
+  --ink-muted: #506064;
+  --rule: #c5d0d2;
+  --lamp: #b7752c;
+  --sepia-accent: #9c5b2e;
+
+  background-color: var(--ground);
+  color: var(--ink);
+  font-family: var(--font-serif);
+  position: relative;
+  transition: background-color 0.9s ease, color 0.9s ease;
+}
+
+/* 滚入 2006 折页时的全页旧照片褪色暖调 */
+.w20261225-07--era-2006 {
+  --ground: #e8dcc6;
+  --sheet: #f2e8d5;
+  --ink: #2c2116;
+  --ink-muted: #695440;
+  --rule: #ccbba0;
+}
+
+/* 滚至 18:20 暮色回望时的微沉青石调 */
+.w20261225-07--era-dusk {
+  --ground: #dfe6e8;
+  --sheet: #edf1f2;
+  --ink: #162023;
+  --ink-muted: #49585c;
+  --rule: #b8c5c8;
+}
+
+/* 2026 外缘极细冬雨斜纹（进入 2006 夏末自动淡去） */
+.w20261225-07-rain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0.22;
+  background-image: repeating-linear-gradient(
+    102deg,
+    transparent 0,
+    transparent 44px,
+    rgba(96, 122, 130, 0.14) 44px,
+    rgba(96, 122, 130, 0.14) 45px
+  );
+  transition: opacity 0.9s ease;
+}
+
+.w20261225-07--era-2006 .w20261225-07-rain {
+  opacity: 0;
+}
+
+/* ---------- HERO: 过户折页 × 湿青石街景分屏 ---------- */
+.w20261225-07-hero {
+  position: relative;
+  z-index: 3;
+  padding: 5.5rem 1.25rem 2.75rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.w20261225-07-hero-grid {
+  max-width: 80rem;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.75rem;
+  align-items: stretch;
+}
+
+@media (min-width: 960px) {
+  .w20261225-07-hero {
+    padding: 6.25rem 2.75rem 3.75rem;
+  }
+
+  .w20261225-07-hero-grid {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: 0;
+  }
+}
+
+.w20261225-07-deed-panel {
+  background: var(--sheet);
+  border: 1px solid var(--rule);
+  padding: 2rem 1.5rem 1.85rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  transition: background-color 0.9s ease, border-color 0.9s ease;
+}
+
+@media (min-width: 960px) {
+  .w20261225-07-deed-panel {
+    padding: 2.75rem 2.6rem 2.35rem;
+    border-right: none;
+  }
+}
+
+.w20261225-07-era-pair {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  color: var(--ink-muted);
+  margin-bottom: 1.75rem;
+}
+
+.w20261225-07-era-chip {
+  padding: 0.22rem 0.55rem;
+  border: 1px solid var(--rule);
+  background: rgba(255, 255, 255, 0.45);
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.w20261225-07-era-chip--past {
+  background: #efe3cb;
+  border-color: #cfb995;
+  color: #5b3c20;
+}
+
+.w20261225-07-title {
+  margin: 0 0 1rem;
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: clamp(1.85rem, 3.1vw, 2.8rem);
+  line-height: 1.28;
+  letter-spacing: 0.025em;
+  color: var(--ink);
+}
+
+.w20261225-07 .kit-armed.w20261225-07-lift {
+  opacity: 0.88;
+  transform: translateY(10px);
+  transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.w20261225-07 .kit-armed.w20261225-07-lift.kit-in {
+  opacity: 1;
+  transform: none;
+}
+
+.w20261225-07-subtitle {
+  margin: 0 0 1.8rem;
+  font-size: clamp(0.98rem, 1.25vw, 1.12rem);
+  line-height: 1.75;
+  color: var(--ink-muted);
+}
+
+.w20261225-07-hero-meta {
+  padding-top: 1.15rem;
+  border-top: 1px dashed var(--rule);
+  display: flex;
+  flex-direction: column;
+  gap: 0.42rem;
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+}
+
+.w20261225-07-plate {
+  margin: 0;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--rule);
+  background: #232c2f;
+  display: flex;
+  flex-direction: column;
+}
+
+.w20261225-07-plate-img {
+  width: 100%;
+  height: 100%;
+  min-height: 240px;
+  max-height: 540px;
+  object-fit: cover;
+  display: block;
+  transition: filter 0.9s ease;
+}
+
+.w20261225-07--era-2006 .w20261225-07-plate-img {
+  filter: sepia(0.55) contrast(0.94);
+}
+
+.w20261225-07-plate-cap {
+  padding: 0.7rem 1.05rem;
+  background: rgba(24, 32, 35, 0.92);
+  color: #dce4e6;
+  font-family: var(--font-serif);
+  font-size: 0.82rem;
+  line-height: 1.55;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+/* ---------- 正文主舞台与折页时间轴 ---------- */
+.w20261225-07-stage {
+  position: relative;
+  z-index: 3;
+  max-width: 78rem;
+  margin: 0 auto;
+  padding: 3.25rem 1.25rem 5.5rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.25rem;
+  align-items: start;
+}
+
+@media (min-width: 1040px) {
+  .w20261225-07-stage {
+    padding: 4.5rem 2.75rem 6.5rem;
+    grid-template-columns: 13.5rem minmax(0, 1fr);
+    gap: 3.5rem;
+  }
+}
+
+/* 左侧折痕时间轴 */
+.w20261225-07-rail {
+  display: none;
+}
+
+@media (min-width: 1040px) {
+  .w20261225-07-rail {
+    display: block;
+    position: sticky;
+    top: 5.75rem;
+  }
+}
+
+.w20261225-07-rail-box {
+  border-left: 2px solid var(--rule);
+  padding-left: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.w20261225-07-rail-now {
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  color: var(--ink-muted);
+  text-transform: uppercase;
+}
+
+.w20261225-07-rail-year {
+  font-family: var(--font-serif);
+  font-size: 2.1rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  margin-bottom: 0.35rem;
+}
+
+.w20261225-07--era-2006 .w20261225-07-rail-year {
+  color: var(--sepia-accent);
+}
+
+.w20261225-07-rail-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.15rem;
+  text-align: left;
+  width: 100%;
+  padding: 0.5rem 0.65rem;
+  border-left: 2px solid transparent;
+  margin-left: -1.2rem;
+  padding-left: 1.15rem;
+  color: var(--ink-muted);
+  transition: color 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.w20261225-07-rail-btn:hover {
+  color: var(--ink);
+}
+
+.w20261225-07-rail-btn--active {
+  color: var(--ink);
+  border-left-color: var(--lamp);
+  background: rgba(255, 255, 255, 0.38);
+}
+
+.w20261225-07-rail-btn--past.w20261225-07-rail-btn--active {
+  border-left-color: var(--sepia-accent);
+  background: rgba(156, 91, 46, 0.1);
+}
+
+.w20261225-07-rail-time {
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  font-variant-numeric: tabular-nums;
+}
+
+.w20261225-07-rail-name {
+  font-family: var(--font-serif);
+  font-size: 0.86rem;
+  font-weight: 500;
+}
+
+/* 文章纵向流 */
+.w20261225-07-stream {
+  max-width: 44rem;
+  width: 100%;
+  min-width: 0;
+}
+
+/* 2026 章节段落容器 */
+.w20261225-07-chapter {
+  padding: 0.25rem 0 1.25rem;
+}
+
+.w20261225-07-chapter-stamp {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin: 0 0 1.75rem;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  color: var(--ink-muted);
+}
+
+.w20261225-07-chapter-stamp::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--rule);
+}
+
+.w20261225-07-prose {
+  color: var(--ink);
+}
+
+.w20261225-07-prose p {
+  color: var(--ink);
+  margin: 0 0 1.55em;
+  text-indent: 2em;
+  text-align: justify;
+}
+
+.w20261225-07-prose p.w20261225-07-opening {
+  text-indent: 0;
+}
+
+.w20261225-07-prose p.w20261225-07-opening::first-letter {
+  float: left;
+  font-size: 3em;
+  line-height: 0.96;
+  font-weight: 600;
+  color: var(--lamp);
+  padding: 0.06em 0.16em 0 0;
+}
+
+/* ---------- 2006 折页夹页（核心视觉奇观） ---------- */
+.w20261225-07-fold {
+  position: relative;
+  margin: 2.75rem -0.35rem 3.1rem;
+  padding: 2.2rem 1.35rem 2.3rem;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(130, 96, 56, 0.06) 0%,
+      rgba(255, 250, 240, 0) 6%,
+      rgba(255, 250, 240, 0) 48.5%,
+      rgba(110, 78, 42, 0.085) 50%,
+      rgba(255, 250, 240, 0.35) 51.2%,
+      rgba(255, 250, 240, 0) 56%,
+      rgba(130, 96, 56, 0.05) 100%
+    ),
+    var(--fold-sheet);
+  border: 1px solid #d1bea0;
+  box-shadow:
+    0 14px 36px rgba(72, 48, 22, 0.1),
+    inset 0 0 0 6px rgba(255, 250, 240, 0.35);
+}
+
+@media (min-width: 720px) {
+  .w20261225-07-fold {
+    margin: 3.25rem -1.6rem 3.5rem;
+    padding: 2.85rem 2.85rem 2.65rem;
+  }
+}
+
+.w20261225-07-fold-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  padding-bottom: 1.25rem;
+  margin-bottom: 1.75rem;
+  border-bottom: 1px solid #d5c2a4;
+}
+
+.w20261225-07-fold-kicker {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  color: var(--sepia-accent);
+  font-weight: 500;
+}
+
+.w20261225-07-fold-sub {
+  font-family: var(--font-serif);
+  font-size: 0.88rem;
+  color: #6b533b;
+  margin-top: 0.25rem;
+}
+
+.w20261225-07-photo-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.38rem 0.78rem;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: #5c3d22;
+  background: rgba(255, 250, 240, 0.75);
+  border: 1px solid #c9b28f;
+  border-radius: 2px;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.w20261225-07-photo-btn:hover {
+  background: #fff9ee;
+  border-color: var(--sepia-accent);
+}
+
+.w20261225-07-fold-strip {
+  margin: 0 0 1.85rem;
+  overflow: hidden;
+  border: 4px solid #fbf6ec;
+  box-shadow: 0 4px 16px rgba(68, 46, 20, 0.14);
+  background: #2b231b;
+}
+
+.w20261225-07-fold-photo {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  object-position: center 62%;
+  display: block;
+  filter: sepia(0.72) contrast(0.92) brightness(1.02);
+  transition: filter 0.65s ease;
+}
+
+.w20261225-07-fold-photo--clear {
+  filter: sepia(0.08) contrast(1.02);
+}
+
+.w20261225-07-fold-prose {
+  color: #2f2316;
+}
+
+.w20261225-07-fold-prose p {
+  color: #2f2316;
+}
+
+/* 结尾暖灯回望标记 */
+.w20261225-07-dusk-glow {
+  margin-top: 2.25rem;
+  padding: 1.15rem 1.35rem;
+  background: rgba(255, 250, 240, 0.62);
+  border-left: 3px solid var(--lamp);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  letter-spacing: 0.12em;
+  color: var(--ink-muted);
+}
+
+.w20261225-07-dusk-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--lamp);
+  box-shadow: 0 0 12px rgba(183, 117, 44, 0.75);
+  margin-right: 0.5rem;
+}
+
+/* 移动端底部年代折痕提示条 */
+.w20261225-07-mobile-era {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  position: sticky;
+  bottom: 0;
+  z-index: 25;
+  padding: 0.55rem 1rem;
+  background: rgba(26, 36, 39, 0.92);
+  color: #edf2f2;
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  letter-spacing: 0.1em;
+  transition: background-color 0.6s ease;
+}
+
+.w20261225-07--era-2006 .w20261225-07-mobile-era {
+  background: rgba(74, 52, 30, 0.94);
+  color: #f6ebd7;
+}
+
+@media (min-width: 1040px) {
+  .w20261225-07-mobile-era {
+    display: none;
+  }
+}
+
+.w20261225-07-mobile-jump {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  padding: 0.22rem 0.6rem;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 2px;
+  color: inherit;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .w20261225-07,
+  .w20261225-07-rain,
+  .w20261225-07-deed-panel,
+  .w20261225-07-plate-img,
+  .w20261225-07-fold-photo,
+  .w20261225-07-mobile-era {
+    transition: none;
+  }
+}

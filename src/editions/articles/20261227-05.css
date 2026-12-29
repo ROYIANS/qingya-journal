@@ -1,0 +1,432 @@
+/* ==========================================================================
+   20261227-05 《岁暮小道：丙午冬月十九俳文五则》（仿松尾芭蕉）
+   和纸水墨横向长卷（sticky + translateX）× 竖排三行俳句 × 三十里行脚路线图
+   ========================================================================== */
+
+.w20261227-05 {
+  --w-washi: #f2ede0;
+  --w-washi-panel: #f7f3e8;
+  --w-sumi: #201e1b;
+  --w-sumi-soft: #56524b;
+  --w-sumi-faint: rgba(32, 30, 27, 0.14);
+  --w-persimmon: #c33d1f;
+  --w-indigo: #2c465e;
+
+  position: relative;
+  width: 100%;
+  background-color: var(--w-washi);
+  background-image:
+    radial-gradient(circle at 18% 12%, rgba(255, 252, 245, 0.65), transparent 45%),
+    radial-gradient(circle at 82% 84%, rgba(212, 200, 178, 0.28), transparent 48%);
+  color: var(--w-sumi);
+  font-family: var(--font-serif);
+}
+
+/* ==================== 卷首题签与水墨画页 ==================== */
+.w20261227-05-hero {
+  max-width: 78rem;
+  margin: 0 auto;
+  padding: clamp(5.2rem, 9vh, 6.8rem) clamp(1rem, 4vw, 3rem) clamp(2.5rem, 5vh, 4rem);
+}
+
+.w20261227-05-frontispiece {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  align-items: center;
+}
+
+@media (min-width: 960px) {
+  .w20261227-05-frontispiece {
+    grid-template-columns: 1.18fr 0.82fr;
+    gap: 3rem;
+  }
+}
+
+.w20261227-05-painting-frame {
+  margin: 0;
+  padding: 10px;
+  background: var(--w-washi-panel);
+  border: 1px solid rgba(32, 30, 27, 0.12);
+  box-shadow: 0 18px 46px rgba(42, 36, 28, 0.1);
+}
+
+.w20261227-05-hero-img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+}
+
+.w20261227-05-painting-cap {
+  margin-top: 0.75rem;
+  font-size: 0.78rem;
+  line-height: 1.6;
+  color: var(--w-sumi-soft);
+  letter-spacing: 0.05em;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.75rem;
+}
+
+.w20261227-05-painting-cap span:last-child {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+/* 卷首题签 */
+.w20261227-05-slip {
+  position: relative;
+  padding: 1.8rem 1.5rem;
+  background: var(--w-washi-panel);
+  border-top: 2px solid var(--w-sumi);
+  border-bottom: 1px solid rgba(32, 30, 27, 0.22);
+}
+
+@media (min-width: 640px) {
+  .w20261227-05-slip {
+    padding: 2.3rem 2.2rem;
+  }
+}
+
+.w20261227-05-kicker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.76rem;
+  letter-spacing: 0.16em;
+  color: var(--w-indigo);
+  margin-bottom: 1.15rem;
+}
+
+.w20261227-05-persimmon-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--w-persimmon);
+  display: inline-block;
+}
+
+.w20261227-05-title {
+  margin: 0 0 1rem;
+  font-size: clamp(1.68rem, 3.1vw, 2.45rem);
+  font-weight: 500;
+  line-height: 1.34;
+  letter-spacing: 0.05em;
+  text-wrap: balance;
+  color: #181614;
+}
+
+.w20261227-05-subtitle {
+  margin: 0 0 1.4rem;
+  font-size: 0.98rem;
+  line-height: 1.8;
+  color: var(--w-sumi-soft);
+}
+
+.w20261227-05-meta {
+  padding-top: 1rem;
+  border-top: 1px dashed rgba(32, 30, 27, 0.2);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+  font-size: 0.82rem;
+  color: var(--w-sumi-soft);
+  letter-spacing: 0.06em;
+}
+
+.w20261227-05-meta strong {
+  color: var(--w-sumi);
+  font-weight: 600;
+}
+
+.w20261227-05-scroll-cue {
+  margin-top: 1.35rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.16em;
+  color: var(--w-persimmon);
+}
+
+/* ==================== 横向长卷轨道（桌面 sticky，手机纵向卷轴） ==================== */
+.w20261227-05-track {
+  position: relative;
+  width: 100%;
+  padding-bottom: 3rem;
+}
+
+.w20261227-05-sticky {
+  position: relative;
+  width: 100%;
+  overflow-x: clip;
+}
+
+.w20261227-05-mountain-bg {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 4.5rem;
+  height: 150px;
+  pointer-events: none;
+  opacity: 0.22;
+}
+
+.w20261227-05-viewport {
+  position: relative;
+  width: 100%;
+  overflow: clip;
+}
+
+/* 移动端默认纵向卷轴 */
+.w20261227-05-ribbon {
+  display: flex;
+  flex-direction: column;
+  gap: 2.2rem;
+  padding: 1rem 1rem 2rem;
+}
+
+@media (min-width: 960px) {
+  .w20261227-05-track-horizontal {
+    height: 255vh;
+    padding-bottom: 0;
+    background-image: radial-gradient(circle at 50% 35%, rgba(184, 177, 163, 0.14), transparent 62%);
+  }
+
+  .w20261227-05-track-horizontal .w20261227-05-sticky {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-top: 4.2rem;
+    padding-bottom: 1.2rem;
+    overflow: clip;
+  }
+
+  .w20261227-05-track-horizontal .w20261227-05-ribbon {
+    flex-direction: row;
+    align-items: stretch;
+    gap: 3rem;
+    width: max-content;
+    padding: 0.5rem clamp(3rem, 7vw, 6.5rem);
+    will-change: transform;
+  }
+}
+
+/* ==================== 每一驿站俳文画片 ==================== */
+.w20261227-05-stop {
+  position: relative;
+  background: var(--w-washi-panel);
+  border: 1px solid rgba(32, 30, 27, 0.16);
+  border-top: 2px solid var(--w-sumi);
+  padding: clamp(1.5rem, 3.5vw, 2.3rem) clamp(1.25rem, 3.2vw, 2.4rem);
+  box-shadow: 0 12px 34px rgba(42, 36, 28, 0.08);
+  scroll-margin-top: 5rem;
+}
+
+@media (min-width: 960px) {
+  .w20261227-05-track-horizontal .w20261227-05-stop {
+    width: min(68vw, 760px);
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+}
+
+.w20261227-05-stop-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.6rem 1rem;
+  padding-bottom: 0.9rem;
+  margin-bottom: 1.35rem;
+  border-bottom: 1px solid var(--w-sumi-faint);
+}
+
+.w20261227-05-stop-title {
+  margin: 0;
+  font-size: clamp(1.1rem, 2vw, 1.35rem);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: #191714;
+}
+
+.w20261227-05-stop-li {
+  font-size: 0.76rem;
+  letter-spacing: 0.16em;
+  color: var(--w-indigo);
+}
+
+/* 俳文主体：左散文 + 右竖排三行俳句 */
+.w20261227-05-haibun-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.6rem;
+  align-items: start;
+}
+
+@media (min-width: 680px) {
+  .w20261227-05-haibun-grid {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 2.2rem;
+    align-items: center;
+  }
+}
+
+.w20261227-05-prose {
+  color: var(--w-sumi);
+}
+
+.w20261227-05-prose p {
+  color: #211f1c;
+  text-indent: 2em;
+  margin-bottom: 0;
+}
+
+/* 俳句竖排短列（仅 3 短列，附手刻朱砂闲章） */
+.w20261227-05-haiku-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.15rem;
+  padding: 1.2rem 1.35rem;
+  background: rgba(242, 237, 224, 0.72);
+  border: 1px solid rgba(32, 30, 27, 0.13);
+  border-right: 2px solid var(--w-persimmon);
+}
+
+.w20261227-05-haiku-cols {
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  display: flex;
+  flex-direction: column;
+  gap: 0.72rem;
+  min-height: 9.8rem;
+  max-height: 13.5rem;
+  font-size: clamp(1.02rem, 1.55vw, 1.18rem);
+  line-height: 1.55;
+  letter-spacing: 0.22em;
+  color: #171512;
+}
+
+.w20261227-05-haiku-line {
+  margin: 0;
+  text-indent: 0 !important;
+  text-align: left !important;
+}
+
+.w20261227-05-hanko {
+  align-self: flex-end;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border: 1.5px solid var(--w-persimmon);
+  color: var(--w-persimmon);
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1;
+  border-radius: 2px;
+  background: rgba(195, 61, 31, 0.06);
+}
+
+.w20261227-05-stop-foot {
+  margin-top: 1.25rem;
+  padding-top: 0.75rem;
+  border-top: 1px dashed rgba(32, 30, 27, 0.14);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  color: var(--w-sumi-soft);
+}
+
+.w20261227-05-motif-svg {
+  width: 44px;
+  height: 22px;
+  display: block;
+  flex-shrink: 0;
+}
+
+/* ==================== 底部行脚路线图导航 ==================== */
+.w20261227-05-route-bar {
+  max-width: 68rem;
+  width: 100%;
+  margin: 1.25rem auto 0;
+  padding: 0.85rem clamp(1rem, 3.5vw, 2.5rem) 0.5rem;
+}
+
+.w20261227-05-route-svg-wrap {
+  position: relative;
+  height: 24px;
+  margin-bottom: 0.55rem;
+}
+
+.w20261227-05-route-svg {
+  width: 100%;
+  height: 24px;
+  display: block;
+}
+
+.w20261227-05-route-stops {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.45rem;
+}
+
+.w20261227-05-route-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  padding: 0.34rem 0.65rem;
+  border: 1px solid rgba(32, 30, 27, 0.18);
+  background: rgba(247, 243, 232, 0.86);
+  color: var(--w-sumi-soft);
+  font-family: var(--font-serif);
+  font-size: 0.76rem;
+  letter-spacing: 0.08em;
+  border-radius: 2px;
+  transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+}
+
+.w20261227-05-route-btn:hover {
+  border-color: var(--w-sumi);
+  color: var(--w-sumi);
+}
+
+.w20261227-05-route-btn[aria-current="step"] {
+  border-color: var(--w-persimmon);
+  background: var(--w-persimmon);
+  color: #fffaf5;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .w20261227-05-track-horizontal {
+    height: auto !important;
+  }
+  .w20261227-05-track-horizontal .w20261227-05-sticky {
+    position: static !important;
+    height: auto !important;
+  }
+  .w20261227-05-track-horizontal .w20261227-05-ribbon {
+    flex-direction: column !important;
+    width: 100% !important;
+    transform: none !important;
+    padding: 1rem !important;
+  }
+  .w20261227-05-track-horizontal .w20261227-05-stop {
+    width: 100% !important;
+  }
+}

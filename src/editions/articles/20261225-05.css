@@ -1,0 +1,466 @@
+/* 20261225-05 · 《圣诞节午后，账房窗外的七则碎笔》
+   佩索阿《惶然录》 · 里斯本二楼账簿格线与七张“异名者”不同纸张字体碎笔 */
+
+.w20261225-05 {
+  --ledger-bg: #f1eee5;
+  --ledger-line: rgba(66, 94, 124, 0.14);
+  --ledger-red: rgba(164, 62, 54, 0.28);
+  --ink: #22262c;
+  --ink-muted: #58606b;
+  --pen-blue: #19355c;
+  --lamp-ochre: #b57b2a;
+
+  background-color: var(--ledger-bg);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 31px,
+    var(--ledger-line) 31px,
+    var(--ledger-line) 32px
+  );
+  color: var(--ink);
+  font-family: var(--font-serif);
+  position: relative;
+  overflow-x: clip;
+}
+
+.w20261225-05 .kit-armed.w20261225-05-lift {
+  opacity: 0.88;
+  transform: translateY(10px);
+  transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.w20261225-05 .kit-armed.w20261225-05-lift.kit-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* 贯通整页的账簿朱红双竖栏线（桌面端） */
+@media (min-width: 960px) {
+  .w20261225-05::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 4.5rem;
+    width: 4px;
+    border-left: 1px solid var(--ledger-red);
+    border-right: 1px solid var(--ledger-red);
+    pointer-events: none;
+    z-index: 1;
+  }
+}
+
+/* ---------- HERO: 账房窗台与摊开的空白账簿 ---------- */
+.w20261225-05-hero {
+  position: relative;
+  z-index: 2;
+  padding: 5.75rem 1.25rem 3.25rem;
+  border-bottom: 2px double rgba(164, 62, 54, 0.38);
+  background: rgba(244, 241, 232, 0.78);
+}
+
+.w20261225-05-hero-inner {
+  max-width: 74rem;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.25rem;
+  align-items: center;
+}
+
+@media (min-width: 960px) {
+  .w20261225-05-hero {
+    padding: 6.5rem 2.75rem 4rem 6.25rem;
+  }
+
+  .w20261225-05-hero-inner {
+    grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+    gap: 3.25rem;
+  }
+}
+
+.w20261225-05-ledger-kicker {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 0.8rem;
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  color: #8c3730;
+  margin-bottom: 1.2rem;
+}
+
+.w20261225-05-title {
+  margin: 0 0 1rem;
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: clamp(1.75rem, 2.85vw, 2.55rem);
+  line-height: 1.32;
+  letter-spacing: 0.03em;
+  color: var(--ink);
+}
+
+.w20261225-05-subtitle {
+  margin: 0 0 1.6rem;
+  font-size: clamp(0.98rem, 1.26vw, 1.12rem);
+  line-height: 1.75;
+  color: var(--ink-muted);
+}
+
+.w20261225-05-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(66, 94, 124, 0.22);
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+}
+
+.w20261225-05-plate {
+  margin: 0;
+  padding: 0.65rem;
+  background: #faf8f2;
+  border: 1px solid rgba(66, 94, 124, 0.26);
+  box-shadow: 0 14px 36px rgba(34, 38, 44, 0.1);
+}
+
+.w20261225-05-plate-img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+}
+
+.w20261225-05-plate-cap {
+  margin-top: 0.65rem;
+  font-size: 0.83rem;
+  line-height: 1.6;
+  color: var(--ink-muted);
+}
+
+/* ---------- 账簿主体：左侧借贷目录 × 右侧七张异名者纸笺 ---------- */
+.w20261225-05-stage {
+  position: relative;
+  z-index: 2;
+  max-width: 74rem;
+  margin: 0 auto;
+  padding: 3.25rem 1.25rem 6rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+  align-items: start;
+}
+
+@media (min-width: 1040px) {
+  .w20261225-05-stage {
+    padding: 4.5rem 2.75rem 6.75rem 6.25rem;
+    grid-template-columns: 14.5rem minmax(0, 1fr);
+    gap: 3.5rem;
+  }
+}
+
+.w20261225-05-rail {
+  display: none;
+}
+
+@media (min-width: 1040px) {
+  .w20261225-05-rail {
+    display: block;
+    position: sticky;
+    top: 5.75rem;
+  }
+}
+
+.w20261225-05-folio-card {
+  background: #faf8f1;
+  border: 1px solid rgba(66, 94, 124, 0.25);
+  border-top: 3px solid #8c3730;
+  padding: 1.15rem 1rem;
+  box-shadow: 0 8px 24px rgba(34, 38, 44, 0.06);
+}
+
+.w20261225-05-folio-head {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-sans);
+  font-size: 0.66rem;
+  letter-spacing: 0.16em;
+  color: #8c3730;
+  padding-bottom: 0.6rem;
+  margin-bottom: 0.7rem;
+  border-bottom: 1px double rgba(164, 62, 54, 0.35);
+}
+
+.w20261225-05-folio-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.w20261225-05-folio-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  width: 100%;
+  text-align: left;
+  padding: 0.42rem 0.5rem;
+  border-radius: 2px;
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.w20261225-05-folio-btn:hover {
+  background: rgba(66, 94, 124, 0.08);
+  color: var(--ink);
+}
+
+.w20261225-05-folio-btn--active {
+  background: rgba(164, 62, 54, 0.1);
+  color: #7c2b25;
+  font-weight: 500;
+}
+
+.w20261225-05-folio-num {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  min-width: 1.4rem;
+}
+
+.w20261225-05-folio-paper {
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  opacity: 0.85;
+}
+
+.w20261225-05-balance {
+  margin-top: 0.95rem;
+  padding-top: 0.75rem;
+  border-top: 1px double rgba(164, 62, 54, 0.35);
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+  display: flex;
+  justify-content: space-between;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- 七则“异名者”独立纸张与字体碎笔 ---------- */
+.w20261225-05-slips {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+  max-width: 46rem;
+  width: 100%;
+  min-width: 0;
+}
+
+.w20261225-05-slip {
+  position: relative;
+  padding: 1.85rem 1.45rem 1.85rem;
+  border: 1px solid rgba(34, 38, 44, 0.16);
+  box-shadow: 0 10px 28px rgba(34, 38, 44, 0.08);
+  transition: transform 0.45s ease, box-shadow 0.45s ease;
+}
+
+@media (min-width: 720px) {
+  .w20261225-05-slip {
+    padding: 2.35rem 2.75rem 2.35rem;
+  }
+}
+
+.w20261225-05-slip--focused {
+  box-shadow: 0 18px 42px rgba(34, 38, 44, 0.14);
+}
+
+.w20261225-05-slip-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.6rem;
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid rgba(34, 38, 44, 0.14);
+}
+
+.w20261225-05-slip-num {
+  margin: 0;
+  font-size: 1.55rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.08em;
+}
+
+.w20261225-05-slip-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  opacity: 0.78;
+}
+
+.w20261225-05-pin-btn {
+  padding: 0.18rem 0.5rem;
+  border: 1px solid currentColor;
+  border-radius: 2px;
+  font-family: var(--font-sans);
+  font-size: 0.66rem;
+  letter-spacing: 0.1em;
+  opacity: 0.78;
+  transition: opacity 0.2s ease;
+}
+
+.w20261225-05-pin-btn:hover {
+  opacity: 1;
+}
+
+.w20261225-05-slip-prose p {
+  margin: 0;
+  text-indent: 0;
+  text-align: justify;
+  color: inherit;
+}
+
+/* 1 · 贝尔纳多·索阿雷斯：空白账页活笺（蓝灰栏线 + 朱红页眉） */
+.w20261225-05-slip--0 {
+  background:
+    linear-gradient(to right, transparent 2.1rem, rgba(164, 62, 54, 0.2) 2.1rem, rgba(164, 62, 54, 0.2) calc(2.1rem + 1px), transparent calc(2.1rem + 1px)),
+    #fbf9f2;
+  color: #1f242b;
+  font-family: var(--font-serif);
+}
+
+/* 2 · 冷雨石板便条：铅灰棉纸 + 冷静无衬线微调 */
+.w20261225-05-slip--1 {
+  background: #e6eaed;
+  border-color: #bcc5cc;
+  color: #1a232b;
+  font-family: var(--font-sans);
+  letter-spacing: 0.03em;
+}
+
+.w20261225-05-slip--1 .w20261225-05-slip-prose {
+  font-family: var(--font-sans);
+}
+
+/* 3 · 旁观者宽边信笺：米白柔纹纸 + 轻盈宽字距宋明 */
+.w20261225-05-slip--2 {
+  background: #fcfaf3;
+  border: 1px solid #dcd3be;
+  border-left: 4px solid #758478;
+  color: #252b26;
+}
+
+.w20261225-05-slip--2 .w20261225-05-slip-prose p {
+  letter-spacing: 0.06em;
+  line-height: 2.25;
+}
+
+/* 4 · 干墨钢笔纸：冷白吸墨纸 + 深蓝墨水色 + 纸角钢笔洇墨圆斑 */
+.w20261225-05-slip--3 {
+  background:
+    radial-gradient(circle 42px at 90% 18%, rgba(25, 53, 92, 0.16) 0%, rgba(25, 53, 92, 0.04) 48%, transparent 72%),
+    #f2f5fa;
+  border-color: #c2cee0;
+  color: #14294a;
+}
+
+/* 5 · 铸铁路灯雾笺：暖米黄雾纸 + 昏黄路灯边线 */
+.w20261225-05-slip--4 {
+  background:
+    radial-gradient(ellipse 60% 70% at 10% 0%, rgba(224, 168, 72, 0.16) 0%, transparent 65%),
+    #f7f0df;
+  border-color: #d6c198;
+  border-top: 3px solid var(--lamp-ochre);
+  color: #2b2114;
+}
+
+/* 6 · 港口牛皮草稿：未漂白牛皮纸 + 粗砺稳重笔触 */
+.w20261225-05-slip--5 {
+  background: #ede3d1;
+  border: 1px dashed #9d8568;
+  color: #2c1f15;
+}
+
+.w20261225-05-slip--5 .w20261225-05-slip-prose p {
+  font-weight: 500;
+}
+
+/* 7 · 晚霞收卷尾笺：微红云隙冷白纸 + 沉静双底线 */
+.w20261225-05-slip--6 {
+  background: linear-gradient(180deg, #f8f1ed 0%, #f8f6f2 36%);
+  border-color: #d4c4be;
+  border-top: 2px solid #b5776f;
+  border-bottom: 3px double #6a6266;
+  color: #201d21;
+}
+
+/* 桌面端微妙手工铺放错位（点按展平时回正，移动端始终工整零溢出） */
+@media (min-width: 960px) {
+  .w20261225-05-slip--tilted-l {
+    transform: rotate(-0.55deg);
+  }
+
+  .w20261225-05-slip--tilted-r {
+    transform: rotate(0.55deg);
+  }
+
+  .w20261225-05-slip--flat {
+    transform: rotate(0deg);
+  }
+}
+
+/* 移动端底部七则快捷条 */
+.w20261225-05-mobile-ledger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem;
+  position: sticky;
+  bottom: 0;
+  z-index: 25;
+  padding: 0.48rem 0.75rem;
+  background: rgba(34, 38, 44, 0.95);
+  border-top: 2px solid #8c3730;
+}
+
+@media (min-width: 1040px) {
+  .w20261225-05-mobile-ledger {
+    display: none;
+  }
+}
+
+.w20261225-05-mobile-btn {
+  flex: 1;
+  padding: 0.32rem 0.15rem;
+  font-family: var(--font-serif);
+  font-size: 0.78rem;
+  color: #c8cfd8;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  text-align: center;
+}
+
+.w20261225-05-mobile-btn--active {
+  background: #faf8f1;
+  color: #7c2b25;
+  border-color: #faf8f1;
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .w20261225-05-slip {
+    transform: none !important;
+    transition: none;
+  }
+}

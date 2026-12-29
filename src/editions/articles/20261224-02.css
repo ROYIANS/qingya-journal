@@ -1,0 +1,386 @@
+/* =========================================================
+   20261224-02 · 李娟《风雪天修补羊圈门》
+   Sunlit Altai Snowfield · Horizontal Wind-Snow & Assembled Sheepfold Gate
+   ========================================================= */
+
+.w20261224-02 {
+  --snow-sky: #e4eef6;
+  --snow-ground: #f8fafc;
+  --snow-card: #ffffff;
+  --snow-ink: #1c2228;
+  --snow-ink-soft: #495663;
+  --snow-muted: #6e7d8c;
+  --larch: #7b583b;
+  --larch-light: #a67e58;
+  --straw: #bf9347;
+  --rust-wire: #9a4a2c;
+  --ice-line: rgba(74, 107, 138, 0.2);
+
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  overflow-x: clip;
+  background-color: var(--snow-ground);
+  color: var(--snow-ink);
+  font-family: var(--font-serif);
+}
+
+/* ==================== ALTAI WINTER HORIZON HERO ==================== */
+.w20261224-02 .w02-hero {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(5.2rem, 8.2vh, 6.4rem) clamp(1.1rem, 4vw, 3.5rem) clamp(2.5rem, 5vw, 4rem);
+  background: linear-gradient(180deg, #d7e6f2 0%, #eaf2f8 46%, #f8fafc 100%);
+  border-bottom: 1px solid var(--ice-line);
+}
+
+/* Horizontal blowing snow streaks across the winter sky */
+.w20261224-02 .w02-wind-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.w20261224-02 .w02-snow-streak {
+  position: absolute;
+  height: 1.5px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.88), transparent);
+  animation-name: w20261224-02-drift;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes w20261224-02-drift {
+  0% {
+    transform: translateX(-20vw) translateY(0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.85;
+  }
+  85% {
+    opacity: 0.75;
+  }
+  100% {
+    transform: translateX(115vw) translateY(14px);
+    opacity: 0;
+  }
+}
+
+.w20261224-02 .w02-hero-wrap {
+  position: relative;
+  z-index: 2;
+  max-width: 1160px;
+  margin: 0 auto;
+}
+
+.w20261224-02 .w02-masthead {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 1rem 2.5rem;
+  align-items: end;
+  margin-bottom: clamp(1.75rem, 3.5vw, 2.75rem);
+}
+
+.w20261224-02 .w02-kicker {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  color: var(--larch);
+  margin-bottom: 0.85rem;
+}
+
+.w20261224-02 .w02-title {
+  margin: 0;
+  font-size: clamp(2.05rem, 4.4vw, 3.6rem);
+  line-height: 1.2;
+  font-weight: 700;
+  color: var(--snow-ink);
+  letter-spacing: 0.03em;
+  text-wrap: balance;
+}
+
+.w20261224-02 .w02-subtitle {
+  margin: 0.9rem 0 0;
+  font-size: clamp(0.98rem, 1.35vw, 1.14rem);
+  line-height: 1.7;
+  color: var(--snow-ink-soft);
+}
+
+.w20261224-02 .w02-meta-box {
+  padding: 0.95rem 1.25rem;
+  border-left: 2px solid var(--straw);
+  background: rgba(255, 255, 255, 0.72);
+  font-size: 0.84rem;
+  line-height: 1.7;
+  color: var(--snow-ink-soft);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.w20261224-02 .w02-meta-box strong {
+  display: block;
+  color: var(--larch);
+  font-weight: 600;
+}
+
+.w20261224-02 .w02-panoramic-fig {
+  margin: 0;
+}
+
+.w20261224-02 .w02-panoramic-frame {
+  padding: 0.55rem;
+  background-color: var(--snow-card);
+  border: 1px solid var(--ice-line);
+  box-shadow: 0 22px 52px rgba(48, 72, 96, 0.12);
+}
+
+.w20261224-02 .w02-panoramic-img {
+  width: 100%;
+  max-height: 540px;
+  object-fit: cover;
+  object-position: center 55%;
+  display: block;
+}
+
+.w20261224-02 .w02-panoramic-cap {
+  margin-top: 0.85rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 1.25rem;
+  font-size: 0.82rem;
+  color: var(--snow-muted);
+}
+
+/* ==================== WORKSPACE: STICKY SHEEPFOLD GATE + PROSE ==================== */
+.w20261224-02 .w02-workspace {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: clamp(2.5rem, 5vw, 4.5rem) clamp(1.1rem, 4vw, 3.5rem) clamp(4rem, 7vw, 6.5rem);
+  display: grid;
+  grid-template-columns: 320px minmax(0, 1fr);
+  gap: clamp(2rem, 4.5vw, 4.5rem);
+  align-items: start;
+}
+
+/* Sticky Progressive Gate Repair Workbench */
+.w20261224-02 .w02-gate-panel {
+  position: sticky;
+  top: 5.2rem;
+  background-color: var(--snow-card);
+  border: 1px solid var(--ice-line);
+  padding: 1.2rem;
+  box-shadow: 0 14px 32px rgba(48, 72, 96, 0.08);
+}
+
+.w20261224-02 .w02-gate-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 0.85rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid var(--ice-line);
+}
+
+.w20261224-02 .w02-gate-title {
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: var(--larch);
+  letter-spacing: 0.06em;
+}
+
+.w20261224-02 .w02-gate-tilt {
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--snow-muted);
+}
+
+.w20261224-02 .w02-gate-canvas {
+  background: linear-gradient(180deg, #e5eff7 0%, #f4f7fa 68%, #eef2f5 100%);
+  border: 1px solid rgba(74, 107, 138, 0.16);
+  padding: 0.5rem;
+  overflow: hidden;
+}
+
+.w20261224-02 .w02-gate-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.w20261224-02 .w02-gate-assembly {
+  transform-origin: 150px 142px;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.w20261224-02 .w02-plank {
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+}
+
+.w20261224-02 .w02-step-list {
+  margin-top: 0.9rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.38rem;
+}
+
+.w20261224-02 .w02-step-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.42rem 0.5rem;
+  border: 1px solid var(--ice-line);
+  background-color: #fafcfd;
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  color: var(--snow-muted);
+  text-align: left;
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.w20261224-02 .w02-step-btn:hover {
+  border-color: var(--larch);
+  color: var(--snow-ink);
+}
+
+.w20261224-02 .w02-step-btn.is-done {
+  color: var(--larch);
+  background-color: #fbf7f1;
+  border-color: rgba(123, 88, 59, 0.35);
+}
+
+.w20261224-02 .w02-step-btn.is-active {
+  color: #ffffff;
+  background-color: var(--larch);
+  border-color: var(--larch);
+}
+
+.w20261224-02 .w02-gate-caption {
+  margin-top: 0.8rem;
+  font-size: 0.78rem;
+  line-height: 1.55;
+  color: var(--snow-ink-soft);
+}
+
+/* ==================== PROSE COLUMN ==================== */
+.w20261224-02 .w02-article {
+  min-width: 0;
+  max-width: 42rem;
+}
+
+.w20261224-02 .w02-para-card {
+  position: relative;
+  padding: 0 0 1.85rem;
+  margin-bottom: 1.85rem;
+  border-bottom: 1px solid var(--ice-line);
+}
+
+.w20261224-02 .w02-para-card:last-of-type {
+  border-bottom: 0;
+  margin-bottom: 0;
+  padding-bottom: 0.5rem;
+}
+
+.w20261224-02 .w02-para-head {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 0.75rem;
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  color: var(--larch);
+}
+
+.w20261224-02 .w02-para-num {
+  padding: 0.14rem 0.45rem;
+  background-color: rgba(191, 147, 71, 0.16);
+  color: #7d5824;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.w20261224-02 .w02-prose {
+  color: var(--snow-ink);
+}
+
+.w20261224-02 .w02-prose p {
+  margin: 0;
+  color: var(--snow-ink);
+}
+
+.w20261224-02 .w02-lead p {
+  text-indent: 0;
+}
+
+.w20261224-02 .w02-lead p::first-letter {
+  float: left;
+  font-size: 3.1em;
+  line-height: 0.9;
+  font-weight: 700;
+  padding: 0.08em 0.14em 0 0;
+  color: var(--larch);
+}
+
+.w20261224-02 .w02-dugout-end {
+  margin-top: 2.25rem;
+  padding: 1.15rem 1.35rem;
+  background: linear-gradient(90deg, rgba(191, 147, 71, 0.12), rgba(228, 238, 246, 0.5));
+  border-left: 3px solid var(--straw);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 1.25rem;
+  font-size: 0.84rem;
+  color: var(--snow-ink-soft);
+}
+
+/* Safe non-hiding reveal */
+.w20261224-02 .kit-armed.w02-cue {
+  opacity: 0.92;
+  transform: translateY(10px);
+  transition: opacity 0.55s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.w20261224-02 .kit-armed.w02-cue.kit-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* ==================== RESPONSIVE (MOBILE <= 900px) ==================== */
+@media (max-width: 900px) {
+  .w20261224-02 .w02-masthead {
+    grid-template-columns: 1fr;
+  }
+
+  .w20261224-02 .w02-workspace {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+  }
+
+  .w20261224-02 .w02-gate-panel {
+    position: static;
+  }
+
+  .w20261224-02 .w02-step-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .w20261224-02 .w02-snow-streak {
+    animation: none !important;
+    opacity: 0.25;
+  }
+
+  .w20261224-02 .w02-gate-assembly,
+  .w20261224-02 .w02-plank {
+    transition: none !important;
+  }
+}

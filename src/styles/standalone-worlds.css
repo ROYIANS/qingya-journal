@@ -3425,3 +3425,1045 @@
   color: #232B33;
   letter-spacing: 0.04em;
 }
+
+/* ==========================================================================
+   NO. 010 (2026-12-29) STANDALONE FULL-BLEED VISUAL WORLDS
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   20261229-01: 阿城 · 琥珀老木与生铁工坊宇宙 (sw-w2901)
+   -------------------------------------------------------------------------- */
+.sw-w2901 {
+  width: 100%;
+  overflow-x: clip;
+  background-color: #161412;
+  color: #EADCC8;
+}
+
+.sw2901-hero {
+  display: grid;
+  grid-template-columns: 1fr;
+  min-height: 90vh;
+  background: linear-gradient(175deg, #12100E 0%, #1A1714 55%, #141210 100%);
+  border-bottom: 1px solid rgba(217, 155, 82, 0.28);
+}
+
+@media (min-width: 960px) {
+  .sw2901-hero {
+    grid-template-columns: 1.05fr 0.95fr;
+    min-height: 100vh;
+  }
+}
+
+.sw2901-stage {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 4.5rem 1.25rem 2rem;
+  background-color: #0E0C0A;
+}
+
+@media (min-width: 960px) {
+  .sw2901-stage {
+    padding: 5rem 3.5rem;
+  }
+}
+
+.sw2901-frame {
+  position: relative;
+  border: 1px solid rgba(234, 220, 200, 0.2);
+  padding: 0.6rem;
+  background-color: #181512;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+}
+
+.sw2901-frame img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
+  filter: contrast(1.04) brightness(0.97);
+}
+
+.sw2901-caption {
+  margin-top: 1rem;
+  font-family: var(--font-serif);
+  font-size: 0.78rem;
+  line-height: 1.6;
+  color: #9E9384;
+  letter-spacing: 0.05em;
+}
+
+.sw2901-hero-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 2.5rem 1.5rem 4.5rem;
+  max-width: 42rem;
+  margin: 0 auto;
+}
+
+@media (min-width: 960px) {
+  .sw2901-hero-copy {
+    padding: 5rem 3.5rem 5rem 2rem;
+  }
+}
+
+.sw2901-kicker {
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+  letter-spacing: 0.22em;
+  color: #D99B52;
+  text-transform: uppercase;
+  margin-bottom: 1.25rem;
+}
+
+.sw2901-title {
+  margin: 0 0 1rem;
+  font-family: var(--font-serif);
+  font-size: clamp(2.1rem, 4vw, 3.4rem);
+  font-weight: 500;
+  line-height: 1.25;
+  color: #F5EAE0;
+  text-wrap: balance;
+  letter-spacing: 0.04em;
+}
+
+.sw2901-sub {
+  margin: 0 0 1.75rem;
+  font-family: var(--font-serif);
+  font-size: clamp(0.96rem, 1.4vw, 1.15rem);
+  line-height: 1.65;
+  color: #B5A898;
+  text-wrap: balance;
+}
+
+.sw2901-amber-rule {
+  width: 3.5rem;
+  height: 2px;
+  background-color: #D99B52;
+  margin-bottom: 1.75rem;
+}
+
+.sw2901-lead {
+  margin: 0 0 2rem;
+  font-family: var(--font-serif);
+  font-size: clamp(0.98rem, 1.4vw, 1.12rem);
+  line-height: 1.95;
+  color: #D8CCC0;
+  letter-spacing: 0.03em;
+}
+
+.sw2901-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  font-family: var(--font-serif);
+  font-size: 0.82rem;
+  color: #8C8072;
+}
+
+.sw2901-prose-sheet {
+  background-color: #161412;
+  padding: 4.5rem 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .sw2901-prose-sheet {
+    padding: 6rem 2.5rem;
+  }
+}
+
+.sw2901-prose {
+  max-width: 44rem;
+  margin: 0 auto;
+}
+
+.sw2901-prose p {
+  margin: 0 0 2rem;
+  font-family: var(--font-serif);
+  font-size: clamp(1.05rem, 1.5vw, 1.18rem);
+  line-height: 2.1;
+  color: #E2D7C8;
+  letter-spacing: 0.03em;
+  text-align: justify;
+}
+
+.sw2901-dropcap::first-letter {
+  float: left;
+  font-size: 3.8rem;
+  line-height: 0.88;
+  padding-right: 0.65rem;
+  padding-top: 0.2rem;
+  color: #D99B52;
+  font-family: var(--font-serif);
+}
+
+.sw2901-monument {
+  background: radial-gradient(circle at center, #24201B 0%, #171512 80%);
+  border-top: 1px solid rgba(217, 155, 82, 0.24);
+  border-bottom: 1px solid rgba(217, 155, 82, 0.24);
+  padding: 5rem 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .sw2901-monument {
+    padding: 7rem 3rem;
+  }
+}
+
+.sw2901-monument-inner {
+  max-width: 46rem;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.sw2901-vertical-calligraphy {
+  display: flex;
+  justify-content: center;
+  gap: 1.25rem;
+  margin-bottom: 2.75rem;
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  letter-spacing: 0.4em;
+  color: rgba(217, 155, 82, 0.6);
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  height: 9rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.sw2901-monument blockquote {
+  margin: 0 0 1.5rem;
+  font-family: var(--font-serif);
+  font-size: clamp(1.15rem, 2vw, 1.4rem);
+  line-height: 2;
+  color: #F8EFE4;
+  letter-spacing: 0.05em;
+  text-wrap: balance;
+}
+
+.sw2901-monument cite {
+  font-family: var(--font-serif);
+  font-size: 0.85rem;
+  color: #9C8F7E;
+  letter-spacing: 0.1em;
+  font-style: normal;
+  display: block;
+}
+
+/* --------------------------------------------------------------------------
+   20261229-02: 海明威 · 极北冻河与生铅白荒原 (sw-w2902)
+   -------------------------------------------------------------------------- */
+.sw-w2902 {
+  width: 100%;
+  overflow-x: clip;
+  background-color: #EDF3F7;
+  color: #11202D;
+}
+
+.sw2902-hero {
+  background: linear-gradient(180deg, #DFE9F0 0%, #EDF3F7 100%);
+  border-bottom: 2px solid #C8D8E4;
+  padding: 5rem 1.25rem 4rem;
+}
+
+@media (min-width: 768px) {
+  .sw2902-hero {
+    padding: 7rem 2.5rem 5rem;
+  }
+}
+
+.sw2902-hero-inner {
+  max-width: 52rem;
+  margin: 0 auto;
+}
+
+.sw2902-kicker {
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  letter-spacing: 0.25em;
+  color: #3B5A75;
+  font-weight: 600;
+  text-transform: uppercase;
+  margin-bottom: 1.25rem;
+}
+
+.sw2902-title {
+  margin: 0 0 1rem;
+  font-family: var(--font-serif);
+  font-size: clamp(2.2rem, 4.4vw, 3.8rem);
+  font-weight: 600;
+  line-height: 1.2;
+  color: #0E1B26;
+  text-wrap: balance;
+  letter-spacing: 0.02em;
+}
+
+.sw2902-sub {
+  margin: 0 0 2.5rem;
+  font-family: var(--font-serif);
+  font-size: clamp(1rem, 1.6vw, 1.25rem);
+  line-height: 1.6;
+  color: #385066;
+  text-wrap: balance;
+}
+
+.sw2902-stage {
+  margin: 0 0 2.5rem;
+}
+
+.sw2902-frame {
+  background-color: #FFFFFF;
+  border: 1px solid #BACEDD;
+  padding: 0.65rem;
+  box-shadow: 0 16px 45px rgba(17, 32, 45, 0.08);
+}
+
+.sw2902-frame img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
+}
+
+.sw2902-caption {
+  margin-top: 0.85rem;
+  font-family: var(--font-serif);
+  font-size: 0.78rem;
+  color: #556E82;
+  letter-spacing: 0.04em;
+}
+
+.sw2902-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  font-family: var(--font-serif);
+  font-size: 0.82rem;
+  color: #5F7A90;
+  margin-bottom: 1.75rem;
+  border-bottom: 1px solid #D1DFEA;
+  padding-bottom: 1rem;
+}
+
+.sw2902-lead {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.05rem, 1.6vw, 1.22rem);
+  line-height: 2;
+  color: #192D3D;
+  letter-spacing: 0.02em;
+}
+
+.sw2902-sheet {
+  background-color: #F6FAFC;
+  padding: 4.5rem 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .sw2902-sheet {
+    padding: 6.5rem 2.5rem;
+  }
+}
+
+.sw2902-prose {
+  max-width: 44rem;
+  margin: 0 auto;
+}
+
+.sw2902-prose p {
+  margin: 0 0 2rem;
+  font-family: var(--font-serif);
+  font-size: clamp(1.05rem, 1.5vw, 1.18rem);
+  line-height: 2.1;
+  color: #152635;
+  letter-spacing: 0.02em;
+  text-align: justify;
+}
+
+.sw2902-dropcap::first-letter {
+  float: left;
+  font-size: 3.8rem;
+  line-height: 0.88;
+  padding-right: 0.65rem;
+  padding-top: 0.2rem;
+  color: #27455C;
+  font-family: var(--font-serif);
+}
+
+.sw2902-threshold {
+  background-color: #11202D;
+  color: #EDF3F7;
+  padding: 5.5rem 1.5rem;
+  border-top: 1px solid #23394D;
+  border-bottom: 1px solid #23394D;
+}
+
+@media (min-width: 768px) {
+  .sw2902-threshold {
+    padding: 7.5rem 3rem;
+  }
+}
+
+.sw2902-threshold-inner {
+  max-width: 44rem;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.sw2902-ice-coordinates {
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  letter-spacing: 0.22em;
+  color: #6D94B3;
+  margin-bottom: 2rem;
+}
+
+.sw2902-threshold blockquote {
+  margin: 0 0 1.75rem;
+  font-family: var(--font-serif);
+  font-size: clamp(1.2rem, 2.2vw, 1.55rem);
+  line-height: 1.9;
+  color: #FFFFFF;
+  letter-spacing: 0.04em;
+  text-wrap: balance;
+}
+
+.sw2902-threshold cite {
+  font-family: var(--font-serif);
+  font-size: 0.85rem;
+  color: #8CA9C2;
+  letter-spacing: 0.1em;
+  font-style: normal;
+  display: block;
+}
+
+/* --------------------------------------------------------------------------
+   20261229-03: 纳博科夫 · 深祖母绿棱镜与旧呢绒光斑 (sw-w2903)
+   -------------------------------------------------------------------------- */
+.sw-w2903 {
+  width: 100%;
+  overflow-x: clip;
+  background-color: #0A1612;
+  color: #E2ECE5;
+}
+
+.sw2903-hero {
+  background: radial-gradient(circle at 75% 20%, #142E25 0%, #0A1612 75%);
+  border-bottom: 1px solid rgba(212, 175, 55, 0.35);
+  padding: 4.5rem 1.25rem 3.5rem;
+}
+
+@media (min-width: 960px) {
+  .sw2903-hero {
+    padding: 5.5rem 3.5rem 4.5rem;
+  }
+}
+
+.sw2903-specimen-bar {
+  max-width: 68rem;
+  margin: 0 auto 3rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  letter-spacing: 0.25em;
+  color: #D4AF37;
+  text-transform: uppercase;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+  padding-bottom: 1rem;
+}
+
+.sw2903-divider {
+  font-size: 0.5rem;
+  color: rgba(212, 175, 55, 0.5);
+}
+
+.sw2903-hero-layout {
+  max-width: 68rem;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 3rem;
+  align-items: center;
+}
+
+@media (min-width: 960px) {
+  .sw2903-hero-layout {
+    grid-template-columns: 1fr 1.05fr;
+    gap: 4rem;
+  }
+}
+
+.sw2903-kicker {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  color: #8BA89B;
+  margin-bottom: 1.25rem;
+  text-transform: uppercase;
+}
+
+.sw2903-title {
+  margin: 0 0 1rem;
+  font-family: var(--font-serif);
+  font-size: clamp(2.1rem, 3.8vw, 3.3rem);
+  font-weight: 500;
+  line-height: 1.28;
+  color: #FFFFFF;
+  text-wrap: balance;
+  letter-spacing: 0.04em;
+}
+
+.sw2903-sub {
+  margin: 0 0 1.75rem;
+  font-family: var(--font-serif);
+  font-size: clamp(0.96rem, 1.4vw, 1.15rem);
+  line-height: 1.65;
+  color: #A7C2B4;
+  text-wrap: balance;
+}
+
+.sw2903-gold-rule {
+  width: 4rem;
+  height: 2px;
+  background: linear-gradient(90deg, #D4AF37, transparent);
+  margin-bottom: 1.75rem;
+}
+
+.sw2903-lead {
+  margin: 0 0 2rem;
+  font-family: var(--font-serif);
+  font-size: clamp(0.98rem, 1.4vw, 1.14rem);
+  line-height: 2;
+  color: #D3E0D8;
+  letter-spacing: 0.03em;
+}
+
+.sw2903-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  font-family: var(--font-serif);
+  font-size: 0.82rem;
+  color: #8BA89B;
+}
+
+.sw2903-stage {
+  margin: 0;
+}
+
+.sw2903-glass-frame {
+  position: relative;
+  background-color: #0E1F1A;
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  padding: 0.65rem;
+  box-shadow: 0 20px 55px rgba(0, 0, 0, 0.7);
+}
+
+.sw2903-glass-frame img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
+}
+
+.sw2903-caption {
+  margin-top: 0.85rem;
+  font-family: var(--font-serif);
+  font-size: 0.78rem;
+  color: #829E91;
+  letter-spacing: 0.04em;
+}
+
+.sw2903-velvet-sheet {
+  background-color: #0A1612;
+  padding: 4.5rem 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .sw2903-velvet-sheet {
+    padding: 6.5rem 2.5rem;
+  }
+}
+
+.sw2903-prose {
+  max-width: 44rem;
+  margin: 0 auto;
+}
+
+.sw2903-prose p {
+  margin: 0 0 2rem;
+  font-family: var(--font-serif);
+  font-size: clamp(1.05rem, 1.5vw, 1.18rem);
+  line-height: 2.15;
+  color: #DEEAE2;
+  letter-spacing: 0.03em;
+  text-align: justify;
+}
+
+.sw2903-dropcap::first-letter {
+  float: left;
+  font-size: 3.8rem;
+  line-height: 0.88;
+  padding-right: 0.65rem;
+  padding-top: 0.2rem;
+  color: #D4AF37;
+  font-family: var(--font-serif);
+}
+
+.sw2903-cabinet {
+  background: linear-gradient(180deg, #10241E 0%, #0C1A15 100%);
+  border-top: 1px solid rgba(212, 175, 55, 0.25);
+  border-bottom: 1px solid rgba(212, 175, 55, 0.25);
+  padding: 5rem 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .sw2903-cabinet {
+    padding: 7rem 3rem;
+  }
+}
+
+.sw2903-cabinet-card {
+  max-width: 46rem;
+  margin: 0 auto;
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  padding: 3rem 2rem;
+  position: relative;
+  background-color: rgba(14, 31, 26, 0.6);
+  text-align: center;
+}
+
+.sw2903-corner-mark {
+  color: #D4AF37;
+  font-size: 1.2rem;
+  margin-bottom: 1.5rem;
+}
+
+.sw2903-cabinet-card blockquote {
+  margin: 0 0 1.75rem;
+  font-family: var(--font-serif);
+  font-size: clamp(1.12rem, 1.8vw, 1.38rem);
+  line-height: 2;
+  color: #FFFFFF;
+  letter-spacing: 0.05em;
+  text-wrap: balance;
+}
+
+.sw2903-cabinet-cite {
+  font-family: var(--font-serif);
+  font-size: 0.84rem;
+  color: #D4AF37;
+  letter-spacing: 0.08em;
+}
+
+/* --------------------------------------------------------------------------
+   20261229-04: 迟子建 · 大兴安岭雪夜、松烟与冻梨金石 (sw-w2904)
+   -------------------------------------------------------------------------- */
+.sw-w2904 {
+  width: 100%;
+  overflow-x: clip;
+  background-color: #0F141D;
+  color: #E2E8F0;
+}
+
+.sw2904-hero {
+  background: linear-gradient(180deg, #0A0D14 0%, #141B26 100%);
+  border-bottom: 2px solid rgba(224, 109, 40, 0.35);
+  padding: 5rem 1.25rem 4rem;
+}
+
+@media (min-width: 768px) {
+  .sw2904-hero {
+    padding: 7rem 2.5rem 5rem;
+  }
+}
+
+.sw2904-hero-banner {
+  max-width: 52rem;
+  margin: 0 auto;
+}
+
+.sw2904-kicker {
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  letter-spacing: 0.22em;
+  color: #E06D28;
+  font-weight: 600;
+  text-transform: uppercase;
+  margin-bottom: 1.25rem;
+}
+
+.sw2904-title {
+  margin: 0 0 1rem;
+  font-family: var(--font-serif);
+  font-size: clamp(2.1rem, 4.2vw, 3.6rem);
+  font-weight: 500;
+  line-height: 1.25;
+  color: #FFFFFF;
+  text-wrap: balance;
+  letter-spacing: 0.03em;
+}
+
+.sw2904-sub {
+  margin: 0 0 2.5rem;
+  font-family: var(--font-serif);
+  font-size: clamp(0.98rem, 1.5vw, 1.2rem);
+  line-height: 1.65;
+  color: #A0B2C6;
+  text-wrap: balance;
+}
+
+.sw2904-stage {
+  margin: 0 0 2.5rem;
+}
+
+.sw2904-frame {
+  background-color: #171E2B;
+  border: 1px solid rgba(224, 109, 40, 0.3);
+  padding: 0.65rem;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.75);
+}
+
+.sw2904-frame img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
+}
+
+.sw2904-caption {
+  margin-top: 0.85rem;
+  font-family: var(--font-serif);
+  font-size: 0.78rem;
+  color: #8C9EB2;
+  letter-spacing: 0.04em;
+}
+
+.sw2904-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  font-family: var(--font-serif);
+  font-size: 0.82rem;
+  color: #849BB2;
+  margin-bottom: 1.75rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding-bottom: 1rem;
+}
+
+.sw2904-lead {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.02rem, 1.5vw, 1.18rem);
+  line-height: 2;
+  color: #CBD8E6;
+  letter-spacing: 0.03em;
+}
+
+.sw2904-hearth-sheet {
+  background-color: #0F141D;
+  padding: 4.5rem 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .sw2904-hearth-sheet {
+    padding: 6.5rem 2.5rem;
+  }
+}
+
+.sw2904-prose {
+  max-width: 44rem;
+  margin: 0 auto;
+}
+
+.sw2904-prose p {
+  margin: 0 0 2rem;
+  font-family: var(--font-serif);
+  font-size: clamp(1.05rem, 1.5vw, 1.18rem);
+  line-height: 2.15;
+  color: #DCE5EE;
+  letter-spacing: 0.03em;
+  text-align: justify;
+}
+
+.sw2904-dropcap::first-letter {
+  float: left;
+  font-size: 3.8rem;
+  line-height: 0.88;
+  padding-right: 0.65rem;
+  padding-top: 0.2rem;
+  color: #E06D28;
+  font-family: var(--font-serif);
+}
+
+.sw2904-hearth-monument {
+  background: radial-gradient(circle at center, #261914 0%, #111620 85%);
+  border-top: 1px solid rgba(224, 109, 40, 0.3);
+  border-bottom: 1px solid rgba(224, 109, 40, 0.3);
+  padding: 5.5rem 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .sw2904-hearth-monument {
+    padding: 7.5rem 3rem;
+  }
+}
+
+.sw2904-monument-inner {
+  max-width: 44rem;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.sw2904-stove-flare {
+  font-size: 1.6rem;
+  margin-bottom: 1.5rem;
+}
+
+.sw2904-hearth-monument blockquote {
+  margin: 0 0 1.75rem;
+  font-family: var(--font-serif);
+  font-size: clamp(1.15rem, 2vw, 1.45rem);
+  line-height: 2;
+  color: #FFF2E8;
+  letter-spacing: 0.05em;
+  text-wrap: balance;
+}
+
+.sw2904-hearth-monument cite {
+  font-family: var(--font-serif);
+  font-size: 0.85rem;
+  color: #E06D28;
+  letter-spacing: 0.1em;
+  font-style: normal;
+  display: block;
+}
+
+/* --------------------------------------------------------------------------
+   20261229-05: 布罗茨基 · 冷大理石、冬日水域与干冷语法 (sw-w2905)
+   -------------------------------------------------------------------------- */
+.sw-w2905 {
+  width: 100%;
+  overflow-x: clip;
+  background-color: #F4F3EF;
+  color: #1A1E24;
+}
+
+.sw2905-hero {
+  max-width: 54rem;
+  margin: 0 auto;
+  padding: 5.5rem 1.25rem 3rem;
+  text-align: center;
+}
+
+@media (min-width: 768px) {
+  .sw2905-hero {
+    padding: 7.5rem 2.5rem 4rem;
+  }
+}
+
+.sw2905-kicker {
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  letter-spacing: 0.25em;
+  color: #5A6572;
+  font-weight: 500;
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+}
+
+.sw2905-title {
+  margin: 0 0 1.25rem;
+  font-family: var(--font-serif);
+  font-size: clamp(2.1rem, 4vw, 3.5rem);
+  font-weight: 400;
+  line-height: 1.28;
+  color: #0E1217;
+  text-wrap: balance;
+  letter-spacing: 0.04em;
+}
+
+.sw2905-sub {
+  margin: 0 auto 1.75rem;
+  max-width: 38rem;
+  font-family: var(--font-serif);
+  font-size: clamp(0.98rem, 1.5vw, 1.16rem);
+  line-height: 1.65;
+  color: #525E6C;
+  text-wrap: balance;
+}
+
+.sw2905-meta {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  font-family: var(--font-serif);
+  font-size: 0.82rem;
+  color: #7A8694;
+  margin-bottom: 2.75rem;
+}
+
+.sw2905-stage {
+  max-width: 52rem;
+  margin: 0 auto;
+}
+
+.sw2905-photo-box {
+  background-color: #FFFFFF;
+  border: 1px solid #D5D3CA;
+  padding: 0.65rem;
+  box-shadow: 0 16px 45px rgba(26, 30, 36, 0.06);
+}
+
+.sw2905-photo-box img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
+}
+
+.sw2905-caption {
+  margin-top: 0.85rem;
+  font-family: var(--font-serif);
+  font-size: 0.78rem;
+  color: #6B7785;
+  letter-spacing: 0.04em;
+}
+
+.sw2905-epigraph-monolith {
+  max-width: 44rem;
+  margin: 3.5rem auto 4.5rem;
+  padding: 0 1.5rem;
+  text-align: center;
+}
+
+.sw2905-epigraph-inner blockquote {
+  margin: 0 0 1.25rem;
+  font-family: var(--font-serif);
+  font-size: clamp(1.08rem, 1.7vw, 1.25rem);
+  line-height: 2;
+  color: #242A33;
+  letter-spacing: 0.04em;
+  text-wrap: balance;
+}
+
+.sw2905-epigraph-inner cite {
+  font-family: var(--font-serif);
+  font-size: 0.82rem;
+  color: #7B8795;
+  font-style: normal;
+  letter-spacing: 0.08em;
+  display: block;
+}
+
+.sw2905-suite {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 0 1.25rem 5rem;
+}
+
+@media (min-width: 768px) {
+  .sw2905-suite {
+    padding: 0 2rem 7rem;
+  }
+}
+
+.sw2905-movement {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  margin-bottom: 3.75rem;
+  padding-bottom: 3.25rem;
+  border-bottom: 1px solid #DFDDD3;
+}
+
+@media (min-width: 720px) {
+  .sw2905-movement {
+    grid-template-columns: 5.5rem 1fr;
+    gap: 2.5rem;
+  }
+}
+
+.sw2905-movement:last-child {
+  border-bottom: none;
+}
+
+.sw2905-movement-numeral {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 3.5vw, 2.75rem);
+  font-weight: 300;
+  color: #A09D90;
+  line-height: 1;
+}
+
+.sw2905-movement-title {
+  margin: 0 0 1.5rem;
+  font-family: var(--font-serif);
+  font-size: clamp(1.05rem, 1.5vw, 1.22rem);
+  font-weight: 500;
+  color: #12161C;
+  letter-spacing: 0.08em;
+}
+
+.sw2905-stanzas {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.sw2905-stanza {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.sw2905-line {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.02rem, 1.5vw, 1.15rem);
+  line-height: 2.05;
+  color: #242A33;
+  letter-spacing: 0.03em;
+}
+
+.sw2905-coda {
+  max-width: 36rem;
+  margin: 0 auto;
+  padding: 0 1.25rem 6.5rem;
+  text-align: center;
+}
+
+.sw2905-coda-rule {
+  width: 3.5rem;
+  height: 1px;
+  background-color: #B5B2A6;
+  margin: 0 auto 1.5rem;
+}
+
+.sw2905-coda-inscription {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  letter-spacing: 0.28em;
+  color: #8C897B;
+  text-transform: uppercase;
+}

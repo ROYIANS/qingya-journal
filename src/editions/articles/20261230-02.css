@@ -1,0 +1,231 @@
+/* =========================================================
+   20261230-02 · 雷蒙德·卡佛《厨房、化油器与十二月三十日的账单》
+   Visual Universe: Late-Night Formica Kitchen, Dark Machinery, Worn Receipts
+   ========================================================= */
+
+.w20261230-02 {
+  width: 100%;
+  min-height: 100vh;
+  overflow-x: clip;
+  background-color: #0b0f17;
+  color: #e6edf3;
+  --ink-primary: #f0f6fc;
+  --ink-secondary: #c9d1d9;
+  --ink-muted: #8b949e;
+  --carb-brass: #d29922;
+  --carb-blue: #58a6ff;
+  --metal-border: #30363d;
+  --panel-bg: #161b22;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans SC", sans-serif;
+}
+
+/* HERO: Late Night Fluorescent Kitchen */
+.w20261230-02-hero {
+  position: relative;
+  padding: 5.5rem 1.5rem 3.5rem;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(56, 139, 253, 0.12), transparent 70%),
+    linear-gradient(180deg, #0b0f17 0%, #111622 100%);
+  border-bottom: 1px solid var(--metal-border);
+}
+
+@media (min-width: 960px) {
+  .w20261230-02-hero {
+    padding: 6.5rem 4rem 4.5rem;
+  }
+}
+
+.w20261230-02-hero-grid {
+  max-width: 78rem;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+@media (min-width: 960px) {
+  .w20261230-02-hero-grid {
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 4rem;
+  }
+}
+
+.w20261230-02-hero-media {
+  position: relative;
+  margin: 0;
+}
+
+.w20261230-02-media-frame {
+  position: relative;
+  border-radius: 4px;
+  overflow: hidden;
+  border: 1px solid var(--metal-border);
+  box-shadow: 0 20px 45px -15px rgba(0, 0, 0, 0.65);
+  background-color: #0d1117;
+}
+
+.w20261230-02-hero-img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
+}
+
+.w20261230-02-media-caption {
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+  margin-top: 0.75rem;
+  line-height: 1.5;
+  font-family: var(--font-serif);
+}
+
+.w20261230-02-hero-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.w20261230-02-tag-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+  color: var(--carb-blue);
+  font-family: monospace;
+}
+
+.w20261230-02-gauge-badge {
+  display: inline-block;
+  padding: 0.2rem 0.55rem;
+  border: 1px solid rgba(210, 153, 34, 0.4);
+  color: var(--carb-brass);
+  font-size: 0.75rem;
+  border-radius: 2px;
+  background-color: rgba(210, 153, 34, 0.08);
+}
+
+.w20261230-02-title {
+  font-size: clamp(2rem, 3.8vw, 3.2rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--ink-primary);
+  text-wrap: balance;
+  margin: 0;
+}
+
+.w20261230-02-subtitle {
+  font-size: 1.05rem;
+  color: var(--ink-secondary);
+  line-height: 1.6;
+  margin: 0;
+}
+
+.w20261230-02-excerpt-box {
+  position: relative;
+  padding: 1.15rem 1.4rem;
+  background: var(--panel-bg);
+  border: 1px solid var(--metal-border);
+  border-left: 3px solid var(--carb-brass);
+  border-radius: 0 4px 4px 0;
+  font-size: 0.92rem;
+  line-height: 1.75;
+  color: var(--ink-secondary);
+  font-family: var(--font-serif);
+}
+
+.w20261230-02-byline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+  margin-top: 0.5rem;
+  font-family: monospace;
+}
+
+.w20261230-02-dot {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background-color: var(--metal-border);
+}
+
+/* CARBURATOR STATUS RAIL */
+.w20261230-02-status-bar {
+  max-width: 78rem;
+  margin: 2.5rem auto 0;
+  padding: 0.85rem 1.5rem;
+  background-color: rgba(22, 27, 34, 0.8);
+  border: 1px solid var(--metal-border);
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  font-family: monospace;
+  color: var(--ink-muted);
+}
+
+.w20261230-02-led {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--carb-brass);
+  box-shadow: 0 0 8px var(--carb-brass);
+  margin-right: 0.5rem;
+}
+
+/* PROSE READOUT BODY */
+.w20261230-02-body {
+  max-width: 50rem;
+  margin: 0 auto;
+  padding: 4rem 1.5rem 6rem;
+}
+
+@media (min-width: 768px) {
+  .w20261230-02-body {
+    padding: 5.5rem 2.5rem 7.5rem;
+  }
+}
+
+.w20261230-02-article-prose {
+  font-family: var(--font-serif);
+  color: var(--ink-primary);
+}
+
+.w20261230-02-article-prose p {
+  margin: 0 0 1.85rem;
+  line-height: 2.0;
+  text-align: justify;
+  letter-spacing: 0.015em;
+  font-size: 1.05rem;
+}
+
+.w20261230-02-reveal {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+[data-kit-ready="true"] .w20261230-02-reveal:not(.in-view) {
+  opacity: 0;
+  transform: translateY(16px);
+}
+
+/* CLOSING COLOPHON NOTE */
+.w20261230-02-colophon {
+  margin-top: 4.5rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--metal-border);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  font-size: 0.82rem;
+  font-family: monospace;
+  color: var(--ink-muted);
+}

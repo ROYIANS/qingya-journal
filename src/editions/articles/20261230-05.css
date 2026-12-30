@@ -1,0 +1,260 @@
+/* =========================================================
+   20261230-05 · 赖内·马利亚·里尔克《在严寒与星辰的转折处（五首）》
+   Visual Universe: Cosmic Indigo Abyssal Sky, Snow Monoliths, Celestial Gold
+   ========================================================= */
+
+.w20261230-05 {
+  width: 100%;
+  min-height: 100vh;
+  overflow-x: clip;
+  background-color: #050811;
+  color: #f8fafc;
+  --ink-primary: #ffffff;
+  --ink-secondary: #cbd5e1;
+  --ink-muted: #94a3b8;
+  --star-gold: #fde047;
+  --cosmic-blue: #38bdf8;
+  --stela-bg: rgba(15, 23, 42, 0.65);
+  --stela-border: rgba(148, 163, 184, 0.2);
+  font-family: var(--font-serif);
+}
+
+/* HERO: Cosmic Winter Horizon */
+.w20261230-05-hero {
+  position: relative;
+  padding: 5.5rem 1.5rem 3.5rem;
+  background:
+    radial-gradient(ellipse at 50% 10%, rgba(56, 189, 248, 0.15), transparent 70%),
+    radial-gradient(circle at 80% 30%, rgba(253, 224, 71, 0.08), transparent 45%),
+    linear-gradient(180deg, #050811 0%, #0a0f1d 100%);
+  border-bottom: 1px solid var(--stela-border);
+}
+
+@media (min-width: 960px) {
+  .w20261230-05-hero {
+    padding: 6.5rem 4rem 4.5rem;
+  }
+}
+
+.w20261230-05-hero-grid {
+  max-width: 78rem;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+@media (min-width: 960px) {
+  .w20261230-05-hero-grid {
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 4rem;
+  }
+}
+
+.w20261230-05-hero-media {
+  position: relative;
+  margin: 0;
+}
+
+.w20261230-05-media-frame {
+  position: relative;
+  border-radius: 4px;
+  overflow: hidden;
+  border: 1px solid var(--stela-border);
+  box-shadow: 0 20px 45px -15px rgba(0, 0, 0, 0.85);
+  background-color: #0b1120;
+}
+
+.w20261230-05-hero-img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
+}
+
+.w20261230-05-media-caption {
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+  margin-top: 0.75rem;
+  line-height: 1.5;
+  letter-spacing: 0.04em;
+}
+
+.w20261230-05-hero-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.w20261230-05-tag-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.82rem;
+  letter-spacing: 0.15em;
+  color: var(--cosmic-blue);
+  text-transform: uppercase;
+}
+
+.w20261230-05-star-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.2rem 0.6rem;
+  border: 1px solid rgba(253, 224, 71, 0.4);
+  color: var(--star-gold);
+  font-size: 0.75rem;
+  border-radius: 999px;
+  background-color: rgba(253, 224, 71, 0.08);
+}
+
+.w20261230-05-title {
+  font-size: clamp(2rem, 3.8vw, 3.2rem);
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: 0.02em;
+  color: var(--ink-primary);
+  text-wrap: balance;
+  margin: 0;
+}
+
+.w20261230-05-subtitle {
+  font-size: 1.05rem;
+  color: var(--ink-secondary);
+  line-height: 1.6;
+  margin: 0;
+}
+
+.w20261230-05-excerpt-box {
+  position: relative;
+  padding: 1.25rem 1.5rem;
+  background: var(--stela-bg);
+  border-left: 2px solid var(--star-gold);
+  border-radius: 0 4px 4px 0;
+  font-size: 0.95rem;
+  line-height: 1.8;
+  color: var(--ink-secondary);
+}
+
+.w20261230-05-byline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+  margin-top: 0.5rem;
+}
+
+.w20261230-05-dot {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background-color: var(--star-gold);
+}
+
+/* CELESTIAL ORBIT BAR */
+.w20261230-05-orbit-bar {
+  max-width: 78rem;
+  margin: 2.5rem auto 0;
+  padding: 1rem 1.5rem;
+  background: rgba(15, 23, 42, 0.6);
+  border: 1px solid var(--stela-border);
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.82rem;
+  color: var(--ink-secondary);
+  letter-spacing: 0.08em;
+}
+
+/* POETRY STELAS GRID */
+.w20261230-05-body {
+  max-width: 58rem;
+  margin: 0 auto;
+  padding: 4.5rem 1.5rem 6.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 4rem;
+}
+
+@media (min-width: 768px) {
+  .w20261230-05-body {
+    padding: 6rem 2.5rem 8rem;
+    gap: 5rem;
+  }
+}
+
+.w20261230-05-stela {
+  position: relative;
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0.75) 0%, rgba(10, 15, 29, 0.85) 100%);
+  border: 1px solid var(--stela-border);
+  border-radius: 6px;
+  padding: 2.5rem 2rem;
+  box-shadow: 0 15px 35px -10px rgba(0, 0, 0, 0.6);
+}
+
+@media (min-width: 768px) {
+  .w20261230-05-stela {
+    padding: 3.5rem 3.5rem;
+  }
+}
+
+.w20261230-05-stela-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--stela-border);
+  padding-bottom: 1.25rem;
+  margin-bottom: 2rem;
+}
+
+.w20261230-05-stela-title {
+  font-size: 1.45rem;
+  font-weight: 500;
+  color: var(--star-gold);
+  margin: 0;
+  letter-spacing: 0.05em;
+}
+
+.w20261230-05-stela-num {
+  font-size: 0.88rem;
+  color: var(--cosmic-blue);
+  letter-spacing: 0.15em;
+  font-family: monospace;
+}
+
+.w20261230-05-stela-poem {
+  font-size: 1.15rem;
+  line-height: 2.2;
+  color: var(--ink-primary);
+  white-space: pre-line;
+  letter-spacing: 0.04em;
+}
+
+.w20261230-05-reveal {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[data-kit-ready="true"] .w20261230-05-reveal:not(.in-view) {
+  opacity: 0;
+  transform: translateY(18px);
+}
+
+/* CLOSING COLOPHON NOTE */
+.w20261230-05-colophon {
+  margin-top: 2rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--stela-border);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+  line-height: 1.7;
+  text-align: center;
+}

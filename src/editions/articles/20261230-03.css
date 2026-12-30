@@ -1,0 +1,220 @@
+/* =========================================================
+   20261230-03 · 弗吉尼亚·伍尔夫《五点四十分的岁末换乘站：大衣、光弧与不可触及的人》
+   Visual Universe: Grand Vaulted Transit Concourse, Violet Twilight & Golden Clock
+   ========================================================= */
+
+.w20261230-03 {
+  width: 100%;
+  min-height: 100vh;
+  overflow-x: clip;
+  background-color: #0e0919;
+  color: #f5f0fb;
+  --ink-primary: #faf5ff;
+  --ink-secondary: #d8b4fe;
+  --ink-muted: #9d8ba9;
+  --clock-gold: #f59e0b;
+  --violet-glow: rgba(168, 85, 247, 0.18);
+  --glass-border: rgba(192, 132, 252, 0.22);
+  font-family: var(--font-serif);
+}
+
+/* HERO: Vaulted Transit Hall */
+.w20261230-03-hero {
+  position: relative;
+  padding: 5.5rem 1.5rem 3.5rem;
+  background:
+    radial-gradient(ellipse at 50% 15%, rgba(245, 158, 11, 0.16), transparent 60%),
+    radial-gradient(circle at 80% 80%, rgba(168, 85, 247, 0.14), transparent 50%),
+    linear-gradient(180deg, #0e0919 0%, #160e27 100%);
+  border-bottom: 1px solid var(--glass-border);
+}
+
+@media (min-width: 960px) {
+  .w20261230-03-hero {
+    padding: 6.5rem 4rem 4.5rem;
+  }
+}
+
+.w20261230-03-hero-grid {
+  max-width: 78rem;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+@media (min-width: 960px) {
+  .w20261230-03-hero-grid {
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 4rem;
+  }
+}
+
+.w20261230-03-hero-media {
+  position: relative;
+  margin: 0;
+}
+
+.w20261230-03-media-frame {
+  position: relative;
+  border-radius: 4px;
+  overflow: hidden;
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 20px 45px -15px rgba(0, 0, 0, 0.75);
+  background-color: #1a102f;
+}
+
+.w20261230-03-hero-img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
+}
+
+.w20261230-03-media-caption {
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+  margin-top: 0.75rem;
+  line-height: 1.5;
+  letter-spacing: 0.04em;
+}
+
+.w20261230-03-hero-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.w20261230-03-tag-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.82rem;
+  letter-spacing: 0.12em;
+  color: var(--ink-secondary);
+  text-transform: uppercase;
+}
+
+.w20261230-03-clock-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.2rem 0.6rem;
+  border: 1px solid rgba(245, 158, 11, 0.45);
+  color: var(--clock-gold);
+  font-size: 0.75rem;
+  border-radius: 999px;
+  background-color: rgba(245, 158, 11, 0.08);
+}
+
+.w20261230-03-title {
+  font-size: clamp(2rem, 3.8vw, 3.2rem);
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: 0.01em;
+  color: var(--ink-primary);
+  text-wrap: balance;
+  margin: 0;
+}
+
+.w20261230-03-subtitle {
+  font-size: 1.05rem;
+  color: var(--ink-secondary);
+  line-height: 1.6;
+  margin: 0;
+}
+
+.w20261230-03-excerpt-box {
+  position: relative;
+  padding: 1.25rem 1.5rem;
+  background: rgba(35, 20, 60, 0.45);
+  border-left: 2px solid var(--clock-gold);
+  border-radius: 0 4px 4px 0;
+  font-size: 0.95rem;
+  line-height: 1.8;
+  color: var(--ink-secondary);
+}
+
+.w20261230-03-byline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+  margin-top: 0.5rem;
+}
+
+.w20261230-03-dot {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background-color: var(--clock-gold);
+}
+
+/* CONCOURSE AMBIENT WAVE BAR */
+.w20261230-03-clock-bar {
+  max-width: 78rem;
+  margin: 2.5rem auto 0;
+  padding: 1rem 1.5rem;
+  background: rgba(26, 16, 47, 0.6);
+  border: 1px solid var(--glass-border);
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.82rem;
+  color: var(--ink-secondary);
+  letter-spacing: 0.06em;
+}
+
+/* PROSE READOUT BODY */
+.w20261230-03-body {
+  max-width: 52rem;
+  margin: 0 auto;
+  padding: 4rem 1.5rem 6rem;
+}
+
+@media (min-width: 768px) {
+  .w20261230-03-body {
+    padding: 5.5rem 2.5rem 7.5rem;
+  }
+}
+
+.w20261230-03-article-prose {
+  font-family: var(--font-serif);
+  color: var(--ink-primary);
+}
+
+.w20261230-03-article-prose p {
+  margin: 0 0 2rem;
+  line-height: 2.1;
+  text-align: justify;
+  letter-spacing: 0.02em;
+  font-size: 1.05rem;
+}
+
+.w20261230-03-reveal {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[data-kit-ready="true"] .w20261230-03-reveal:not(.in-view) {
+  opacity: 0;
+  transform: translateY(18px);
+}
+
+/* CLOSING COLOPHON NOTE */
+.w20261230-03-colophon {
+  margin-top: 4.5rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--glass-border);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+  line-height: 1.7;
+}

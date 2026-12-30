@@ -1,0 +1,243 @@
+/* =========================================================
+   20261230-01 · 木心《十二月三十日，在冷水里洗一把旧银匙》
+   Visual Universe: Antique Silver, Cold Jiangnan Water & Muted Celadon Porcelain
+   ========================================================= */
+
+.w20261230-01 {
+  width: 100%;
+  min-height: 100vh;
+  overflow-x: clip;
+  background-color: #faf7f2;
+  color: #2c2623;
+  --ink-primary: #2c2623;
+  --ink-secondary: #574f49;
+  --ink-muted: #8c8278;
+  --silver-accent: #a49e95;
+  --celadon-wash: rgba(184, 203, 194, 0.22);
+  --parchment-border: rgba(140, 130, 120, 0.2);
+  font-family: var(--font-serif);
+}
+
+/* HERO: Morning Light through Frosty Paper Screen */
+.w20261230-01-hero {
+  position: relative;
+  padding: 5.5rem 1.5rem 3.5rem;
+  background:
+    radial-gradient(ellipse at 80% 20%, rgba(200, 215, 205, 0.35), transparent 60%),
+    linear-gradient(180deg, #f7f3eb 0%, #faf7f2 100%);
+  border-bottom: 1px solid var(--parchment-border);
+}
+
+@media (min-width: 960px) {
+  .w20261230-01-hero {
+    padding: 6.5rem 4rem 4.5rem;
+  }
+}
+
+.w20261230-01-hero-grid {
+  max-width: 78rem;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+@media (min-width: 960px) {
+  .w20261230-01-hero-grid {
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 4rem;
+  }
+}
+
+.w20261230-01-hero-media {
+  position: relative;
+  margin: 0;
+}
+
+.w20261230-01-media-frame {
+  position: relative;
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow:
+    0 18px 40px -15px rgba(50, 40, 30, 0.12),
+    0 0 0 1px rgba(140, 130, 120, 0.18);
+  background-color: #ede7dc;
+}
+
+.w20261230-01-hero-img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
+}
+
+.w20261230-01-media-caption {
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+  margin-top: 0.75rem;
+  line-height: 1.5;
+  letter-spacing: 0.05em;
+}
+
+.w20261230-01-hero-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.w20261230-01-tag-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.82rem;
+  letter-spacing: 0.12em;
+  color: var(--ink-muted);
+  text-transform: uppercase;
+}
+
+.w20261230-01-seal {
+  display: inline-block;
+  padding: 0.2rem 0.55rem;
+  border: 1px solid rgba(170, 75, 60, 0.35);
+  color: #9c3c2d;
+  font-size: 0.75rem;
+  border-radius: 2px;
+  background-color: rgba(170, 75, 60, 0.04);
+}
+
+.w20261230-01-title {
+  font-size: clamp(2rem, 3.8vw, 3.2rem);
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: 0.02em;
+  color: var(--ink-primary);
+  text-wrap: balance;
+  margin: 0;
+}
+
+.w20261230-01-subtitle {
+  font-size: 1.05rem;
+  color: var(--ink-secondary);
+  line-height: 1.6;
+  letter-spacing: 0.04em;
+  margin: 0;
+}
+
+.w20261230-01-excerpt-box {
+  position: relative;
+  padding: 1.25rem 1.5rem;
+  background: rgba(235, 230, 220, 0.45);
+  border-left: 2px solid var(--silver-accent);
+  border-radius: 0 4px 4px 0;
+  font-size: 0.95rem;
+  line-height: 1.8;
+  color: var(--ink-secondary);
+}
+
+.w20261230-01-byline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+  margin-top: 0.5rem;
+}
+
+.w20261230-01-dot {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background-color: var(--silver-accent);
+}
+
+/* CAUSTIC WATER AMBIENCE BAR */
+.w20261230-01-water-bar {
+  max-width: 78rem;
+  margin: 2.5rem auto 0;
+  padding: 1rem 1.5rem;
+  border-top: 1px dashed var(--parchment-border);
+  border-bottom: 1px dashed var(--parchment-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+  letter-spacing: 0.08em;
+}
+
+.w20261230-01-ripple-svg {
+  width: 140px;
+  height: 20px;
+  opacity: 0.5;
+}
+
+/* PROSE READOUT BODY */
+.w20261230-01-body {
+  max-width: 52rem;
+  margin: 0 auto;
+  padding: 4rem 1.5rem 6rem;
+}
+
+@media (min-width: 768px) {
+  .w20261230-01-body {
+    padding: 5.5rem 2.5rem 7.5rem;
+  }
+}
+
+.w20261230-01-article-prose {
+  font-family: var(--font-serif);
+  color: var(--ink-primary);
+}
+
+.w20261230-01-article-prose p {
+  margin: 0 0 2rem;
+  line-height: 2.1;
+  text-align: justify;
+  text-justify: inter-ideograph;
+  letter-spacing: 0.025em;
+}
+
+.w20261230-01-article-prose p:first-of-type::first-letter {
+  float: left;
+  font-size: 3.4em;
+  line-height: 0.88;
+  padding: 0.1em 0.15em 0 0;
+  color: #8f3424;
+  font-family: var(--font-serif);
+}
+
+.w20261230-01-reveal {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[data-kit-ready="true"] .w20261230-01-reveal:not(.in-view) {
+  opacity: 0;
+  transform: translateY(18px);
+}
+
+/* CLOSING COLOPHON NOTE */
+.w20261230-01-colophon {
+  margin-top: 4.5rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--parchment-border);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+  line-height: 1.7;
+}
+
+.w20261230-01-colophon-seal {
+  width: 24px;
+  height: 24px;
+  border: 1px solid rgba(140, 130, 120, 0.4);
+  display: grid;
+  place-items: center;
+  font-size: 0.65rem;
+  color: var(--ink-muted);
+}

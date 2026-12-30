@@ -1,0 +1,231 @@
+/* =========================================================
+   20261230-04 · 鲁迅《岁暮除旧论——兼论灯下算账与虚妄辞岁》
+   Visual Universe: Woodcut Print Expressionism, Paraffin Flame, Harsh Winter Soil
+   ========================================================= */
+
+.w20261230-04 {
+  width: 100%;
+  min-height: 100vh;
+  overflow-x: clip;
+  background-color: #f3efe8;
+  color: #1f1b18;
+  --ink-primary: #1a1614;
+  --ink-secondary: #4a413b;
+  --ink-muted: #786e66;
+  --seal-vermilion: #b93826;
+  --woodcut-border: #2c2522;
+  --kraft-bg: rgba(225, 218, 205, 0.4);
+  font-family: var(--font-serif);
+}
+
+/* HERO: Harsh Woodcut Chiaroscuro */
+.w20261230-04-hero {
+  position: relative;
+  padding: 5.5rem 1.5rem 3.5rem;
+  background:
+    radial-gradient(ellipse at 15% 25%, rgba(185, 56, 38, 0.12), transparent 50%),
+    linear-gradient(180deg, #eae4d8 0%, #f3efe8 100%);
+  border-bottom: 2px solid var(--woodcut-border);
+}
+
+@media (min-width: 960px) {
+  .w20261230-04-hero {
+    padding: 6.5rem 4rem 4.5rem;
+  }
+}
+
+.w20261230-04-hero-grid {
+  max-width: 78rem;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+@media (min-width: 960px) {
+  .w20261230-04-hero-grid {
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 4rem;
+  }
+}
+
+.w20261230-04-hero-media {
+  position: relative;
+  margin: 0;
+}
+
+.w20261230-04-media-frame {
+  position: relative;
+  border-radius: 2px;
+  overflow: hidden;
+  border: 2px solid var(--woodcut-border);
+  box-shadow:
+    6px 6px 0px rgba(44, 37, 34, 0.85),
+    0 15px 35px -10px rgba(44, 37, 34, 0.25);
+  background-color: #dfd8cc;
+}
+
+.w20261230-04-hero-img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
+}
+
+.w20261230-04-media-caption {
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+  margin-top: 0.75rem;
+  line-height: 1.5;
+  font-weight: 500;
+}
+
+.w20261230-04-hero-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.w20261230-04-tag-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.82rem;
+  letter-spacing: 0.15em;
+  color: var(--ink-secondary);
+}
+
+.w20261230-04-vermilion-chop {
+  display: inline-block;
+  padding: 0.2rem 0.55rem;
+  border: 1.5px solid var(--seal-vermilion);
+  color: var(--seal-vermilion);
+  font-size: 0.78rem;
+  font-weight: 700;
+  border-radius: 2px;
+  background-color: rgba(185, 56, 38, 0.05);
+}
+
+.w20261230-04-title {
+  font-size: clamp(2.1rem, 4vw, 3.4rem);
+  font-weight: 700;
+  line-height: 1.22;
+  letter-spacing: 0.01em;
+  color: var(--ink-primary);
+  text-wrap: balance;
+  margin: 0;
+}
+
+.w20261230-04-subtitle {
+  font-size: 1.05rem;
+  color: var(--ink-secondary);
+  line-height: 1.6;
+  margin: 0;
+  font-weight: 500;
+}
+
+.w20261230-04-excerpt-box {
+  position: relative;
+  padding: 1.25rem 1.5rem;
+  background: var(--kraft-bg);
+  border: 1px solid rgba(44, 37, 34, 0.2);
+  border-left: 4px solid var(--woodcut-border);
+  font-size: 0.95rem;
+  line-height: 1.8;
+  color: var(--ink-secondary);
+}
+
+.w20261230-04-byline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+  margin-top: 0.5rem;
+  font-weight: 500;
+}
+
+.w20261230-04-dot {
+  width: 4px;
+  height: 4px;
+  background-color: var(--woodcut-border);
+}
+
+/* WOODCUT RULE BAR */
+.w20261230-04-woodcut-bar {
+  max-width: 78rem;
+  margin: 2.5rem auto 0;
+  padding: 0.85rem 1.5rem;
+  border-top: 2px solid var(--woodcut-border);
+  border-bottom: 1px solid var(--woodcut-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  letter-spacing: 0.1em;
+}
+
+/* PROSE READOUT BODY */
+.w20261230-04-body {
+  max-width: 52rem;
+  margin: 0 auto;
+  padding: 4rem 1.5rem 6rem;
+}
+
+@media (min-width: 768px) {
+  .w20261230-04-body {
+    padding: 5.5rem 2.5rem 7.5rem;
+  }
+}
+
+.w20261230-04-article-prose {
+  font-family: var(--font-serif);
+  color: var(--ink-primary);
+}
+
+.w20261230-04-article-prose p {
+  margin: 0 0 2rem;
+  line-height: 2.15;
+  text-align: justify;
+  letter-spacing: 0.025em;
+  font-size: 1.05rem;
+}
+
+.w20261230-04-reveal {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[data-kit-ready="true"] .w20261230-04-reveal:not(.in-view) {
+  opacity: 0;
+  transform: translateY(18px);
+}
+
+/* CLOSING COLOPHON NOTE */
+.w20261230-04-colophon {
+  margin-top: 4.5rem;
+  padding-top: 2rem;
+  border-top: 2px solid var(--woodcut-border);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+  line-height: 1.7;
+}
+
+.w20261230-04-colophon-chop {
+  width: 28px;
+  height: 28px;
+  border: 1.5px solid var(--seal-vermilion);
+  color: var(--seal-vermilion);
+  display: grid;
+  place-items: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+}

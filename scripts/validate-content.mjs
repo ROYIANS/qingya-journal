@@ -120,6 +120,18 @@ for (const file of files) {
       }
     }
 
+    if (art?.craftNotes !== undefined) {
+      if (typeof art.craftNotes !== 'object' || art.craftNotes === null || Array.isArray(art.craftNotes)) {
+        errors.push(`${prefix}: "craftNotes" must be an object with styleTraits, sourceGrounding, themeRationale`);
+      } else {
+        for (const key of ['styleTraits', 'sourceGrounding', 'themeRationale']) {
+          if (typeof art.craftNotes[key] !== 'string' || !art.craftNotes[key].trim()) {
+            errors.push(`${prefix}: craftNotes.${key} must be a non-empty string`);
+          }
+        }
+      }
+    }
+
     if (!Array.isArray(art?.blocks) || art.blocks.length === 0) {
       errors.push(`${prefix}: "blocks" must be a non-empty array`);
     } else {
@@ -131,6 +143,18 @@ for (const file of files) {
           errors.push(`${prefix}: blocks[${bIdx}] missing or empty text`);
         }
       }
+    }
+  }
+}
+
+const articlesCssDir = path.join(rootDir, 'src', 'editions', 'articles');
+if (fs.existsSync(articlesCssDir)) {
+  for (const cssFile of fs.readdirSync(articlesCssDir).filter((n) => n.endsWith('.css')).sort()) {
+    const cssText = fs.readFileSync(path.join(articlesCssDir, cssFile), 'utf-8');
+    if (/:not\(\.in-view\)/.test(cssText) || /data-kit-ready/.test(cssText)) {
+      errors.push(
+        `src/editions/articles/${cssFile}: uses invalid Reveal selector (:not(.in-view) or data-kit-ready). Reveal emits .kit-armed + <variant> and .kit-in (never .in-view).`,
+      );
     }
   }
 }

@@ -1,231 +1,391 @@
 /* =========================================================
-   20261230-02 · 雷蒙德·卡佛《厨房、化油器与十二月三十日的账单》
-   Visual Universe: Late-Night Formica Kitchen, Dark Machinery, Worn Receipts
+   NO. 011 · 20261230-02 《厨房、化油器与十二月三十日的账单》
+   深夜冷白日光灯 × 黑机油旧报纸 × 黄色电力催缴单
    ========================================================= */
-
 .w20261230-02 {
-  width: 100%;
+  --w-bg: #131619;
+  --w-surface: #1b2025;
+  --w-card: #21272d;
+  --w-ink: #e4e7ea;
+  --w-ink-muted: #9aa4ae;
+  --ink-primary: #e4e7ea;
+  --ink-secondary: #a8b2bc;
+  --w-brass: #d4a553;
+  --w-bill: #e3c27a;
+  --w-cold: #8eb4cb;
+  --w-line: rgba(228, 231, 234, 0.12);
+
+  background-color: var(--w-bg);
+  color: var(--w-ink);
   min-height: 100vh;
-  overflow-x: clip;
-  background-color: #0b0f17;
-  color: #e6edf3;
-  --ink-primary: #f0f6fc;
-  --ink-secondary: #c9d1d9;
-  --ink-muted: #8b949e;
-  --carb-brass: #d29922;
-  --carb-blue: #58a6ff;
-  --metal-border: #30363d;
-  --panel-bg: #161b22;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans SC", sans-serif;
+  font-family: var(--font-serif);
 }
 
-/* HERO: Late Night Fluorescent Kitchen */
 .w20261230-02-hero {
   position: relative;
-  padding: 5.5rem 1.5rem 3.5rem;
-  background:
-    radial-gradient(ellipse at 50% 0%, rgba(56, 139, 253, 0.12), transparent 70%),
-    linear-gradient(180deg, #0b0f17 0%, #111622 100%);
-  border-bottom: 1px solid var(--metal-border);
+  padding: 5.5rem 1.25rem 3.25rem;
+  border-bottom: 1px solid var(--w-line);
+  overflow: hidden;
 }
 
 @media (min-width: 960px) {
   .w20261230-02-hero {
-    padding: 6.5rem 4rem 4.5rem;
+    padding: 6.25rem clamp(2rem, 5vw, 4.5rem) 4rem;
   }
 }
 
-.w20261230-02-hero-grid {
+.w20261230-02-tube-glow {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(52rem, 90%);
+  height: 140px;
+  background: radial-gradient(ellipse at top, rgba(174, 212, 230, 0.16), transparent 72%);
+  pointer-events: none;
+}
+
+.w20261230-02-hero-wrap {
   max-width: 78rem;
   margin: 0 auto;
+  position: relative;
+}
+
+.w20261230-02-newspaper-strip {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 1.25rem;
+  padding: 0.55rem 0;
+  border-top: 2px solid rgba(228, 231, 234, 0.28);
+  border-bottom: 1px solid var(--w-line);
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  color: var(--w-cold);
+  margin-bottom: 2.25rem;
+}
+
+.w20261230-02-hero-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 2.5rem;
+  gap: 2.25rem;
   align-items: center;
 }
 
 @media (min-width: 960px) {
   .w20261230-02-hero-grid {
-    grid-template-columns: 1.15fr 0.85fr;
-    gap: 4rem;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    gap: 3.5rem;
   }
 }
 
-.w20261230-02-hero-media {
-  position: relative;
+.w20261230-02-title {
+  margin: 0 0 0.9rem;
+  font-size: clamp(1.85rem, 3.6vw, 2.85rem);
+  font-weight: 600;
+  line-height: 1.26;
+  text-wrap: balance;
+  color: #f3f5f7;
+}
+
+.w20261230-02-subtitle {
+  margin: 0 0 1.35rem;
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--w-brass);
+}
+
+.w20261230-02-excerpt {
+  margin: 0 0 1.5rem;
+  font-size: 0.94rem;
+  line-height: 1.85;
+  color: var(--w-ink-muted);
+  border-left: 2px solid rgba(212, 165, 83, 0.55);
+  padding-left: 1rem;
+}
+
+.w20261230-02-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  color: #7d8792;
+}
+
+.w20261230-02-figure {
   margin: 0;
 }
 
-.w20261230-02-media-frame {
+.w20261230-02-photo-wrap {
   position: relative;
-  border-radius: 4px;
+  border: 1px solid rgba(228, 231, 234, 0.16);
+  background: #0d0f12;
   overflow: hidden;
-  border: 1px solid var(--metal-border);
-  box-shadow: 0 20px 45px -15px rgba(0, 0, 0, 0.65);
-  background-color: #0d1117;
 }
 
-.w20261230-02-hero-img {
+.w20261230-02-photo {
   width: 100%;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 16 / 10;
   object-fit: cover;
   display: block;
 }
 
-.w20261230-02-media-caption {
-  font-size: 0.82rem;
-  color: var(--ink-muted);
-  margin-top: 0.75rem;
-  line-height: 1.5;
-  font-family: var(--font-serif);
+.w20261230-02-oil-stain {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 12% 88%, rgba(8, 10, 12, 0.55), transparent 44%);
+  pointer-events: none;
 }
 
-.w20261230-02-hero-copy {
-  display: flex;
-  flex-direction: column;
-  gap: 1.15rem;
+.w20261230-02-caption {
+  margin-top: 0.65rem;
+  font-size: 0.78rem;
+  color: #7d8792;
 }
 
-.w20261230-02-tag-row {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  font-size: 0.82rem;
-  letter-spacing: 0.08em;
-  color: var(--carb-blue);
-  font-family: monospace;
-}
-
-.w20261230-02-gauge-badge {
-  display: inline-block;
-  padding: 0.2rem 0.55rem;
-  border: 1px solid rgba(210, 153, 34, 0.4);
-  color: var(--carb-brass);
-  font-size: 0.75rem;
-  border-radius: 2px;
-  background-color: rgba(210, 153, 34, 0.08);
-}
-
-.w20261230-02-title {
-  font-size: clamp(2rem, 3.8vw, 3.2rem);
-  font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: -0.01em;
-  color: var(--ink-primary);
-  text-wrap: balance;
-  margin: 0;
-}
-
-.w20261230-02-subtitle {
-  font-size: 1.05rem;
-  color: var(--ink-secondary);
-  line-height: 1.6;
-  margin: 0;
-}
-
-.w20261230-02-excerpt-box {
-  position: relative;
-  padding: 1.15rem 1.4rem;
-  background: var(--panel-bg);
-  border: 1px solid var(--metal-border);
-  border-left: 3px solid var(--carb-brass);
-  border-radius: 0 4px 4px 0;
-  font-size: 0.92rem;
-  line-height: 1.75;
-  color: var(--ink-secondary);
-  font-family: var(--font-serif);
-}
-
-.w20261230-02-byline {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.65rem;
-  font-size: 0.85rem;
-  color: var(--ink-muted);
-  margin-top: 0.5rem;
-  font-family: monospace;
-}
-
-.w20261230-02-dot {
-  width: 3px;
-  height: 3px;
-  border-radius: 50%;
-  background-color: var(--metal-border);
-}
-
-/* CARBURATOR STATUS RAIL */
-.w20261230-02-status-bar {
-  max-width: 78rem;
-  margin: 2.5rem auto 0;
-  padding: 0.85rem 1.5rem;
-  background-color: rgba(22, 27, 34, 0.8);
-  border: 1px solid var(--metal-border);
-  border-radius: 4px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-size: 0.8rem;
-  font-family: monospace;
-  color: var(--ink-muted);
-}
-
-.w20261230-02-led {
-  display: inline-block;
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background-color: var(--carb-brass);
-  box-shadow: 0 0 8px var(--carb-brass);
-  margin-right: 0.5rem;
-}
-
-/* PROSE READOUT BODY */
-.w20261230-02-body {
-  max-width: 50rem;
+/* THREE-LANE TABLETOP */
+.w20261230-02-tabletop {
+  max-width: 82rem;
   margin: 0 auto;
-  padding: 4rem 1.5rem 6rem;
+  padding: 3.25rem 1.25rem 5rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.25rem;
+  align-items: start;
 }
 
-@media (min-width: 768px) {
-  .w20261230-02-body {
-    padding: 5.5rem 2.5rem 7.5rem;
+@media (min-width: 1180px) {
+  .w20261230-02-tabletop {
+    padding: 4.25rem clamp(1.5rem, 3.5vw, 3rem) 5.5rem;
+    grid-template-columns: 15.5rem minmax(0, 1fr) 15.5rem;
+    gap: 2.75rem;
   }
 }
 
-.w20261230-02-article-prose {
-  font-family: var(--font-serif);
-  color: var(--ink-primary);
+.w20261230-02-bench,
+.w20261230-02-bills {
+  position: relative;
 }
 
-.w20261230-02-article-prose p {
-  margin: 0 0 1.85rem;
-  line-height: 2.0;
-  text-align: justify;
-  letter-spacing: 0.015em;
-  font-size: 1.05rem;
+@media (min-width: 1180px) {
+  .w20261230-02-bench,
+  .w20261230-02-bills {
+    position: sticky;
+    top: 5.5rem;
+  }
 }
 
-.w20261230-02-reveal {
-  opacity: 1;
-  transform: translateY(0);
-  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+.w20261230-02-panel {
+  background: var(--w-surface);
+  border: 1px solid var(--w-line);
+  padding: 1.1rem;
 }
 
-[data-kit-ready="true"] .w20261230-02-reveal:not(.in-view) {
-  opacity: 0;
-  transform: translateY(16px);
-}
-
-/* CLOSING COLOPHON NOTE */
-.w20261230-02-colophon {
-  margin-top: 4.5rem;
-  padding-top: 2rem;
-  border-top: 1px solid var(--metal-border);
+.w20261230-02-panel-head {
   display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-  font-size: 0.82rem;
-  font-family: monospace;
-  color: var(--ink-muted);
+  justify-content: space-between;
+  align-items: baseline;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  color: var(--w-ink-muted);
+  padding-bottom: 0.65rem;
+  margin-bottom: 0.85rem;
+  border-bottom: 1px dashed var(--w-line);
+}
+
+.w20261230-02-sum {
+  color: var(--w-bill);
+  font-weight: 700;
+}
+
+.w20261230-02-carb-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  margin-bottom: 0.75rem;
+}
+
+.w20261230-02-checklist {
+  list-style: none;
+  margin: 0 0 0.9rem;
+  padding: 0;
+  display: grid;
+  gap: 0.4rem;
+  font-size: 0.78rem;
+  color: #7c8691;
+}
+
+.w20261230-02-checklist li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.w20261230-02-checklist li.is-done {
+  color: var(--w-ink);
+}
+
+.w20261230-02-bullet {
+  width: 6px;
+  height: 6px;
+  border-radius: 1px;
+  background: currentColor;
+  flex-shrink: 0;
+}
+
+.w20261230-02-checklist li.is-done .w20261230-02-bullet {
+  background: var(--w-brass);
+}
+
+.w20261230-02-wrench-btn {
+  width: 100%;
+  padding: 0.58rem 0.75rem;
+  border: 1px solid rgba(212, 165, 83, 0.5);
+  background: rgba(212, 165, 83, 0.08);
+  color: var(--w-brass);
+  font-family: var(--font-serif);
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.w20261230-02-wrench-btn:hover,
+.w20261230-02-wrench-btn:focus-visible {
+  background: rgba(212, 165, 83, 0.18);
+  border-color: var(--w-brass);
+  outline: none;
+}
+
+/* Bills stack */
+.w20261230-02-bill-stack {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.w20261230-02-bill {
+  padding: 0.6rem 0.7rem;
+  background: #22272c;
+  border-left: 3px solid var(--w-bill);
+  transform: rotate(calc((var(--bidx) - 1) * 1.6deg));
+  transition: transform 0.6s ease, background-color 0.4s ease;
+}
+
+.w20261230-02-panel.is-stacked .w20261230-02-bill {
+  transform: rotate(0deg);
+  background: #1f252b;
+}
+
+.w20261230-02-bill-name {
+  font-size: 0.8rem;
+  color: #f0e6d2;
+}
+
+.w20261230-02-bill-tag {
+  margin-top: 0.15rem;
+  font-size: 0.7rem;
+  color: #939da8;
+}
+
+.w20261230-02-tin-status {
+  margin-top: 0.9rem;
+  padding-top: 0.75rem;
+  border-top: 1px dashed var(--w-line);
+  font-size: 0.75rem;
+  color: var(--w-cold);
+}
+
+.w20261230-02-sink-card {
+  margin-top: 0.85rem;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid rgba(142, 180, 203, 0.22);
+  background: rgba(142, 180, 203, 0.06);
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.74rem;
+  color: var(--w-cold);
+}
+
+.w20261230-02-sink-drop {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--w-cold);
+  animation: w20261230-02-drip 2.6s ease-in-out infinite;
+}
+
+@keyframes w20261230-02-drip {
+  0%, 100% {
+    opacity: 0.28;
+    transform: translateY(-2px);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(3px);
+  }
+}
+
+/* PROSE & SPARING DIALOGUE */
+.w20261230-02-prose {
+  max-width: 39rem;
+  margin: 0 auto;
+  width: 100%;
+  color: var(--w-ink);
+}
+
+.w20261230-02-block {
+  margin-bottom: 0.4rem;
+}
+
+.w20261230-02-role-martha {
+  padding-left: 1rem;
+  border-left: 2px solid rgba(227, 194, 122, 0.45);
+}
+
+.w20261230-02-role-jack {
+  padding-left: 1rem;
+  border-left: 2px solid rgba(142, 180, 203, 0.45);
+}
+
+.w20261230-02-role-martha p,
+.w20261230-02-role-jack p {
+  text-indent: 0;
+}
+
+.w20261230-02-speaker {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  color: var(--w-ink-muted);
+  margin-bottom: 0.25rem;
+}
+
+.w20261230-02-closing-block {
+  margin-top: 2rem;
+  padding: 1.4rem 1.35rem 0.25rem;
+  background: rgba(212, 165, 83, 0.07);
+  border: 1px solid rgba(212, 165, 83, 0.26);
+}
+
+/* Non-hiding gentle reveal */
+.w20261230-02 .kit-armed.w20261230-02-rise {
+  opacity: 0.88;
+  transform: translateY(10px);
+  transition: opacity 0.55s ease, transform 0.55s ease;
+}
+
+.w20261230-02 .kit-armed.w20261230-02-rise.kit-in {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .w20261230-02-sink-drop {
+    animation: none;
+  }
 }

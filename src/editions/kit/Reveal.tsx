@@ -12,7 +12,9 @@ interface RevealProps {
 }
 
 /**
- * 预渲染与无 JS 时内容始终可见；挂载后才加 kit-armed 进入"待显现"状态，进入视口加 kit-in。
+ * 预渲染与无 JS 时内容始终可见；挂载后添加 `kit-armed <variant>`，进入视口后添加 `kit-in`。
+ * 若自定义 `variant`，CSS 必须匹配 `.kit-armed.<variant>` 与 `.kit-armed.<variant>.kit-in`
+ * （切勿写 `:not(.in-view)`，否则正文会永久透明！）。
  */
 export function Reveal({
   as: Tag = 'div',

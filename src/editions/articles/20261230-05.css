@@ -1,260 +1,284 @@
 /* =========================================================
-   20261230-05 · 赖内·马利亚·里尔克《在严寒与星辰的转折处（五首）》
-   Visual Universe: Cosmic Indigo Abyssal Sky, Snow Monoliths, Celestial Gold
+   NO. 011 · 20261230-05 《在严寒与星辰的转折处（五首）》
+   极夜高原玄武岩黑蓝 × 苍白大理石五碑 × 天鹅座子午线
    ========================================================= */
-
 .w20261230-05 {
-  width: 100%;
+  --w-bg: #070b14;
+  --w-stone: #101725;
+  --w-stone-edge: rgba(186, 206, 236, 0.22);
+  --w-ink: #eceae2;
+  --w-ink-muted: #9eb0c9;
+  --ink-primary: #eceae2;
+  --ink-secondary: #9eb0c9;
+  --w-silver: #bfd4f2;
+
+  background: radial-gradient(circle at 50% 6%, #111c33 0%, #070b14 58%);
+  color: var(--w-ink);
   min-height: 100vh;
-  overflow-x: clip;
-  background-color: #050811;
-  color: #f8fafc;
-  --ink-primary: #ffffff;
-  --ink-secondary: #cbd5e1;
-  --ink-muted: #94a3b8;
-  --star-gold: #fde047;
-  --cosmic-blue: #38bdf8;
-  --stela-bg: rgba(15, 23, 42, 0.65);
-  --stela-border: rgba(148, 163, 184, 0.2);
   font-family: var(--font-serif);
 }
 
-/* HERO: Cosmic Winter Horizon */
+/* HERO */
 .w20261230-05-hero {
   position: relative;
-  padding: 5.5rem 1.5rem 3.5rem;
-  background:
-    radial-gradient(ellipse at 50% 10%, rgba(56, 189, 248, 0.15), transparent 70%),
-    radial-gradient(circle at 80% 30%, rgba(253, 224, 71, 0.08), transparent 45%),
-    linear-gradient(180deg, #050811 0%, #0a0f1d 100%);
-  border-bottom: 1px solid var(--stela-border);
-}
-
-@media (min-width: 960px) {
-  .w20261230-05-hero {
-    padding: 6.5rem 4rem 4.5rem;
-  }
-}
-
-.w20261230-05-hero-grid {
-  max-width: 78rem;
-  margin: 0 auto;
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 2.5rem;
-  align-items: center;
-}
-
-@media (min-width: 960px) {
-  .w20261230-05-hero-grid {
-    grid-template-columns: 1.15fr 0.85fr;
-    gap: 4rem;
-  }
-}
-
-.w20261230-05-hero-media {
-  position: relative;
-  margin: 0;
-}
-
-.w20261230-05-media-frame {
-  position: relative;
-  border-radius: 4px;
+  min-height: 88vh;
+  display: flex;
+  align-items: flex-end;
+  padding: 6.5rem 1.25rem 3.5rem;
   overflow: hidden;
-  border: 1px solid var(--stela-border);
-  box-shadow: 0 20px 45px -15px rgba(0, 0, 0, 0.85);
-  background-color: #0b1120;
+}
+
+@media (min-width: 900px) {
+  .w20261230-05-hero {
+    padding: 7.5rem clamp(2rem, 6vw, 5rem) 4.5rem;
+  }
 }
 
 .w20261230-05-hero-img {
+  position: absolute;
+  inset: 0;
   width: 100%;
-  aspect-ratio: 16 / 9;
+  height: 100%;
   object-fit: cover;
-  display: block;
+  opacity: 0.48;
 }
 
-.w20261230-05-media-caption {
-  font-size: 0.82rem;
-  color: var(--ink-muted);
-  margin-top: 0.75rem;
-  line-height: 1.5;
-  letter-spacing: 0.04em;
+.w20261230-05-hero-mask {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(7, 11, 20, 0.35) 0%,
+    rgba(7, 11, 20, 0.72) 58%,
+    #070b14 100%
+  );
 }
 
-.w20261230-05-hero-copy {
-  display: flex;
-  flex-direction: column;
-  gap: 1.15rem;
+.w20261230-05-sky-svg {
+  position: absolute;
+  inset: -12%;
+  width: 124%;
+  height: 124%;
+  pointer-events: none;
+  opacity: 0.7;
+  transition: transform 0.2s linear;
 }
 
-.w20261230-05-tag-row {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  font-size: 0.82rem;
-  letter-spacing: 0.15em;
-  color: var(--cosmic-blue);
-  text-transform: uppercase;
+.w20261230-05-hero-body {
+  position: relative;
+  z-index: 2;
+  max-width: 52rem;
+  margin: 0 auto;
+  width: 100%;
+  text-align: center;
 }
 
-.w20261230-05-star-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  padding: 0.2rem 0.6rem;
-  border: 1px solid rgba(253, 224, 71, 0.4);
-  color: var(--star-gold);
-  font-size: 0.75rem;
-  border-radius: 999px;
-  background-color: rgba(253, 224, 71, 0.08);
+.w20261230-05-kicker {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  letter-spacing: 0.24em;
+  color: var(--w-silver);
+  margin-bottom: 1rem;
 }
 
 .w20261230-05-title {
-  font-size: clamp(2rem, 3.8vw, 3.2rem);
-  font-weight: 500;
-  line-height: 1.25;
-  letter-spacing: 0.02em;
-  color: var(--ink-primary);
+  margin: 0 auto 1rem;
+  max-width: 18ch;
+  font-size: clamp(1.9rem, 4.4vw, 3.35rem);
+  font-weight: 400;
+  line-height: 1.26;
+  letter-spacing: 0.05em;
   text-wrap: balance;
-  margin: 0;
+  color: #f6f5ef;
 }
 
 .w20261230-05-subtitle {
-  font-size: 1.05rem;
-  color: var(--ink-secondary);
-  line-height: 1.6;
-  margin: 0;
+  margin: 0 auto 1.4rem;
+  max-width: 36rem;
+  font-size: 0.98rem;
+  line-height: 1.75;
+  color: var(--w-ink-muted);
 }
 
-.w20261230-05-excerpt-box {
+.w20261230-05-excerpt {
+  margin: 0 auto 1.5rem;
+  max-width: 36rem;
+  font-size: 0.92rem;
+  line-height: 1.85;
+  color: #cfd8e8;
+}
+
+.w20261230-05-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 1.4rem;
+  font-size: 0.8rem;
+  color: var(--w-silver);
+}
+
+.w20261230-05-caption {
+  margin: 1.4rem auto 0;
+  font-size: 0.76rem;
+  color: rgba(158, 176, 201, 0.76);
+}
+
+/* MERIDIAN BAR */
+.w20261230-05-meridian-bar {
   position: relative;
-  padding: 1.25rem 1.5rem;
-  background: var(--stela-bg);
-  border-left: 2px solid var(--star-gold);
-  border-radius: 0 4px 4px 0;
-  font-size: 0.95rem;
-  line-height: 1.8;
-  color: var(--ink-secondary);
+  z-index: 5;
+  background: rgba(10, 16, 29, 0.94);
+  border-top: 1px solid rgba(191, 212, 242, 0.16);
+  border-bottom: 1px solid rgba(191, 212, 242, 0.16);
+  padding: 0.75rem 1.25rem;
 }
 
-.w20261230-05-byline {
+.w20261230-05-meridian-inner {
+  max-width: 52rem;
+  margin: 0 auto;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.65rem;
-  font-size: 0.85rem;
-  color: var(--ink-muted);
-  margin-top: 0.5rem;
-}
-
-.w20261230-05-dot {
-  width: 3px;
-  height: 3px;
-  border-radius: 50%;
-  background-color: var(--star-gold);
-}
-
-/* CELESTIAL ORBIT BAR */
-.w20261230-05-orbit-bar {
-  max-width: 78rem;
-  margin: 2.5rem auto 0;
-  padding: 1rem 1.5rem;
-  background: rgba(15, 23, 42, 0.6);
-  border: 1px solid var(--stela-border);
-  border-radius: 4px;
-  display: flex;
-  align-items: center;
   justify-content: space-between;
-  font-size: 0.82rem;
-  color: var(--ink-secondary);
+  gap: 0.65rem 1.25rem;
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  letter-spacing: 0.14em;
+  color: var(--w-ink-muted);
+}
+
+.w20261230-05-meridian-active {
+  color: var(--w-ink);
+  font-family: var(--font-serif);
+}
+
+.w20261230-05-plumb-btn {
+  padding: 0.3rem 0.75rem;
+  border: 1px solid rgba(191, 212, 242, 0.38);
+  background: rgba(191, 212, 242, 0.08);
+  color: var(--w-silver);
+  font-family: var(--font-serif);
+  font-size: 0.74rem;
   letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: background-color 0.25s ease, border-color 0.25s ease;
 }
 
-/* POETRY STELAS GRID */
-.w20261230-05-body {
-  max-width: 58rem;
+.w20261230-05-plumb-btn:hover,
+.w20261230-05-plumb-btn:focus-visible {
+  background: rgba(191, 212, 242, 0.18);
+  border-color: var(--w-silver);
+  outline: none;
+}
+
+/* FIVE MARBLE STELAE */
+.w20261230-05-temple {
+  position: relative;
+  max-width: 44rem;
   margin: 0 auto;
-  padding: 4.5rem 1.5rem 6.5rem;
-  display: flex;
-  flex-direction: column;
-  gap: 4rem;
+  padding: 4rem 1.25rem 6rem;
+  display: grid;
+  gap: 3.5rem;
+  transition: gap 0.65s ease;
 }
 
-@media (min-width: 768px) {
-  .w20261230-05-body {
-    padding: 6rem 2.5rem 8rem;
-    gap: 5rem;
-  }
+.w20261230-05.w20261230-05-weighted .w20261230-05-temple {
+  gap: 6.25rem;
+}
+
+.w20261230-05-plumb-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(191, 212, 242, 0.22) 12%,
+    rgba(191, 212, 242, 0.22) 88%,
+    transparent 100%
+  );
+  pointer-events: none;
 }
 
 .w20261230-05-stela {
   position: relative;
-  background: linear-gradient(180deg, rgba(15, 23, 42, 0.75) 0%, rgba(10, 15, 29, 0.85) 100%);
-  border: 1px solid var(--stela-border);
-  border-radius: 6px;
-  padding: 2.5rem 2rem;
-  box-shadow: 0 15px 35px -10px rgba(0, 0, 0, 0.6);
+  z-index: 1;
+  background: linear-gradient(180deg, #111827 0%, #0c121e 100%);
+  border: 1px solid var(--w-stone-edge);
+  border-top: 3px solid rgba(236, 234, 226, 0.42);
+  padding: 2rem 1.5rem 2.25rem;
+  transition: border-color 0.45s ease, box-shadow 0.45s ease, transform 0.6s ease;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 720px) {
   .w20261230-05-stela {
-    padding: 3.5rem 3.5rem;
+    padding: 2.75rem 3.25rem 3rem;
   }
 }
 
-.w20261230-05-stela-header {
+.w20261230-05-stela.is-active {
+  border-color: rgba(191, 212, 242, 0.55);
+  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.48), 0 0 28px rgba(191, 212, 242, 0.08);
+}
+
+.w20261230-05-stela-head {
   display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  border-bottom: 1px solid var(--stela-border);
-  padding-bottom: 1.25rem;
-  margin-bottom: 2rem;
+  align-items: center;
+  gap: 1rem;
+  padding-bottom: 1.35rem;
+  margin-bottom: 1.6rem;
+  border-bottom: 1px solid rgba(191, 212, 242, 0.14);
+}
+
+.w20261230-05-glyph {
+  width: 40px;
+  height: 40px;
+  color: var(--w-silver);
+  flex-shrink: 0;
+}
+
+.w20261230-05-stela-kicker {
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  letter-spacing: 0.24em;
+  color: var(--w-ink-muted);
 }
 
 .w20261230-05-stela-title {
-  font-size: 1.45rem;
+  margin: 0.25rem 0 0;
+  font-size: clamp(1.12rem, 2.2vw, 1.42rem);
   font-weight: 500;
-  color: var(--star-gold);
-  margin: 0;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.08em;
+  color: #f4f3ec;
 }
 
-.w20261230-05-stela-num {
-  font-size: 0.88rem;
-  color: var(--cosmic-blue);
-  letter-spacing: 0.15em;
-  font-family: monospace;
+.w20261230-05-poem-body {
+  color: var(--w-ink);
 }
 
-.w20261230-05-stela-poem {
-  font-size: 1.15rem;
-  line-height: 2.2;
-  color: var(--ink-primary);
-  white-space: pre-line;
+.w20261230-05-stanza + .w20261230-05-stanza {
+  margin-top: 1.65rem;
+}
+
+.w20261230-05-poem-body p.w20261230-05-line {
+  margin: 0 0 0.55rem;
+  text-indent: 0;
+  text-align: left;
+  line-height: 2.05;
   letter-spacing: 0.04em;
+  color: var(--w-ink);
 }
 
-.w20261230-05-reveal {
+/* Non-hiding gentle reveal */
+.w20261230-05 .kit-armed.w20261230-05-rise {
+  opacity: 0.88;
+  transform: translateY(14px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+
+.w20261230-05 .kit-armed.w20261230-05-rise.kit-in {
   opacity: 1;
-  transform: translateY(0);
-  transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-[data-kit-ready="true"] .w20261230-05-reveal:not(.in-view) {
-  opacity: 0;
-  transform: translateY(18px);
-}
-
-/* CLOSING COLOPHON NOTE */
-.w20261230-05-colophon {
-  margin-top: 2rem;
-  padding-top: 2rem;
-  border-top: 1px solid var(--stela-border);
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-  font-size: 0.85rem;
-  color: var(--ink-muted);
-  line-height: 1.7;
-  text-align: center;
+  transform: none;
 }

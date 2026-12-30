@@ -10,6 +10,18 @@
   position: relative;
 }
 
+.sw-root.sw-tone-dark {
+  --ink-primary: #ece9e2;
+  --ink-secondary: #b6b0a4;
+  --ink-muted: #847e73;
+}
+
+.sw-root.sw-tone-light {
+  --ink-primary: #1e1c1a;
+  --ink-secondary: #534d45;
+  --ink-muted: #867f74;
+}
+
 /* Whisper-quiet floating return link in upper corner */
 .sw-float-nav {
   position: fixed;

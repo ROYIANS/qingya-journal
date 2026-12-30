@@ -3,8 +3,8 @@
  *
  * 约定：
  * - 渲染期间绝不读取 window / document / Math.random / Date.now，保证预渲染与水合一致。
- * - 所有"隐藏 → 显现"类效果只在客户端挂载后生效（根节点带 data-kit-ready），
- *   无 JS 或预渲染 HTML 中文字始终完整可见。
+ * - 所有"显现"动效请直接使用 <Reveal>（它会在挂载后加 kit-armed 与自定义 variant 类，
+ *   进入视口后加 kit-in 类；切勿手写 .in-view 或依赖 data-kit-ready）。
  * - 尊重 prefers-reduced-motion：降级为静态呈现。
  */
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';

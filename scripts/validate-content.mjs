@@ -120,6 +120,18 @@ for (const file of files) {
       }
     }
 
+    if (art?.craftNotes !== undefined) {
+      if (typeof art.craftNotes !== 'object' || art.craftNotes === null || Array.isArray(art.craftNotes)) {
+        errors.push(`${prefix}: "craftNotes" must be an object with styleTraits, sourceGrounding, themeRationale`);
+      } else {
+        for (const key of ['styleTraits', 'sourceGrounding', 'themeRationale']) {
+          if (typeof art.craftNotes[key] !== 'string' || !art.craftNotes[key].trim()) {
+            errors.push(`${prefix}: craftNotes.${key} must be a non-empty string`);
+          }
+        }
+      }
+    }
+
     if (!Array.isArray(art?.blocks) || art.blocks.length === 0) {
       errors.push(`${prefix}: "blocks" must be a non-empty array`);
     } else {

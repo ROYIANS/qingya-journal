@@ -147,6 +147,18 @@ for (const file of files) {
   }
 }
 
+const articlesCssDir = path.join(rootDir, 'src', 'editions', 'articles');
+if (fs.existsSync(articlesCssDir)) {
+  for (const cssFile of fs.readdirSync(articlesCssDir).filter((n) => n.endsWith('.css')).sort()) {
+    const cssText = fs.readFileSync(path.join(articlesCssDir, cssFile), 'utf-8');
+    if (/:not\(\.in-view\)/.test(cssText) || /data-kit-ready/.test(cssText)) {
+      errors.push(
+        `src/editions/articles/${cssFile}: uses invalid Reveal selector (:not(.in-view) or data-kit-ready). Reveal emits .kit-armed + <variant> and .kit-in (never .in-view).`,
+      );
+    }
+  }
+}
+
 if (errors.length > 0) {
   fail(errors);
 }

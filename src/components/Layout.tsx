@@ -5,6 +5,7 @@ import { useReadingProgress } from '../hooks/useReadingProgress';
 import { contentRepository } from '../services/contentRepository';
 import type { ThemeMode } from '../types/journal';
 import { exportIssuesArchive } from '../utils/exportArchive';
+import type { SpreadWidth } from '../utils/magazineLayout';
 import { BusuanziStat } from './BusuanziStat';
 
 const THEME_OPTIONS: { value: ThemeMode; label: string }[] = [
@@ -13,7 +14,13 @@ const THEME_OPTIONS: { value: ThemeMode; label: string }[] = [
   { value: 'ink', label: '墨夜' },
 ];
 
-export function Layout({ children }: { children: ReactNode }) {
+export function Layout({
+  children,
+  spreadWidth = 'standard',
+}: {
+  children: ReactNode;
+  spreadWidth?: SpreadWidth;
+}) {
   const location = useLocation();
   const { theme, setTheme, lastReadArticleId, toastMessage, toastVisible, showToast } =
     useJournalPreferences();
@@ -37,8 +44,15 @@ export function Layout({ children }: { children: ReactNode }) {
   const isTagsActive = location.pathname === '/tags' || location.pathname.startsWith('/tags/');
   const isAboutActive = location.pathname === '/about';
 
+  const shellClass =
+    spreadWidth === 'broad'
+      ? 'app-shell app-shell--broad'
+      : spreadWidth === 'wide'
+        ? 'app-shell app-shell--wide'
+        : 'app-shell';
+
   return (
-    <div className="app-shell">
+    <div className={shellClass}>
       <div
         id="reading-progress"
         className="reading-progress"

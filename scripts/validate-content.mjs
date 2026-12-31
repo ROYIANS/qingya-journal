@@ -8,6 +8,14 @@ const issuesDir = path.join(rootDir, 'src', 'content', 'issues');
 const publicDir = path.join(rootDir, 'public');
 
 const VALID_CATEGORIES = new Set(['传统文体', '实验文体']);
+const VALID_LAYOUTS = new Set([
+  'feature-split',
+  'two-col',
+  'three-col',
+  'single',
+  'poetry',
+  'dossier',
+]);
 const VALID_BLOCK_TYPES = new Set([
   'p',
   'interlude',
@@ -112,6 +120,12 @@ for (const file of files) {
       errors.push(`${prefix}: invalid category "${art.category}"`);
     }
 
+    if (art?.layout !== undefined && !VALID_LAYOUTS.has(art.layout)) {
+      errors.push(
+        `${prefix}: invalid layout "${art.layout}" (allowed: ${[...VALID_LAYOUTS].join(', ')})`,
+      );
+    }
+
     if (art?.image && !/^https?:\/\//i.test(art.image)) {
       const relImg = art.image.replace(/^\.?\//, '');
       const imgPath = path.join(publicDir, relImg);
@@ -143,18 +157,6 @@ for (const file of files) {
           errors.push(`${prefix}: blocks[${bIdx}] missing or empty text`);
         }
       }
-    }
-  }
-}
-
-const articlesCssDir = path.join(rootDir, 'src', 'editions', 'articles');
-if (fs.existsSync(articlesCssDir)) {
-  for (const cssFile of fs.readdirSync(articlesCssDir).filter((n) => n.endsWith('.css')).sort()) {
-    const cssText = fs.readFileSync(path.join(articlesCssDir, cssFile), 'utf-8');
-    if (/:not\(\.in-view\)/.test(cssText) || /data-kit-ready/.test(cssText)) {
-      errors.push(
-        `src/editions/articles/${cssFile}: uses invalid Reveal selector (:not(.in-view) or data-kit-ready). Reveal emits .kit-armed + <variant> and .kit-in (never .in-view).`,
-      );
     }
   }
 }

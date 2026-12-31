@@ -1,0 +1,1027 @@
+/* =========================================================
+   青芽 · 纯净纸质文学杂志排版系统（《萌芽》灵感）
+   全站统一纸墨视觉，支持 纸本 / 素笺 / 墨夜 三主题与 390px 零溢出
+   ========================================================= */
+
+/* ---------- 1. 首页《萌芽》灵感杂志封面与翻期器 ---------- */
+.mag-cover-stage {
+  margin-top: 0.75rem;
+  margin-bottom: 3rem;
+}
+
+@media (min-width: 640px) {
+  .mag-cover-stage {
+    margin-top: 1.5rem;
+    margin-bottom: 4.25rem;
+  }
+}
+
+.mag-cover-sheet {
+  position: relative;
+  background-color: var(--bg-surface);
+  border-radius: 3px;
+  padding: 1.5rem 1.25rem 1.65rem;
+  overflow: hidden;
+}
+
+@media (min-width: 640px) {
+  .mag-cover-sheet {
+    padding: 2.35rem 2.75rem 2.4rem;
+  }
+}
+
+.mag-cover-toprow {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.45rem;
+}
+
+@media (min-width: 640px) {
+  .mag-cover-toprow {
+    margin-bottom: 0.65rem;
+  }
+}
+
+.mag-cover-wordmark {
+  margin: 0 0 -1.55rem;
+  font-family: var(--font-serif);
+  font-size: 3.15rem;
+  font-weight: 600;
+  line-height: 0.95;
+  letter-spacing: 0.16em;
+  color: var(--accent);
+  opacity: 0.86;
+  user-select: none;
+}
+
+@media (min-width: 640px) {
+  .mag-cover-wordmark {
+    margin: 0 0 -2.85rem;
+    font-size: 5.2rem;
+    letter-spacing: 0.18em;
+  }
+}
+
+.mag-cover-issueno {
+  text-align: right;
+  font-family: var(--font-serif);
+  color: var(--ink-muted);
+  padding-top: 0.25rem;
+}
+
+.mag-cover-issueno-big {
+  display: block;
+  font-size: 1.45rem;
+  font-weight: 300;
+  letter-spacing: 0.14em;
+  line-height: 1;
+  color: var(--ink-secondary);
+}
+
+@media (min-width: 640px) {
+  .mag-cover-issueno-big {
+    font-size: 1.95rem;
+  }
+}
+
+.mag-cover-issueno-sub {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.mag-cover-artlink {
+  position: relative;
+  z-index: 1;
+  display: block;
+  overflow: hidden;
+  border-radius: 2px;
+  background-color: var(--bg-page);
+}
+
+.mag-cover-artimg {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  transition: transform 0.65s ease, opacity 0.3s ease;
+}
+
+.mag-cover-artlink:hover .mag-cover-artimg {
+  transform: scale(1.015);
+  opacity: 0.95;
+}
+
+.mag-cover-seal {
+  position: absolute;
+  right: 0.85rem;
+  bottom: 0.85rem;
+  width: 52px;
+  height: 52px;
+  border-radius: 9999px;
+  background-color: color-mix(in srgb, var(--accent) 88%, transparent);
+  color: #FAF8F4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-serif);
+  line-height: 1.1;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+}
+
+.mag-cover-seal-num {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.mag-cover-seal-txt {
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  opacity: 0.92;
+}
+
+.mag-cover-bottom {
+  margin-top: 1.35rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+  align-items: end;
+}
+
+@media (min-width: 680px) {
+  .mag-cover-bottom {
+    margin-top: 1.75rem;
+    grid-template-columns: auto 1fr minmax(210px, 0.95fr);
+    gap: 1.75rem;
+  }
+}
+
+.mag-cover-dateblock {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  font-family: var(--font-serif);
+}
+
+.mag-cover-daynum {
+  font-size: 2.5rem;
+  font-weight: 300;
+  line-height: 0.92;
+  color: var(--accent);
+  opacity: 0.84;
+}
+
+@media (min-width: 640px) {
+  .mag-cover-daynum {
+    font-size: 3.1rem;
+  }
+}
+
+.mag-cover-ym {
+  font-size: 0.78rem;
+  letter-spacing: 0.16em;
+  color: var(--ink-muted);
+}
+
+.mag-cover-tagline {
+  min-width: 0;
+}
+
+.mag-cover-tagline-title {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--ink-primary);
+  margin-bottom: 0.35rem;
+}
+
+.mag-cover-tagline-note {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 0.78rem;
+  line-height: 1.85;
+  color: var(--ink-secondary);
+  text-align: justify;
+}
+
+.mag-cover-index {
+  display: flex;
+  flex-direction: column;
+  gap: 0.42rem;
+}
+
+.mag-cover-index-item {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.65rem;
+  font-family: var(--font-serif);
+  font-size: 0.76rem;
+  color: var(--ink-secondary);
+  transition: color 0.2s ease;
+}
+
+.mag-cover-index-item:hover {
+  color: var(--accent);
+}
+
+.mag-cover-index-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mag-cover-index-author {
+  flex-shrink: 0;
+  font-size: 0.7rem;
+  color: var(--ink-muted);
+}
+
+.mag-cover-flipper {
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.mag-flip-btn {
+  font-family: var(--font-serif);
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+  color: var(--ink-secondary);
+  transition: color 0.2s ease, opacity 0.2s ease;
+}
+
+.mag-flip-btn:hover:not(:disabled) {
+  color: var(--accent);
+}
+
+.mag-flip-btn:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.mag-flip-dots {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.mag-flip-pill {
+  font-family: var(--font-serif);
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 2px;
+  color: var(--ink-muted);
+  background-color: transparent;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.mag-flip-pill:hover {
+  color: var(--ink-primary);
+}
+
+.mag-flip-pill.active {
+  background-color: var(--ink-primary);
+  color: var(--bg-page);
+}
+
+/* ---------- 2. 杂志版心宽度层级（单栏 / 两栏跨页 / 三栏专栏） ---------- */
+.app-shell--wide .container {
+  max-width: 66rem;
+}
+
+.app-shell--broad .container {
+  max-width: 75rem;
+}
+
+/* ---------- 3. 书眉与阅读工具栏 ---------- */
+.mag-spread {
+  padding-top: 0.5rem;
+}
+
+@media (min-width: 640px) {
+  .mag-spread {
+    padding-top: 1rem;
+  }
+}
+
+.mag-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem 1.25rem;
+  padding: 0.7rem 0;
+  margin-bottom: 2.25rem;
+  border-top: 1px solid color-mix(in srgb, var(--ink-faint) 75%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--ink-faint) 42%, transparent);
+  font-size: 0.75rem;
+  color: var(--ink-muted);
+}
+
+@media (min-width: 640px) {
+  .mag-topbar {
+    margin-bottom: 2.75rem;
+  }
+}
+
+.mag-topbar-left {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.65rem;
+}
+
+.mag-topbar-sep {
+  color: var(--ink-faint);
+}
+
+.mag-folio-inline {
+  font-family: var(--font-serif);
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+}
+
+/* ---------- 4. 经典杂志眉题、标题、导语与印刷双线 ---------- */
+.mag-rubric {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-serif);
+  font-size: 0.78rem;
+  letter-spacing: 0.16em;
+  color: var(--accent);
+  margin-bottom: 0.85rem;
+}
+
+.mag-rubric-center {
+  justify-content: center;
+}
+
+.mag-rubric-mark {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  background-color: var(--accent);
+  opacity: 0.86;
+  flex-shrink: 0;
+}
+
+.mag-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 600;
+  color: var(--ink-primary);
+  letter-spacing: 0.025em;
+  line-height: 1.34;
+  text-wrap: balance;
+}
+
+.mag-title-single {
+  font-size: 1.75rem;
+}
+
+.mag-title-feature {
+  font-size: 1.8rem;
+}
+
+.mag-title-two-col {
+  font-size: 1.85rem;
+}
+
+.mag-title-three-col {
+  font-size: 1.9rem;
+}
+
+.mag-title-poetry {
+  font-size: 1.7rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+}
+
+@media (min-width: 640px) {
+  .mag-title-single {
+    font-size: 2.2rem;
+  }
+
+  .mag-title-feature {
+    font-size: 2.25rem;
+  }
+
+  .mag-title-two-col {
+    font-size: 2.4rem;
+  }
+
+  .mag-title-three-col {
+    font-size: 2.55rem;
+  }
+
+  .mag-title-poetry {
+    font-size: 2.1rem;
+  }
+}
+
+.mag-subtitle {
+  margin: 0.8rem 0 0;
+  font-family: var(--font-serif);
+  font-size: 0.92rem;
+  line-height: 1.78;
+  color: var(--ink-muted);
+  text-wrap: balance;
+}
+
+.mag-byline {
+  margin-top: 1.1rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.55rem;
+  font-family: var(--font-serif);
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  color: var(--ink-muted);
+}
+
+.mag-byline strong {
+  font-weight: 500;
+  color: var(--ink-secondary);
+}
+
+.mag-byline-sep {
+  color: var(--ink-faint);
+}
+
+.mag-deck {
+  margin: 1.25rem 0 0;
+  padding-left: 1rem;
+  border-left: 2px solid color-mix(in srgb, var(--accent) 62%, transparent);
+  font-family: var(--font-serif);
+  font-size: 0.88rem;
+  line-height: 1.92;
+  color: var(--ink-secondary);
+  text-align: justify;
+}
+
+.mag-deck-single {
+  margin: 0 0 2.25rem;
+  padding: 0.95rem 1.25rem;
+  background-color: var(--bg-surface);
+  border-left: 2px solid color-mix(in srgb, var(--accent) 68%, transparent);
+  border-radius: var(--radius-sm);
+}
+
+/* 经典文学刊双栏印刷线 */
+.mag-rule-double {
+  height: 5px;
+  border-top: 1.5px solid color-mix(in srgb, var(--ink-primary) 24%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--ink-faint) 62%, transparent);
+  margin: 2rem 0 2.35rem;
+}
+
+@media (min-width: 640px) {
+  .mag-rule-double {
+    margin: 2.25rem 0 2.75rem;
+  }
+}
+
+/* ---------- 5. 插图装帧（贴印纸版画框） ---------- */
+.mag-plate {
+  margin: 0;
+}
+
+.mag-plate-frame {
+  padding: 0.4rem;
+  background-color: var(--bg-surface);
+  border: 1px solid color-mix(in srgb, var(--ink-faint) 52%, transparent);
+  border-radius: 2px;
+}
+
+.mag-plate-frame .plate-img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 1px;
+}
+
+.mag-figcaption {
+  margin-top: 0.65rem;
+  font-family: var(--font-serif);
+  font-size: 0.75rem;
+  line-height: 1.65;
+  letter-spacing: 0.04em;
+  color: var(--ink-muted);
+  text-align: right;
+}
+
+/* ---------- 6. 六种经典杂志版式 ---------- */
+
+/* 6.1 头版跨页 (feature-split) & 档案/剧本分栏题头 (dossier) */
+.mag-feature-opener {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.75rem;
+  align-items: center;
+}
+
+@media (min-width: 820px) {
+  .mag-feature-opener {
+    grid-template-columns: 1.08fr 1fr;
+    gap: 2.75rem;
+  }
+
+  .mag-dossier-opener {
+    grid-template-columns: 1fr 1.02fr;
+  }
+}
+
+.mag-feature-head {
+  min-width: 0;
+  order: -1;
+}
+
+@media (min-width: 820px) {
+  .mag-feature-head {
+    order: 0;
+  }
+}
+
+/* 6.2 经典两栏内页 (two-col) 居中题头 + 题图导语带 */
+.mag-header-centered {
+  max-width: 46rem;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.mag-header-centered .mag-byline {
+  justify-content: center;
+}
+
+.mag-band-media {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  align-items: center;
+  margin-bottom: 2.5rem;
+}
+
+@media (min-width: 820px) {
+  .mag-band-media {
+    grid-template-columns: 1.25fr 1fr;
+    gap: 2.4rem;
+    margin-bottom: 3rem;
+  }
+
+  .mag-band-three-col {
+    grid-template-columns: 1.15fr 1fr;
+  }
+}
+
+.mag-band-media-solo {
+  max-width: 44rem;
+  margin: 0 auto 2.5rem;
+}
+
+@media (min-width: 640px) {
+  .mag-band-media-solo {
+    margin-bottom: 3rem;
+  }
+}
+
+.mag-lead-box {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 1.75rem 1.85rem;
+  background-color: var(--bg-surface);
+  border-top: 2px solid color-mix(in srgb, var(--accent) 70%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--ink-faint) 55%, transparent);
+  border-radius: 1px;
+}
+
+@media (min-width: 820px) {
+  .mag-lead-box {
+    padding: 2.2rem 2.1rem;
+  }
+}
+
+.mag-lead-box-label {
+  font-family: var(--font-serif);
+  font-size: 0.72rem;
+  letter-spacing: 0.3em;
+  color: var(--accent);
+  margin-bottom: 0.85rem;
+}
+
+.mag-lead-box-text {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 0.94rem;
+  line-height: 2;
+  color: var(--ink-secondary);
+  text-align: justify;
+}
+
+/* 6.3 三栏文学专栏 (three-col) 宽幅报刊题头 */
+.mag-header-broadsheet {
+  padding-top: 0.25rem;
+}
+
+.mag-broadsheet-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.mag-broadsheet-top .mag-rubric {
+  margin-bottom: 0;
+}
+
+.mag-broadsheet-date {
+  font-family: var(--font-serif);
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  color: var(--ink-muted);
+}
+
+.mag-broadsheet-subrow {
+  margin-top: 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.mag-broadsheet-subrow .mag-subtitle {
+  margin: 0;
+}
+
+.mag-broadsheet-subrow .mag-byline {
+  margin-top: 0;
+}
+
+@media (min-width: 820px) {
+  .mag-broadsheet-subrow {
+    flex-direction: row;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1.5rem;
+  }
+
+  .mag-broadsheet-subrow .mag-byline {
+    flex-shrink: 0;
+  }
+}
+
+/* 6.4 精装单栏 (single) */
+.mag-header-single {
+  margin-bottom: 2rem;
+  padding-bottom: 1.45rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--ink-faint) 55%, transparent);
+}
+
+@media (min-width: 640px) {
+  .mag-header-single {
+    margin-bottom: 2.5rem;
+  }
+}
+
+.mag-single-plate {
+  margin-bottom: 2.25rem;
+}
+
+@media (min-width: 640px) {
+  .mag-single-plate {
+    margin-bottom: 2.85rem;
+  }
+}
+
+/* 6.5 萌芽诗页 (poetry) */
+.mag-poetry-folio {
+  max-width: 38rem;
+  margin: 0 auto;
+}
+
+.mag-header-poetry {
+  text-align: center;
+  padding-bottom: 1.75rem;
+  margin-bottom: 2rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--ink-faint) 55%, transparent);
+}
+
+.mag-header-poetry .mag-byline {
+  justify-content: center;
+}
+
+.mag-poetry-plate {
+  max-width: 31rem;
+  margin: 0 auto 2.5rem;
+}
+
+.mag-poetry-body {
+  max-width: 32rem;
+  margin: 0 auto;
+}
+
+.mag-prose-poetry p.poem-line {
+  white-space: pre-line;
+  text-indent: 0;
+  text-align: left;
+  margin: 0 0 0.42em;
+  line-height: 1.98;
+}
+
+.mag-prose-poetry p.poem-stanza {
+  margin-bottom: 1.55em;
+}
+
+.mag-prose-poetry p.poem-gap {
+  margin-bottom: 1.75em;
+}
+
+.mag-prose-poetry h2.section-head {
+  margin: 2.6rem 0 1.2rem;
+  padding-top: 1.35rem;
+  border-top: 1px solid color-mix(in srgb, var(--ink-faint) 50%, transparent);
+  font-size: 0.96em;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  color: var(--ink-secondary);
+}
+
+.mag-prose-poetry h2.section-head:first-child {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: none;
+}
+
+/* 俳文等诗文合璧篇目中的散文与短诗 */
+.mag-haibun p:not(.poem-line):not(.poem-gap):not(.interlude):not(.stage-dir):not(.inv-item) {
+  text-indent: 2em;
+  margin-bottom: 1.25em;
+}
+
+.mag-haibun p.poem-line {
+  padding-left: 1.2rem;
+  border-left: 1.5px solid color-mix(in srgb, var(--accent) 55%, transparent);
+  margin-bottom: 0;
+  padding-top: 0.12em;
+  padding-bottom: 0.12em;
+  color: var(--ink-secondary);
+}
+
+.mag-haibun p:not(.poem-line) + p.poem-line {
+  margin-top: 1.15rem;
+}
+
+.poem-divider {
+  width: 2.5rem;
+  height: 1px;
+  background-color: color-mix(in srgb, var(--ink-faint) 85%, transparent);
+  margin: 1.75rem 0;
+}
+
+/* 6.6 档案 / 剧本 / 展签专版 (dossier) */
+.mag-dossier-body {
+  max-width: 46rem;
+  margin: 0 auto;
+}
+
+.mag-prose-dossier h2.section-head {
+  margin: 2.45rem 0 1rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid color-mix(in srgb, var(--ink-faint) 60%, transparent);
+  font-size: 1.02em;
+  letter-spacing: 0.08em;
+}
+
+.mag-prose-dossier h2.section-head:first-child {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: none;
+}
+
+.mag-prose-dossier p.inv-item {
+  text-indent: 0;
+  padding: 0.72rem 1rem;
+  margin: 0 0 1.05em;
+  background-color: var(--bg-surface);
+  border-left: 2px solid color-mix(in srgb, var(--accent) 62%, transparent);
+  border-radius: var(--radius-sm);
+  font-size: 0.88em;
+  line-height: 1.85;
+  color: var(--ink-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.mag-prose-dossier p.stage-dir {
+  text-indent: 0;
+  padding: 0.65rem 1rem;
+  margin: 1.15rem 0;
+  background-color: var(--bg-surface);
+  border-left: 2px solid color-mix(in srgb, var(--ink-faint) 85%, transparent);
+  border-radius: var(--radius-sm);
+  font-size: 0.88em;
+  line-height: 1.85;
+  color: var(--ink-muted);
+}
+
+.mag-playscript p.play-line {
+  text-indent: 0;
+  margin-bottom: 0.85em;
+  line-height: 1.98;
+}
+
+.play-speaker {
+  font-weight: 600;
+  color: var(--ink-primary);
+  margin-right: 0.15em;
+}
+
+/* ---------- 7. 头字大字（首字下沉 Drop Cap） ---------- */
+.book-prose p.mag-lead-p {
+  text-indent: 0;
+}
+
+.mag-dropcap {
+  float: left;
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 3.3em;
+  line-height: 0.88;
+  padding: 0.05em 0.16em 0.02em 0;
+  margin-right: 0.04em;
+  color: var(--ink-primary);
+}
+
+.mag-layout-feature-split .mag-dropcap,
+.mag-layout-three-col .mag-dropcap {
+  color: var(--accent);
+}
+
+.mag-prose-three-col .mag-dropcap {
+  font-size: 2.95em;
+  line-height: 0.9;
+}
+
+/* ---------- 8. 两栏 / 三栏经典报刊分栏流 ---------- */
+.mag-body-spread {
+  width: 100%;
+}
+
+.mag-columns p {
+  orphans: 3;
+  widows: 3;
+}
+
+.mag-columns h2.section-head {
+  break-after: avoid;
+  page-break-after: avoid;
+  break-inside: avoid;
+}
+
+.mag-columns p.interlude {
+  break-inside: avoid;
+  border-left: 2px solid color-mix(in srgb, var(--accent) 55%, transparent);
+}
+
+.mag-columns .footnotes {
+  column-span: all;
+  break-inside: avoid;
+}
+
+/* 两栏 (two-col & feature-split)：桌面端 >= 820px 展开经典 16 开双栏 */
+@media (min-width: 820px) {
+  .mag-prose-two-col,
+  .mag-prose-feature-split {
+    column-count: 2;
+    column-gap: 3.25rem;
+    column-rule: 1px solid color-mix(in srgb, var(--ink-faint) 52%, transparent);
+  }
+
+  .mag-prose-two-col.reader-sm,
+  .mag-prose-feature-split.reader-sm {
+    font-size: 15px;
+    line-height: 1.94;
+  }
+
+  .mag-prose-two-col.reader-md,
+  .mag-prose-feature-split.reader-md {
+    font-size: 16.25px;
+    line-height: 2;
+  }
+
+  .mag-prose-two-col.reader-lg,
+  .mag-prose-feature-split.reader-lg {
+    font-size: 18px;
+    line-height: 2.08;
+  }
+
+  .mag-prose-two-col p,
+  .mag-prose-feature-split p {
+    margin-bottom: 1.18em;
+  }
+
+  .mag-prose-two-col h2.section-head,
+  .mag-prose-feature-split h2.section-head {
+    margin: 1.85rem 0 0.85rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid color-mix(in srgb, var(--ink-faint) 50%, transparent);
+  }
+}
+
+/* 三栏 (three-col)：平板 2 栏、桌面 >= 1080px 展开三栏文学专栏 */
+@media (min-width: 740px) {
+  .mag-prose-three-col {
+    column-count: 2;
+    column-gap: 2.6rem;
+    column-rule: 1px solid color-mix(in srgb, var(--ink-faint) 52%, transparent);
+  }
+
+  .mag-prose-three-col.reader-sm {
+    font-size: 14.5px;
+    line-height: 1.88;
+  }
+
+  .mag-prose-three-col.reader-md {
+    font-size: 15.5px;
+    line-height: 1.94;
+  }
+
+  .mag-prose-three-col.reader-lg {
+    font-size: 17px;
+    line-height: 2.02;
+  }
+
+  .mag-prose-three-col p {
+    margin-bottom: 1.05em;
+  }
+
+  .mag-prose-three-col h2.section-head {
+    margin: 1.6rem 0 0.75rem;
+    padding-top: 0.7rem;
+    border-top: 1px solid color-mix(in srgb, var(--ink-faint) 50%, transparent);
+  }
+}
+
+@media (min-width: 1080px) {
+  .mag-prose-three-col {
+    column-count: 3;
+    column-gap: 2.35rem;
+  }
+}
+
+/* 单栏正文精致节标题与插语 */
+.mag-prose-single p.interlude {
+  border-left: 2px solid color-mix(in srgb, var(--accent) 55%, transparent);
+}
+
+.mag-prose-single h2.section-head {
+  padding-top: 0.9rem;
+  border-top: 1px solid color-mix(in srgb, var(--ink-faint) 50%, transparent);
+}
+
+/* 注释栏标题 */
+.footnotes-title {
+  font-family: var(--font-serif);
+  font-size: 0.74rem;
+  letter-spacing: 0.28em;
+  color: var(--ink-muted);
+  margin-bottom: 0.75rem;
+}
+
+/* ---------- 9. 篇末结束符与统一版尾 ---------- */
+.mag-colophon-wrap {
+  width: 100%;
+  max-width: 48rem;
+  margin: 2.75rem auto 0;
+}
+
+.mag-end-mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 0;
+  margin-bottom: 2.25rem;
+}
+
+.mag-end-rule {
+  display: inline-block;
+  width: 3.5rem;
+  height: 1px;
+  background-color: color-mix(in srgb, var(--ink-faint) 75%, transparent);
+}

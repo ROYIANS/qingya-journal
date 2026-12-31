@@ -4,9 +4,7 @@ import { BrowserRouter } from 'react-router';
 import { App } from './App';
 import './styles/tokens.css';
 import './styles/editorial.css';
-import './styles/editions.css';
-import './styles/standalone-worlds.css';
-import './editions/kit/kit.css';
+import './styles/magazine.css';
 
 const container = document.getElementById('root');
 

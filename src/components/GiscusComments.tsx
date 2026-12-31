@@ -48,7 +48,7 @@ function GiscusEmbed({ tone }: { tone: 'light' | 'dark' }) {
 /**
  * Editorial collapsible Giscus discussion panel.
  * Collapsed by default to preserve zero initial overhead and quiet publication aesthetics;
- * mounts the Giscus iframe on demand and matches each standalone world's light/dark tone.
+ * mounts the Giscus iframe on demand and matches the journal's light/dark theme.
  */
 export function GiscusComments({
   articleId,

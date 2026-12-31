@@ -34,7 +34,7 @@ function loadIssuesSorted(): Issue[] {
 const cachedIssues: Issue[] = loadIssuesSorted();
 
 const cachedArticles: Article[] = cachedIssues.flatMap((issue, issueIndex) =>
-  (issue.articles || []).map((raw) => {
+  (issue.articles || []).map((raw, articleIndexInIssue) => {
     const tags =
       Array.isArray(raw.tags) && raw.tags.length > 0
         ? raw.tags
@@ -49,6 +49,7 @@ const cachedArticles: Article[] = cachedIssues.flatMap((issue, issueIndex) =>
       issueDisplayDate: issue.displayDate || issue.date || '',
       issueEditorNote: issue.editorNote || '',
       issueIndex,
+      articleIndexInIssue,
       wordCount,
       readMinutes: estimateReadMin(wordCount),
     };

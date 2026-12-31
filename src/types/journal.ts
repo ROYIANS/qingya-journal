@@ -20,12 +20,21 @@ export interface CraftNotes {
   themeRationale: string;
 }
 
+export type MagazineLayoutMode =
+  | 'feature-split'
+  | 'two-col'
+  | 'three-col'
+  | 'single'
+  | 'poetry'
+  | 'dossier';
+
 export interface RawArticle {
   id: string;
   title: string;
   subtitle: string;
   category: ArticleCategory;
   genre: string;
+  layout?: MagazineLayoutMode;
   tags?: string[];
   inspiredAuthor: string;
   inspiredWork: string;
@@ -52,6 +61,7 @@ export interface Article extends RawArticle {
   issueDisplayDate: string;
   issueEditorNote: string;
   issueIndex: number;
+  articleIndexInIssue: number;
   wordCount: number;
   readMinutes: number;
 }

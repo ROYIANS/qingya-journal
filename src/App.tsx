@@ -13,7 +13,7 @@ export function App() {
     <JournalPreferencesProvider>
       <AnalyticsScripts />
       <Routes>
-        {/* Full-bleed standalone article worlds — completely free of the 800px journal shell */}
+        {/* Unified pure print literary magazine reader (wraps Layout with matching spread width) */}
         <Route path="/article/:id" element={<ReaderPage />} />
 
         {/* Standard journal index, tags, about, and 404 routes */}
